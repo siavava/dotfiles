@@ -70,6 +70,10 @@ Every pull request, in every repository, has this shape:
   redesign, where a full table would run long, carries the most significant
   samples instead, five at most.
 - No Claude attribution anywhere in the body.
+- Describe the change, never the request. No "the owner asked for", "the
+  user wanted", "a follow-up from", "per the brief", "approved" or "turned
+  it down": state the problem and what the code now does. A first attempt
+  that was dropped is told as a finding about the code, not as a verdict.
 - Never auto-merge, and never arm GitHub's merge-when-ready: repositories
   here have no required checks, so it merges at once. A merge happens by
   hand, after every check on the head commit has finished green, and only

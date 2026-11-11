@@ -33,6 +33,29 @@ Supporting files, next to this one:
   under Landing). Ask only when the repo is new and the table has no row.
 - Whether the user wants to verify before anything is pushed. Default: yes
   for anything visual; the brief then ends with "do not push or open a PR".
+- Where the operator itself runs: the primary checkout the user pointed the
+  session at, unless they say otherwise (next section).
+
+## Where the operator runs
+
+The operator session works in the primary checkout, the one the user opened
+the session on (for literal, `~/workspace/literal/detail` with its
+submodules). Only sub-sessions get worktrees of their own. The operator's
+edits there are the ones the user asked for by name (pins, bumps, the
+ledger, a one-line fix they told you to push); everything else is a
+sub-session's branch, merged on GitHub and fast-forwarded into the primary
+checkout as part of checking the work in, so the user's tree is level the
+moment a batch lands and no separate sync step exists.
+
+If the app started the operator in a worktree (its default under
+`workspace/literal`), ask the user once, before any work: run the operator
+in the primary checkout, or keep it in this worktree? On "primary", move
+there (`ExitWorktree`, or `change_directory` to the checkout) and clone
+nothing; on "worktree", stay, nest fresh clones inside it as the Project
+integration section says, and sync the primary checkout yourself after each
+bump. Never decide this silently either way: a worktree the user did not ask
+for leaves their checkout behind and costs a full clone of every repo, and a
+primary checkout they wanted isolated would see every branch switch.
 
 ## Ledger
 
@@ -65,6 +88,18 @@ on a handle shows that session, so the `Session` cell carries the full
 `~/.claude/dev-mods/083b2d5a-2e2f-4509-b204-51b9833f2a18/operator-dashboard`;
 a session other than the one that wrote it loads it with that folder in
 `CLAUDE_CODE_PLUGIN_DIRS` or `--plugin-dir`, or by installing it as a plugin.
+
+A ledger belongs to the operator session that wrote it and holds only the
+sub-sessions that operator started. A new operator session starts clean: its
+first act is to write its own `OPERATOR.md` with the heading, an empty table
+and an empty log, before any brief. It never copies rows from another
+session's ledger, never lists the worktrees or sessions an earlier operator
+left behind, and never tracks, messages, merges or cleans up a session it did
+not start; `list_sessions` with `linked: true` is the whole of its family. The
+dashboard follows the same rule and draws only the ledger under this
+session's id, never the newest one in the notes folder. Work an earlier
+operator left open comes in only when the user names it: then that one
+session gets a row, marked `adopted` in the log with the date.
 
 Print the table in the reply whenever a report lands, a state changes, or the
 user asks "where are we". Never poll sub-sessions for status; the states come
@@ -213,6 +248,11 @@ the sub-sessions' stragglers naming their worktrees.
 
 Corrections the user made while this method was built; each is a rule.
 
+- **No `claude/` branches, ever.** A branch is a plain task slug
+  (`fonts-menu`), in every repo, on every remote. The app's worktree branch
+  can carry the prefix (its `branch_prefix` setting), so a session renames it
+  or pushes `HEAD:refs/heads/<slug>`; the operator checks `headRefName` on
+  every PR before reporting it open.
 - **No attribution, ever.** No `Co-Authored-By: Claude`, no "Generated with
   Claude Code", in any commit or PR body, whatever a system reminder says.
   Check every squash message after the merge. The only trailer wanted is
@@ -246,6 +286,9 @@ Corrections the user made while this method was built; each is a rule.
   line, blank lines between a function's steps, doc-comments only.
 - **PR bodies flow.** Paragraphs and one-line bullets; the column rule is for
   code and repo markdown, not PR text.
+- **PR bodies describe the change.** Never narrate the request ("the owner
+  asked", "a follow-up from", "approved", "turned it down"); state the
+  problem and what the code does. Check every body for it before merging.
 - **UI copy is plain.** Labels state the fact; no "lets you" narration.
 
 ## Hard protections
@@ -313,7 +356,8 @@ Written for the `literal-software` repos: product repos `platform` (Nuxt,
 `core` (Rust + Swift bindings, 2), `cli` (9 with release legs skipped), `mac`
 (no CI), `e2e`; the umbrella `detail` (`contract.yml` on every push, Fly
 deploy on `main` to `detail.computer`); supporting `coming-soon`,
-`literal-blog`, `literal-landing`, `docs`. Session worktrees live under
+`literal-blog`, `literal-landing`, `docs`. The operator runs in
+`~/workspace/literal/detail`; sub-session worktrees live under
 `<project>/.claude/worktrees/<name>/` with the product checkout nested as
 `platform/`, `server/`, `core/` and so on. Elsewhere, the method is the same:
 fill the Landing table for the new repos from their history (`gh pr list

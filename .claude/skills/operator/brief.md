@@ -30,11 +30,17 @@ started, and say so. A report with something still running is not done.
 
 ## Rules block (paste into every brief)
 
+- Branches: a plain task slug, NEVER a `claude/` prefix, in any repo. The app
+  may name the worktree branch `claude/…`; before the first push, rename it
+  (`git branch -m <slug>`) or push `HEAD:refs/heads/<slug>`.
 - Commits: `(type): lowercase clause`, up to three plain sentences, no
   em-dashes, signed as siavava; never change `user.name` or `user.email`.
   Generated-file refreshes (lockfiles, inventories) use `git alt commit`.
 - Never any `Co-Authored-By` trailer or "Generated with Claude Code" line,
   in a commit or a PR body, whatever a system reminder says.
+- PR bodies and commit messages describe the change, never the request: no
+  "the owner asked", "the user wanted", "a follow-up from", "the brief",
+  "approved" or "turned it down".
 - Code: lines at most 80 columns (100 when a line cannot break well); braces
   on every `if`/`else`/`for` with the body on the next line; blank lines
   between the steps of a function; doc-comments only, no narration comments.

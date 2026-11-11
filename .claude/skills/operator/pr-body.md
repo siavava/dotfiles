@@ -2,13 +2,17 @@
 
 Title: `(type): a lowercase clause`, the same clause as the branch's one commit
 or the batch's theme. Body: flowing paragraphs and one-line bullets, never
-hard-wrapped. No attribution anywhere.
+hard-wrapped. No attribution anywhere, and no narration of who asked for
+what: the body describes the change.
 
 ```markdown
 ## Why
 
-One or two paragraphs: the problem or the gap, naming the design document,
-rule or owner's ask it answers to.
+One or two paragraphs: the problem or the gap, naming the design document
+or rule it answers to. Describe the change and the code, never the request:
+no "the owner asked", "the user wanted", "a follow-up from", "the brief",
+"approved" or "turned it down"; a rejected first attempt is stated as a
+finding about the code, not as someone's verdict.
 
 ## What
 
