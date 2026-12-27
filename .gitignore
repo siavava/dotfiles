@@ -12,7 +12,6 @@
 !.zshrc
 !.condarc
 !.vimrc
-!.nuxtrc
 !.chktexrc
 !.bash_aliases
 !.bashrc
@@ -65,3 +64,4 @@ globals/macros.tex
 !.claude/skills/**/*
 .claude/skills/find-skills
 .claude/skills/synced
+.claude/skills/.trash
