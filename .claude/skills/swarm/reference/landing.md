@@ -1,0 +1,124 @@
+# Land the packages
+
+## Merge
+
+1. Run `watch-green.sh` in the background.
+2. Give its output file to `ready.sh`, and do the merge check.
+3. `land.sh <repo> <n> <slug> <head> "<note>" <id> ...` with the full hash that
+   you read and each package that the pull request delivers. Give the call 10
+   minutes. With `"merge": "ask"`, add `--word "<the user's words>"`.
+4. A branch behind its base may merge. Then read the run on the base branch
+   before the next group of merges.
+5. Run `clear-later.sh` after each group.
+
+If `land.sh` stops after the merge, call it again as `land.sh --after` with the
+same arguments.
+
+## The merge check
+
+`!!` is a fault that blocks the merge. `??` can be a request to wait. If it is
+not one, give `land.sh` the option `--not-a-wait "<why>"`. Check the title, body
+and pictures against `pull-request`, then read:
+
+1. **Title:** true for the diff, with a concrete verb. Correct it with
+   `gh pr edit <n> --title`.
+2. **Body:** all of it. The script misses a wait such as "this needs the new
+   server first".
+3. **Areas:** a file outside the owned files needs a reason in the body.
+4. **Behaviour changes and what is not verified:** copy each one that matters
+   into the ledger, with an owner.
+5. **Squash message:** agrees with the diff. A `<n>.subject` file has no number.
+6. **`commits:`:** authored commits are `G`. A commit of the identity for
+   generated files is `N` and holds only such files.
+7. **Folders changed on both sides:** read both changes. Prove the combined tree
+   when they meet.
+
+## When to repeat a gate
+
+| Event | Repeat |
+| --- | --- |
+| The base moved, and the branch merges with no conflict | nothing |
+| The base moved, and the merge has a conflict | format, linter, tests of those files |
+| A review fix after the gate | the tests that the fix touches |
+| Two branches meet in one module | the combined tree, one time |
+| A red job that the change cannot cause | the whole CI run, one time |
+| The tree equals a tree that CI tested | nothing |
+| A build or test ran when its agent was stopped | that command |
+| Before a deploy | one full run on the exact commit |
+
+## The combined tree
+
+Two branches can merge with no conflict and still be wrong. Prove the combined
+tree when open branches meet in one module or schema, in an interface and its
+callers, or in a list that a test compares.
+
+1. Order: the critical path first, then the smaller change.
+2. Run `prove-join.sh <repo> join-<name> <branch> ...`. On a conflict, resolve
+   it in the join worktree, keep the intent of both sides, commit, and run the
+   same line again.
+3. Run it again with `-- <command>`: the compiler, the linter and the tests of
+   the modules where the branches meet.
+4. Merge the first branch.
+5. Merge the base into the second branch, and make its files the same as in the
+   join worktree.
+6. After the last merge, run `prove-join.sh --same <repo> join-<name>`. If the
+   base also took other commits, compare only the files of the branches.
+7. `clear-slug.sh <repo> join-<name> join <last commit of the join>`
+
+When a branch leaves the group, take a new join name.
+
+For more than three branches, one agent makes the join and another reviews the
+resolutions. Neither changes the worktrees of the packages.
+
+## Stacked branches
+
+Stack a package only when it waits for one open pull request and nothing else.
+Two levels at most.
+
+```bash
+make-worktrees.sh <repo>:<upper slug>:<lower slug>
+make-run.py --stacked run.js <upper id>
+```
+
+1. Name the lower branch and its pull request in the scope. The closer stops
+   before the push.
+2. After the squash merge of the lower branch, run
+   `join-squash.sh <repo> <slug> <last lower head> <squash>`. The last head is
+   at `refs/keep/<lower slug>`. On a conflict, resolve, commit and run it again.
+3. `git diff --stat origin/<base> HEAD` must show no file of the lower package.
+4. Start `<upper id>:close` without `--stacked`.
+
+Never rebase a stacked branch: a rebase signs the commits of another identity as
+the user.
+
+## Order between repositories
+
+For a change of a wire format or a library, write this order in the ledger when
+you merge the change that sets it. It also binds the deploy.
+
+1. The library or the server that accepts both forms.
+2. The clients that send the new form.
+3. The pin or the bump.
+4. The removal of the old form, after the user agreed.
+
+## Records
+
+`land.sh` logs each merge. Add by hand only decisions, follow-ups and deploy
+orders, with the time from `date -u`.
+
+In zsh, write `"${C}:refs/heads/x"`: `"$C:refs"` applies the modifier `:r`, and
+the push fails like a network fault.
+
+## The end
+
+A swarm is done when `plan.py next` prints only packages that wait for the user,
+and:
+
+- `plan.py audit` finds no delivery without a record. Read each line: a body can
+  name a package that it did not deliver.
+- The last run on each base branch is green on its newest commit.
+- `agents.py now` prints nothing, and `ps` shows no process of the swarm.
+- The scratch databases, RAM disks and worktrees are gone, and
+  `empty-trash.sh 0` ran.
+- Each follow-up in the ledger has an owner, and the user has the list of what
+  waits for them.

@@ -1,0 +1,56 @@
+{
+  "project": "example",
+  "scratch": "/abs/path/to/scratch/swarm",
+  "state": "/abs/path/to/notes/state",
+  "worktrees": "/abs/path/to/.worktrees",
+  "ledger": "/abs/path/to/notes/OPERATOR.md",
+  "transcripts": "auto",
+  "operator_skill": "~/.claude/skills/operator",
+  "packages": "/abs/path/to/notes/packages.json",
+  "scopes": "/abs/path/to/notes/scopes",
+  "disk_path": "/",
+  "min_free_gib": 25,
+  "heavy_slots": 4,
+  "model": "opus",
+  "max_columns": 100,
+  "title_form": "(type): a lowercase clause",
+  "title_re": "^\\([a-z]+\\): [a-z0-9]",
+  "title_max": 72,
+  "merge_prefix": "(update): ",
+  "generated_commit": "git alt commit",
+  "context": [
+    "One paragraph: what the project is, where the design documents are,",
+    "and which clones are read-only."
+  ],
+  "standard": [
+    "The standard of the project, in the user's own words where they exist."
+  ],
+  "machine": [
+    "The local databases with their ports, the names of the environment",
+    "variables of a build (never a secret value), and the toolchain to use."
+  ],
+  "never": [
+    "The project's own list of what an agent must not start or change."
+  ],
+  "repos": {
+    "api": {
+      "gh": "example-org/api",
+      "clone": "/abs/path/to/api",
+      "base": "main",
+      "push": "ask",
+      "merge": "ask",
+      "word": "",
+      "min_checks": 12,
+      "ci_wait_minutes": 40,
+      "heavy": true,
+      "level_clone": false,
+      "pin_worktree": false,
+      "prepare": "npm ci",
+      "gates": [
+        "The commands that CI runs, in the same form, and how to choose the",
+        "tests that a change touches."
+      ],
+      "clean": "Run: command rm -rf <absolute path of your worktree>/dist"
+    }
+  }
+}

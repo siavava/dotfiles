@@ -1,0 +1,38 @@
+{
+  "A1": {
+    "repo": "api",
+    "slug": "store-port",
+    "title": "The storage port and its in-memory store",
+    "kind": "feature",
+    "hours": 3,
+    "needs": [],
+    "owns": ["src/store/mod.rs", "src/store/memory/**"]
+  },
+  "A2": {
+    "repo": "api",
+    "slug": "store-postgres",
+    "title": "The PostgreSQL store behind the port",
+    "kind": "feature",
+    "hours": 5,
+    "needs": ["A1"],
+    "owns": ["src/store/postgres/**", "migrations/**"]
+  },
+  "A3": {
+    "repo": "api",
+    "slug": "split-routes",
+    "title": "The route file split by concern, with no change of behaviour",
+    "kind": "refactor",
+    "hours": 2,
+    "needs": [],
+    "owns": ["src/routes/**"]
+  },
+  "A4": {
+    "repo": "api",
+    "slug": "remove-old-store",
+    "title": "The old store removed",
+    "kind": "refactor",
+    "hours": 1,
+    "needs": ["A2", "USER:the new store ran in production"],
+    "owns": ["src/legacy/**"]
+  }
+}
