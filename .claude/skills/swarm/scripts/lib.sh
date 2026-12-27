@@ -1,19 +1,60 @@
 # shellcheck shell=bash disable=SC2016,SC2034,SC2154
-# Shared functions. Each script sources this file. The values come from the
-# configuration file that SWARM_CONFIG names (see config.py).
+# Shared functions. Each script sources this file. config.py gives the values.
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 # No call may wait for an answer of a person.
 export GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1
 
-# Loads the general values and, with a name, the values of one repository.
+# Prints the usage of the script, which is its first comment lines, and stops.
+usage() {
+  sed -n '2,${/^# usage:/p;/^#        [a-z]/p;/^#$/q;}' "$0"
+  exit 2
+}
+
+# Reads the configuration one time. use_repo then selects a repository.
 load_config() {
   local values
-  values=$(python3 -B "$HERE/config.py" shell "${1:-}") || exit 2
+  values=$(python3 -B "$HERE/config.py" shell) || exit 2
   eval "$values"
   export HOLD_RE
-  MSGS="$STATE/msgs/${1:-}"
-  mkdir -p "$SCRATCH" "$STATE" "$WORKTREES" "$MSGS"
+  mkdir -p "$SCRATCH" "$STATE" "$WORKTREES"
+}
+
+# Sets the REPO_ values and the folder of the squash messages.
+use_repo() {
+  repo_values "$1" \
+    || { echo "config: no repository \"$1\" in the configuration" >&2; exit 2; }
+  MSGS="$STATE/msgs/$1"
+  mkdir -p "$MSGS"
+}
+
+# usage: side_by_side <function> <item> ...
+# Calls the function for each item at the same time, each in its own subshell.
+# Prints the outputs in the order of the items.
+side_by_side() {
+  local work=$1 folder item pid pids="" code=0 count=0
+  shift
+  folder=$(mktemp -d "$SCRATCH/side.XXXXXX") || return 1
+
+  for item in "$@"
+  do
+    count=$((count + 1))
+    "$work" "$item" > "$folder/$count" < /dev/null &
+    pids="$pids $!"
+  done
+
+  for pid in $pids
+  do
+    wait "$pid" || code=1
+  done
+
+  for (( item = 1; item <= count; item++ ))
+  do
+    cat "$folder/$item"
+  done
+
+  command rm -rf "${folder:?}"
+  return "$code"
 }
 
 # GitHub and git with a limit of time: 60 seconds for a question, and 120 for

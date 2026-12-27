@@ -4,7 +4,6 @@
 | --- | --- |
 | A builder stopped (`stopped: scope`) | answer in the scope file, then start `<id>:build` |
 | A closer ended, and its pull request is red or in conflict | start `<id>:close` |
-| `land.sh` stopped after the merge | see `landing.md`, "Merge" |
 | A package waits and nothing moves | `plan.py audit`: a delivery may have no record |
 
 ## An agent ended with no result
@@ -51,7 +50,7 @@ If `plan.py` says that the state is lost, run `plan.py restore`, then
 
 ## CI does not start a job
 
-`ci-state.sh` shows a job that failed with no step: GitHub did not start it,
+`pr.sh ci` shows a job that failed with no step: GitHub did not start it,
 usually for a billing or spending limit that only the user can correct.
 
 1. Tell the user in the first minutes, with the time of the first such job and
@@ -95,10 +94,10 @@ Read its last command in `agents.py now`.
 
 Keep the build output in the worktree, never in a shared folder. To free space:
 
-1. `clear-later.sh`, then `du -sh <worktrees>/* | sort -h`.
+1. `worktree.sh later`, then `du -sh <worktrees>/* | sort -h`.
 2. Remove the build folder of a worktree where `agents.py on <slug>` ends with 1
    (no agent).
-3. `empty-trash.sh 0` empties the trash now, not after one day.
+3. `worktree.sh trash 0` empties the trash now, not after one day.
 4. Leave a container volume of unknown origin. Report its size and the command
    to the user.
 

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Read the configuration file of a swarm, named by SWARM_CONFIG.
 
-usage: config.py check          check each field and path
-       config.py repos          print the names of the repositories
-       config.py shell [repo]   print the values as shell assignments
+usage: config.py check   check each field and path
+       config.py shell   print the values as shell code, for lib.sh
 
-reference/config.md explains each field.
+phases/setup.md explains each field.
 """
 import glob
 import json
@@ -240,9 +239,15 @@ def check(config):
     return 1 if wrong else 0
 
 
-def shell(config, name):
-    """Print assignments that a script can evaluate."""
-    values = {
+def assignments(values):
+    """Return shell assignments, one on each line."""
+    return '\n'.join(f'{key}={shlex.quote(str(value))}'
+                     for key, value in values.items())
+
+
+def shell(config):
+    """Print the general values, and a function that sets those of a repository."""
+    print(assignments({
         'SCRATCH': config['scratch'],
         'STATE': config['state'],
         'WORKTREES': config['worktrees'],
@@ -259,14 +264,12 @@ def shell(config, name):
         'CLEAN_IGNORED': ' '.join(config['clean_ignored']),
         'MERGE_PREFIX': config['merge_prefix'],
         'REPOS': ' '.join(config['repos']),
-    }
+    }))
 
-    if name:
-        if name not in config['repos']:
-            fail(f'no repository "{name}" in the configuration')
+    print('repo_values() {\ncase "$1" in')
 
-        repo = config['repos'][name]
-        values.update({
+    for name, repo in config['repos'].items():
+        values = assignments({
             'REPO_GH': repo['gh'],
             'REPO_CLONE': repo['clone'],
             'REPO_BASE': repo['base'],
@@ -275,9 +278,9 @@ def shell(config, name):
             'REPO_LEVEL': int(repo['level_clone']),
             'REPO_PIN_WORKTREE': int(repo['pin_worktree']),
         })
+        print(f'{name})\n{values}\n;;')
 
-    for key, value in values.items():
-        print(f'{key}={shlex.quote(str(value))}')
+    print('*) return 1 ;;\nesac\n}')
 
 
 def main():
@@ -286,12 +289,10 @@ def main():
 
     if command == 'check':
         sys.exit(check(load()))
-    elif command == 'repos':
-        print('\n'.join(load()['repos']))
     elif command == 'shell':
-        shell(load(), sys.argv[2] if len(sys.argv) > 2 else '')
+        shell(load())
     else:
-        fail('usage: config.py check | repos | shell [repo]')
+        fail('usage: config.py check | shell')
 
 
 if __name__ == '__main__':

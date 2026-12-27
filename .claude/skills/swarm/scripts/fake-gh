@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""A stand-in for gh in selftest.sh. It answers from $FAKE_GH/prs.json and
-does a squash merge in the bare repository $FAKE_GH/origin.git. It never uses
-the network, and each call that it does not know ends with exit code 9."""
+"""A stand-in for gh in test.sh. It answers from $FAKE_GH/prs.json and
+does a squash merge in the bare repository $FAKE_GH/origin.git. It adds each
+call to $FAKE_GH/calls. It never uses the network, and each call that it does
+not know ends with exit code 9."""
 import json
 import os
 import re
@@ -20,18 +21,14 @@ def git(*args, **options):
                           capture_output=True, **options).stdout.strip()
 
 
-def option(*names):
-    """Return the value of the first option that is present."""
-    for name in names:
-        if name in ARGS:
-            return ARGS[ARGS.index(name) + 1]
-
-    return None
+def option(name):
+    """Return the value of an option, or None."""
+    return ARGS[ARGS.index(name) + 1] if name in ARGS else None
 
 
 def answer(value):
     """Print a value through the filter of the call."""
-    query = option('--jq', '-q')
+    query = option('--jq')
 
     if not query:
         print(json.dumps(value))
@@ -90,20 +87,12 @@ def api(prs, path):
 
     path, _, query = path.partition('?')
     comments = re.search(r'/issues/(\d+)/comments$', path)
-    compare = re.search(r'/compare/(.+)\.\.\.(\w+)$', path)
     checks = re.search(r'/commits/(\w+)/check-runs$', path)
-    commit = re.search(r'/commits/(\w+)$', path)
     job = re.search(r'/actions/jobs/(\d+)$', path)
 
-    if compare:
-        count = git('rev-list', '--count', f'{compare[2]}..{compare[1]}')
-        answer({'behind_by': int(count)})
-    elif checks:
+    if checks:
         pr = next(pr for pr in prs.values() if pr['headRefOid'] == checks[1])
         answer({'check_runs': pr['check_runs']})
-    elif commit:
-        text = git('log', '-1', '--format=%B', commit[1])
-        answer({'commit': {'message': text}})
     elif path.endswith('/actions/runs'):
         head = re.search(r'head_sha=(\w+)', query)[1]
         pr = next(pr for pr in prs.values() if pr['headRefOid'] == head)
@@ -118,6 +107,9 @@ def api(prs, path):
 
 def main():
     """Answer one call."""
+    with open(os.path.join(ROOT, 'calls'), 'a') as handle:
+        handle.write(f'{" ".join(ARGS[:3])}\n')
+
     prs = load()
     command = ' '.join(ARGS[:2])
 

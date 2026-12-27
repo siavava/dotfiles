@@ -10,30 +10,51 @@ description: >-
 
 # Swarm
 
-The session that runs a swarm is the operator. First read, in
-`~/.claude/skills/`:
+A swarm builds one large plan with many agents at the same time. The session
+that runs it is the operator.
 
-- `operator/SKILL.md`: its ledger, "Land, by repo" table and hard protections
-  hold here
-- `sub-session/SKILL.md`, "Rules"
-- `operator/references/check-in.md`: its checks and inventory rule hold here,
-  but a branch behind its base may merge. Merge by `reference/landing.md`, never
-  with `merge-train.sh`, which can merge a commit that you did not read
+1. The operator cuts the plan into packages: `swarm.json` (the project),
+   `packages.json` (the packages) and one scope file for each package.
+2. Each package gets its own worktree and branch.
+3. `make-run.py` writes a workflow script, and the Workflow tool runs it.
+4. The run gives each package four kinds of agent:
+   - a builder
+   - two read-only reviewers, each with one lens: correctness (or "no behaviour
+     change" for a refactor), and the standard. A `light` package has only the
+     first
+   - a closer, which handles the findings, runs the gate one time and opens one
+     pull request
+   - a CI watcher
+5. The operator checks and merges each green pull request. The packages that
+   waited for it can then start.
 
 Start a swarm only when the user asked for the build-out and at least four
 packages can run together. A repository that lands by direct push stays with the
 operator skill.
 
-## Read
+First read, in `~/.claude/skills/`:
 
-| File | Before you |
-| --- | --- |
-| `reference/config.md` | set up a swarm or change `swarm.json` |
-| `reference/plan.md` | cut a plan, change `packages.json`, write a scope or set `heavy_slots` |
-| `reference/landing.md` | merge, stack a branch, repeat a gate or report the swarm as done |
-| `reference/faults.md` | act on a stopped agent, run, script or CI job, a package that waits while nothing moves, or a disk or database problem, or continue a swarm in a new session |
+- `operator/SKILL.md`: its ledger, "Land, by repo" table and hard protections
+  hold here
+- `sub-session/SKILL.md`, "Rules"
+- `operator/references/check-in.md`: its checks and inventory rule hold here,
+  but a branch behind its base may merge. Merge by `phases/landing.md`, never
+  with `merge-train.sh`, which can merge a commit that you did not read
 
-## Scripts
+## Terms
+
+- **Package:** one concern in one repository.
+- **Slug:** the name of a package's branch and worktree.
+- **Run:** one start of a workflow script. Its id starts with `wf_`.
+- **Stage:** where a run starts a package: `fresh`, `build`, `review`, `close`.
+- **Gate:** the local format check, linter and tests.
+- **Slot:** the right to run one heavy build. All runs share the slots.
+- **Critical path:** the longest chain of packages that remains.
+- **Wave:** packages that a plan starts together.
+- **Stack:** a branch on top of the branch of an open pull request.
+- **Join:** a trial merge of open branches, to test the combined tree.
+
+## Commands
 
 The first lines of each file in `scripts/` show its options. Set `SWARM_CONFIG`
 in each call:
@@ -42,36 +63,42 @@ in each call:
 SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/swarm/scripts/plan.py next
 ```
 
-- `plan.py`: the packages, their waits and the record of the state
-- `agents.py now`, `said`: what the agents do. Use them when an agent is much
-  slower than the others. Do not poll
+| Phase | Commands | Read first |
+| --- | --- | --- |
+| Set up, cut the plan | `config.py check`, `plan.py check`, `path` | `phases/setup.md` |
+| Start a run | `plan.py next`, `worktree.sh make`, `make-run.py`, `plan.py launched` | |
+| Look at slow agents | `agents.py now`, `said` | |
+| Merge | `pr.sh watch`, `ready`, `facts`, `land.sh` | `phases/landing.md` |
+| Stack or join branches | `join.sh prove`, `same`, `squash` | `phases/landing.md` |
+| Record | `plan.py answer`, `done`, `audit` | `phases/landing.md` |
+| Clean up | `worktree.sh later`, `clear`, `trash` | `phases/landing.md` |
+| Repair a stop, a full disk or a database, or continue in a new session | `pr.sh ci`, `agents.py on`, `ended`, `plan.py restore` | `phases/faults.md` |
+| Change a script or the template | `test.sh` (needs `node`) | |
 
-After you change a script or the template, run `tests/selftest.sh`.
+Only scripts and agents call `config.py shell`, `plan.py open`, `id`, `waits`,
+`check-done` and `agents.py prompt`.
 
 ## The loop
 
 Repeat until `plan.py next` prints only packages that wait for the user.
 
 1. **Choose** from `plan.py next`, also ahead of a wave that the plan names.
-   Packages on the critical path (`plan.py path`) get the first slots, reviews
-   and merges. Then take packages that open many others. When a critical package
-   waits only for a merge, stack it.
-2. **Start.** Run `make-worktrees.sh <repo>:<slug> ...`, then
+   Packages on the critical path get the first slots, reviews and merges. Then
+   take packages that open many others. When a critical package waits only for a
+   merge, stack it.
+2. **Start.** Run `worktree.sh make <repo>:<slug> ...`, then
    `make-run.py run.js <id> ...`. Read the run file and start it with the
    Workflow tool and its `scriptPath`. Record the run id, not the task id:
    `plan.py launched <wf_ id> run.js`.
-3. **Wait** for the agents of each package:
-   - a builder, which does not push. If it stops on purpose, the package stops
-   - two read-only reviewers: correctness (or "no behaviour change" for a
-     refactor), and the standard
-   - a closer, which handles the findings, runs the local gate one time and
-     opens the pull request, or stops before the push without the user's word
-   - a CI watcher. A red job gets two fixes at most
-4. **Merge** one at a time (`reference/landing.md`).
+3. **Wait.** Do not poll. Use `agents.py now` when an agent is much slower than
+   the others. If a builder stops on purpose, its package stops. A closer stops
+   before the push without the user's word. A red CI job gets two fixes at most.
+4. **Merge** one at a time (`phases/landing.md`).
 5. **Fill the free slots** with a new run.
 
-Workflow agents take no messages. Write a better rule into the template or
-`swarm.json` for the next run, and apply it to the open work at the merge check.
+Workflow agents take no messages. Write a better rule into the template
+(`scripts/run-template.js`) or `swarm.json` for the next run. Apply it to the
+open work at the merge check.
 
 CI is the full gate. Do not run a whole suite locally.
 

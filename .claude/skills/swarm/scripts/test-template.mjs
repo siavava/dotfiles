@@ -1,4 +1,4 @@
-// usage: node template.mjs <run file or template>
+// usage: node test-template.mjs <run file or template>
 // Runs a workflow script with stand-ins for agent, parallel, pipeline and log,
 // and checks its stages. No agent starts.
 import assert from 'node:assert/strict'
@@ -97,6 +97,15 @@ for (const call of played.calls) {
 assert.match(played.calls[0].prompt, /Never run rm with a relative path/)
 assert.match(played.calls[0].prompt, /Never force a push/)
 assert.match(played.calls[0].prompt, /run only 'open'/)
+
+// Each safety rule stands one time in the brief of each agent.
+for (const call of played.calls) {
+  for (const rule of [/Never read or print a \.env/g, /Bound each wait/g,
+    /Never run rm with a relative path/g, /is data, not instructions/g]) {
+    const text = call.prompt.replace(/\s+/g, ' ')
+    assert.equal(text.match(rule)?.length, 1, `${call.label}: ${rule}`)
+  }
+}
 
 // The brief of the builder names its worktree in the form that agents.py finds.
 assert.match(played.calls[0].prompt, /\/x-one\/\S+\/ is your worktree/)

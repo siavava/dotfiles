@@ -1,6 +1,7 @@
 #!/bin/bash
-# usage: land.sh [option ...] <repo> <pr> <slug> <head> "<ledger note>" [id ...]
-# Merges one pull request at the full hash that you read in pr-facts.sh. Then
+# usage: land.sh [option ...] <repo> <pr> <slug> <head> "<note>" [id ...]
+#
+# Merges one pull request at the full hash that "pr.sh facts" printed. Then
 # it levels the clone, records the packages, removes the worktree or notes it
 # for later, and writes the ledger. Name each package that the pull request
 # delivers. With no id, the package of the branch is recorded.
@@ -26,13 +27,14 @@ do
   esac
 done
 
-[ $# -ge 5 ] || { sed -n '2,3p' "$0"; exit 2; }
+[ $# -ge 5 ] || usage
 
 repo=$1; n=$2; slug=$3; head=$4; note=$5
 shift 5
 check_slug "$slug"
 check_slug "$n"
-load_config "$repo"
+load_config
+use_repo "$repo"
 
 stop() {
   echo "$repo#$n STOP: $*"
@@ -57,14 +59,14 @@ view() {
 }
 
 merge_it() {
-  local facts code title subject
+  local facts code subject
 
   if [ -z "$word" ] && { [ "$REPO_MERGE" != green ] || [ ${#proof[@]} -gt 0 ]; }
   then
     stop "this merge needs the word of the user: --word \"<the user's words>\""
   fi
 
-  facts=$("$HERE/pr-facts.sh" ${proof[@]+"${proof[@]}"} "$repo" "$n" "$slug")
+  facts=$("$HERE/pr.sh" facts ${proof[@]+"${proof[@]}"} "$repo" "$n" "$slug")
   code=$?
 
   if [ "$code" != 0 ] && { [ "$code" != 3 ] || [ -z "$reason" ]; }
@@ -75,10 +77,9 @@ merge_it() {
 
   grep -q " head=$head$" <<< "$facts" || stop "the live head is not the one that you read"
 
-  title=$(ask_gh pr view "$n" --repo "$REPO_GH" --json title --jq .title) \
-    || stop "no answer from GitHub"
-  subject="$title (#$n)"
-  [ ! -s "$MSGS/$n.subject" ] || subject="$(head -1 "$MSGS/$n.subject") (#$n)"
+  # The merge check printed the subject that it accepted.
+  subject=$(sed -n 's/^subject: //p' <<< "$facts" | head -1)
+  [ -n "$subject" ] || stop "the merge check gave no subject"
 
   GH_SECONDS=120 ask_gh pr merge "$n" --repo "$REPO_GH" --squash \
     --match-head-commit "$head" --subject "$subject" \
@@ -108,7 +109,7 @@ then
   fi
 fi
 
-# Branches that stand on this one need its last head for join-squash.sh.
+# Branches that stand on this one need its last head for "join.sh squash".
 git -C "$REPO_CLONE" update-ref "refs/keep/$slug" "$head" \
   || echo "!! refs/keep/$slug was not written"
 
@@ -120,7 +121,7 @@ else
   echo "no package recorded"
 fi
 
-if "$HERE/clear-slug.sh" "$repo" "$slug" "$n" "$head"
+if "$HERE/worktree.sh" clear "$repo" "$slug" "$n" "$head"
 then
   place="Worktree removed"
 else

@@ -2,14 +2,15 @@
 
 ## Merge
 
-1. Run `watch-green.sh` in the background.
-2. Give its output file to `ready.sh`, and do the merge check.
+1. Run `pr.sh watch` in the background.
+2. Give its output file to `pr.sh ready`, or one pull request to `pr.sh facts`,
+   and do the merge check.
 3. `land.sh <repo> <n> <slug> <head> "<note>" <id> ...` with the full hash that
    you read and each package that the pull request delivers. Give the call 10
    minutes. With `"merge": "ask"`, add `--word "<the user's words>"`.
 4. A branch behind its base may merge. Then read the run on the base branch
    before the next group of merges.
-5. Run `clear-later.sh` after each group.
+5. Run `worktree.sh later` after each group.
 
 If `land.sh` stops after the merge, call it again as `land.sh --after` with the
 same arguments.
@@ -46,14 +47,14 @@ and pictures against `pull-request`, then read:
 | A build or test ran when its agent was stopped | that command |
 | Before a deploy | one full run on the exact commit |
 
-## The combined tree
+## Join: the combined tree
 
 Two branches can merge with no conflict and still be wrong. Prove the combined
 tree when open branches meet in one module or schema, in an interface and its
 callers, or in a list that a test compares.
 
 1. Order: the critical path first, then the smaller change.
-2. Run `prove-join.sh <repo> join-<name> <branch> ...`. On a conflict, resolve
+2. Run `join.sh prove <repo> join-<name> <branch> ...`. On a conflict, resolve
    it in the join worktree, keep the intent of both sides, commit, and run the
    same line again.
 3. Run it again with `-- <command>`: the compiler, the linter and the tests of
@@ -61,9 +62,9 @@ callers, or in a list that a test compares.
 4. Merge the first branch.
 5. Merge the base into the second branch, and make its files the same as in the
    join worktree.
-6. After the last merge, run `prove-join.sh --same <repo> join-<name>`. If the
+6. After the last merge, run `join.sh same <repo> join-<name>`. If the
    base also took other commits, compare only the files of the branches.
-7. `clear-slug.sh <repo> join-<name> join <last commit of the join>`
+7. `worktree.sh clear <repo> join-<name> join <last commit of the join>`
 
 When a branch leaves the group, take a new join name.
 
@@ -76,14 +77,14 @@ Stack a package only when it waits for one open pull request and nothing else.
 Two levels at most.
 
 ```bash
-make-worktrees.sh <repo>:<upper slug>:<lower slug>
+worktree.sh make <repo>:<upper slug>:<lower slug>
 make-run.py --stacked run.js <upper id>
 ```
 
 1. Name the lower branch and its pull request in the scope. The closer stops
    before the push.
 2. After the squash merge of the lower branch, run
-   `join-squash.sh <repo> <slug> <last lower head> <squash>`. The last head is
+   `join.sh squash <repo> <slug> <last lower head> <squash>`. The last head is
    at `refs/keep/<lower slug>`. On a conflict, resolve, commit and run it again.
 3. `git diff --stat origin/<base> HEAD` must show no file of the lower package.
 4. Start `<upper id>:close` without `--stacked`.
@@ -106,6 +107,9 @@ you merge the change that sets it. It also binds the deploy.
 `land.sh` logs each merge. Add by hand only decisions, follow-ups and deploy
 orders, with the time from `date -u`.
 
+After you check a delivery that `plan.py audit` names, run
+`plan.py done <repo#n> <id> ...`.
+
 In zsh, write `"${C}:refs/heads/x"`: `"$C:refs"` applies the modifier `:r`, and
 the push fails like a network fault.
 
@@ -118,7 +122,7 @@ and:
   name a package that it did not deliver.
 - The last run on each base branch is green on its newest commit.
 - `agents.py now` prints nothing, and `ps` shows no process of the swarm.
-- The scratch databases, RAM disks and worktrees are gone, and
-  `empty-trash.sh 0` ran.
+- The scratch databases, RAM disks and worktrees do not exist, and
+  `worktree.sh trash 0` ran.
 - Each follow-up in the ledger has an owner, and the user has the list of what
   waits for them.

@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 sys.dont_write_bytecode = True
@@ -406,10 +407,15 @@ def merged_pull_requests(repo):
 def audit():
     """Print each package with a sign of a delivery and no record of it."""
     left = [name for name in PACKAGES if name not in MERGED]
+    repos = sorted({PACKAGES[name]['repo'] for name in left})
     signs = []
 
-    for repo in sorted({PACKAGES[name]['repo'] for name in left}):
-        for item in merged_pull_requests(CONFIG['repos'][repo]['gh']):
+    with ThreadPoolExecutor() as pool:
+        merged = list(pool.map(
+            lambda repo: merged_pull_requests(CONFIG['repos'][repo]['gh']), repos))
+
+    for repo, items in zip(repos, merged):
+        for item in items:
             text = f'{item["title"]}\n{item["body"]}'
             place = f'{repo}#{item["number"]}'
 
@@ -443,20 +449,24 @@ def solo_signs(left):
             for name in solo if not any(agents.at_work(PACKAGES[name]['slug']))]
 
 
+def on_branch(repo, slug):
+    """Return the ids of the packages with this branch."""
+    return [name for name, package in PACKAGES.items()
+            if (package.get('repo'), package.get('slug')) == (repo, slug)]
+
+
 def show_waits(repo, slug):
     """Print each wait of the packages of a branch that is still open."""
-    for name, package in PACKAGES.items():
-        if package.get('repo') == repo and package.get('slug') == slug:
-            for need in package.get('needs', []):
-                if need not in MERGED:
-                    print(need)
+    for name in on_branch(repo, slug):
+        for need in PACKAGES[name].get('needs', []):
+            if need not in MERGED:
+                print(need)
 
 
 def show_id(repo, slug):
     """Print the ids of the packages with this branch."""
-    for name, package in PACKAGES.items():
-        if package.get('repo') == repo and package.get('slug') == slug:
-            print(name)
+    for name in on_branch(repo, slug):
+        print(name)
 
 
 def names_package(text, name):

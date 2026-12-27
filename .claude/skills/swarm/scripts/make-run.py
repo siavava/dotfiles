@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a workflow script for a list of packages from template/swarm.js.
+"""Write a workflow script for a list of packages from run-template.js.
 
 usage: make-run.py [option ...] <out.js> <id>[:build|:review|:close][:light] ...
 
@@ -29,7 +29,7 @@ import config as configuration
 import plan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE = os.path.join(HERE, '..', 'template', 'swarm.js')
+TEMPLATE = os.path.join(HERE, 'run-template.js')
 BLOCK = re.compile(r'(// CONFIG:BEGIN\n).*?(// CONFIG:END)', re.DOTALL)
 STAGES = ('build', 'review', 'close')
 CONFIG = plan.CONFIG
@@ -140,7 +140,7 @@ def choose_slots(packages, wanted):
 
 
 def block(packages, slots):
-    """Return the configuration block of a run."""
+    """Return the facts that the run file holds."""
     used = {package['repo'] for package in packages}
 
     return {
