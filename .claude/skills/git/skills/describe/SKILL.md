@@ -1,50 +1,56 @@
 ---
 name: describe
-description: Rewrite terse/generic commit messages on the branch to describe the actual changes
+description: Rewrite terse or generic commit messages on the current branch to describe the actual changes. This rewrites history. Use it when commits have messages such as "update" or "wip". Triggers - "/git:describe", "/describe-commits", "describe the commits", "reword the commit messages", "generic commit messages".
 ---
 
-# Describe Commits
+# Describe commits
 
-Rewrite vague or generic commit messages (`update`, `wip`, `fix stuff`, `enrich module`)
-on the current branch so each names what it actually changed — derived from the commit's
-files. Leaves already-good messages untouched.
-
-> NOTE: rewrites history. related to `/git:commit` and `/git:resign`.
+Rewrite vague or generic commit messages (`update`, `wip`, `fix stuff`,
+`enrich module`) on the current branch. Each new message names what the commit
+changed, derived from the commit's files. This rewrites history.
 
 ## Range
 
-- Default to **unpushed** commits only: `@{upstream}..HEAD` (or `main..HEAD` / a base the
-  user names). Rewriting pushed commits requires a force-push — do not touch them unless
-  the user explicitly accepts that.
+- Default to unpushed commits only: `@{upstream}..HEAD`, or `main..HEAD`, or a
+  base that the user names.
+- If the range contains pushed commits, stop. Tell the user that the rewrite
+  requires a force-push (`--force-with-lease`), and wait for explicit approval
+  before you rewrite them.
 - Confirm the range and count before rewriting.
 
-## How
+## Rewrite the messages
 
-- Use `git filter-branch --msg-filter` (or an equivalent rebase reword) keyed on each
-  commit's changed files via `git show --name-status --pretty=format: "$GIT_COMMIT"`.
-- Only rewrite messages that match the "generic" set the user points at (or obvious
-  placeholders); pass every other message through **unchanged**.
-- Derive the description from the changed paths: prefer Added/Modified files; fall back to
-  Renamed (destination) or Deleted paths for move/renumber commits. Turn file stems into a
-  short readable phrase; keep the repo's `(type):` prefix if it has one.
-- Make it **idempotent**: strip any existing generated suffix before appending, so
-  re-running doesn't double up.
+- Use `git filter-branch --msg-filter`, or an equivalent rebase reword. Key it
+  on each commit's changed files, from
+  `git show --name-status --pretty=format: "$GIT_COMMIT"`.
+- Rewrite only the generic messages that the user points at, or obvious
+  placeholders. Pass every other message through unchanged.
+- Derive the description from the changed paths. Prefer Added and Modified
+  files. For a move or renumber commit, use the Renamed (destination) or
+  Deleted paths.
+- Turn file stems into a short readable phrase. Keep the repo's `(type):`
+  prefix if it has one.
+- Strip any suffix that an earlier run generated before you append a new one,
+  so that a second run does not double it.
 
-## CRITICAL — signatures
+## Re-sign the range
 
-`git filter-branch` and history rewrites **strip GPG/SSH signatures and do not re-apply
-them**. If `commit.gpgsign=true` (or the branch's commits were signed), the rewrite leaves
-them unsigned. After rewriting, **re-sign the range** (`git rebase -f --gpg-sign <base>`,
-i.e. run `/git:resign`) and verify `git log --format='%G?'` shows all `G`.
+`git filter-branch` and other history rewrites remove GPG and SSH signatures and
+do not apply them again. If `commit.gpgsign=true`, or if the branch's commits
+were signed, invoke `git:resign` on the range after the rewrite
+(`git rebase -f --gpg-sign <base>`). Then check that `git log --format='%G?'`
+shows `G` for every commit in the range.
 
 ## Hard rules
 
-- Do NOT push. If the range was already pushed, stop and tell the user a force-push
-  (`--force-with-lease`) is required, and wait for explicit approval.
-- Do NOT change commit content, author, or dates — only messages (and re-signing).
-- Keep the `refs/original/` backup filter-branch creates until the user is satisfied.
+- Do not push.
+- Change only messages and signatures. Do not change commit content, author or
+  dates.
+- Keep the `refs/original/` backup that `git filter-branch` creates until the
+  user is satisfied.
 
 ## Report
 
-Show a sample of before→after messages, confirm 0 generic messages remain in range, and
-confirm signatures are intact (all `G`) if signing is on. Then stop.
+Show a sample of messages before and after. Check that 0 generic messages remain
+in the range, and report the result. If signing is on, also report whether every
+commit shows `G`. Then stop.
