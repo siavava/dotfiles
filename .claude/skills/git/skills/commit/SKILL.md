@@ -1,44 +1,42 @@
 ---
 name: commit
-description: Commit working-tree changes as granular, conventionally-formatted commits
+description: Commit working-tree changes as granular, conventionally-formatted commits, one per concern. Use it when the user asks to commit. Triggers - "/git:commit", "/commit", "commit this", "commit the changes".
 ---
 
-# Commit Code Changes
+# Commit code changes
 
-Commit the current working-tree changes.
-
-> NOTE: related to `/git:push`
-
-Follow these rules exactly:
+Commit the current working-tree changes. To push them, see `git:push`.
 
 ## Grouping
 
-- **Fold patches and fixes for the same thing into one commit.** Several edits that
-  together address a single concern (one feature, one bug, one figure, one component)
-  belong in the same commit, even across multiple files.
-- **Separate unrelated changes into separate commits.** Do not lump distinct concerns
-  together. Prefer several small, logically-scoped commits over one mixed commit.
-- Inspect `git status --short` and `git diff` first, then decide the grouping before
-  staging anything. Stage each group explicitly by path (`git add <paths>`) — never
-  blanket-stage unrelated work.
+1. Inspect `git status --short` and `git diff`.
+2. Decide the groups before you stage anything.
+   - Put all edits for one concern (one feature, bug, figure or component) in
+     one commit, even across multiple files. Include its patches and fixes.
+   - Put unrelated changes in separate commits. Prefer several small commits
+     to one mixed commit.
+3. Stage each group by path (`git add <paths>`). Never stage unrelated work
+   with a blanket `git add`.
 
 ## Message format
 
-- Use the established convention: `(type): <short, lowercase description>`.
-- Types in use: `feat`, `fix`, `update`, `cleanup` (use the one that fits).
-- **The description is an action**: start it with an imperative verb (add, fix,
-  migrate, move, drop, rewrite, rename, test, …) saying what the commit does.
+- Write the subject as `(type): <short, lowercase description>`.
+- Use the type that fits: `feat`, `fix`, `update` or `cleanup`.
+- Start the description with an imperative verb that says what the commit does
+  (add, fix, migrate, move, drop, rewrite, rename, test, …).
   - BAD: `(feat): the timeline as a route, threaded through the page`
   - GOOD: `(feat): migrate timeline to a separate route`
-- Keep the subject to one short line, matching the existing `git log` style.
-- Add a body only where context is genuinely needed, as one short paragraph (a few
-  lines at most). No essays, no bullet lists.
+- Keep the subject to one short line that matches the existing `git log` style.
+- Add a body only where the reader needs context. Write one short paragraph of
+  a few lines at most, with no bullet list.
 
 ## Hard rules
 
-- **NEVER add Claude as a co-author.** Do not append any `Co-Authored-By` trailer or
-  any "Generated with Claude" line to commit messages.
-- Do not push unless explicitly asked.
-- Do not amend or rewrite existing commits unless explicitly asked.
+- Never add Claude as a co-author. Do not append a `Co-Authored-By` trailer or
+  a "Generated with Claude" line to a commit message.
+- Do not push unless the user explicitly asks.
+- Do not amend or rewrite existing commits unless the user explicitly asks.
 
-After committing, show the resulting `git log --oneline` for the new commits.
+## Report
+
+Show `git log --oneline` for the new commits.
