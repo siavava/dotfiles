@@ -1,5 +1,5 @@
 ---
-name: update-deps
+name: deps
 description: Merge the current repository's open Dependabot pull requests. Squash-merges the green ones serially, then fixes the red ones from their CI logs, or closes an unsupported bump with a Dependabot ignore. Needs gh with write access. Trigger on "merge the dependabot PRs", "update deps", "deal with the dependency bumps", "more PRs upstream", or after Dependabot opens a batch.
 ---
 
@@ -69,7 +69,7 @@ two bumps that pass alone can fail together. From the repo root, in the
 background (about five minutes per PR):
 
 ```bash
-~/.claude/skills/update-deps/merge-loop.sh -c "check,Vercel" \
+~/.claude/skills/pr/skills/deps/merge-loop.sh -c "check,Vercel" \
   -t "Co-authored-by: <bot> <email>" \
   "13|(deps): bump 12 minor and patch dependencies" "12|(deps): bump spago to 1.0.5" …
 ```

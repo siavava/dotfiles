@@ -1,11 +1,11 @@
 ---
-name: pull-request
+name: rules
 description: The shape of every pull request and the rule for merging one. Use it BEFORE you open a pull request, write or edit a PR title or body, or merge. Triggers - "open a PR", "PR body", "PR description", "gh pr create", "gh pr edit", "merge the PR".
 ---
 
 # Pull requests
 
-For the wording of the body, invoke `repo-text`.
+For the wording of the body, invoke `text:technical` (was `repo-text`).
 
 ## Shape
 

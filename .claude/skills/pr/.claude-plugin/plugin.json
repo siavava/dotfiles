@@ -1,0 +1,6 @@
+{
+  "name": "pr",
+  "version": "1.0.0",
+  "description": "Pull requests: their shape, stacks, squash merges and dependency bumps.",
+  "author": { "name": "siavava" }
+}

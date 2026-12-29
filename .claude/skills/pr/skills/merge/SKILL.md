@@ -1,6 +1,6 @@
 ---
-name: sm
-description: Squash-merge the open pull requests of the current repository, one at a time, each only after every check on its head commit is green. Handles the rebase of the next pull request, stacks, a shared generated inventory and the submodule bump in a parent repo. Trigger on "/sm", "squash-merge", "merge the open PRs once green", "merge when green".
+name: merge
+description: Squash-merge the open pull requests of the current repository, one at a time, each only after every check on its head commit is green. Handles the rebase of the next pull request, stacks, a shared generated inventory and the submodule bump in a parent repo. Trigger on "/pr:merge", "/sm", "squash-merge", "merge the open PRs once green", "merge when green".
 ---
 
 # Squash-merge

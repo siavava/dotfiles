@@ -1,6 +1,6 @@
 ---
 name: stack
-description: Split a large change into a stack of small, dependent GitHub pull requests. Create, link, change and sync a stack. To merge one, use /sm. Trigger on "/stack", "stack these PRs", "stacked PRs", "split this into smaller PRs", "this PR depends on that one", or when a new pull request must build on an open one.
+description: Split a large change into a stack of small, dependent GitHub pull requests. Create, link, change and sync a stack. To merge one, use /pr:merge. Trigger on "/pr:stack", "/stack", "stack these PRs", "stacked PRs", "split this into smaller PRs", "this PR depends on that one", or when a new pull request must build on an open one.
 ---
 
 # Stacked pull requests
@@ -23,11 +23,11 @@ Before the first use of a stack in a repository, read
 
 ## Rules
 
-- Invoke `pull-request` for each layer's title and body. Branch names, signing
+- Invoke `pr:rules` (was `pull-request`) for each layer's title and body. Branch names, signing
   and identity: the user's CLAUDE.md.
 - Each layer passes lint and tests alone. Do not repair a layer in the next one.
 - Push the stack once, when all layers are ready.
-- Merge only on the user's word, with `/sm`, never `gh pr merge`. Approval of
+- Merge only on the user's word, with `/pr:merge` (was `/sm`), never `gh pr merge`. Approval of
   one layer does not cover those above it.
 - Only one session pushes to a stack's branches.
 - Never run these, because they open a prompt or a full-screen view:
@@ -36,7 +36,7 @@ Before the first use of a stack in a repository, read
 
 ## Setup
 
-Ask the user before you install GitHub's extension. Linking and `/sm` work
+Ask the user before you install GitHub's extension. Linking and `/pr:merge` work
 without it.
 
 ```bash
