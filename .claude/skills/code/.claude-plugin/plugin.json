@@ -1,0 +1,6 @@
+{
+  "name": "code",
+  "version": "1.0.0",
+  "description": "How code is laid out, per language: atomic modules that compose, tests, lint and gates.",
+  "author": { "name": "siavava" }
+}
