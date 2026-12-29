@@ -8,7 +8,8 @@ description: The structure every Vue or Nuxt repository follows - atomic compone
 Invoke `code:base` and obey it.
 
 The coming-soon site (`~/workspace/literal/coming-soon`) is the reference.
-The personal blog, `literal-blog` and the product's platform repo follow it.
+The personal blog, `literal-blog` and the `platform` repo of the `detail`
+product have the same structure.
 
 - **Components** are atomic. A component does one thing. Build a larger one
   from smaller ones.
@@ -17,21 +18,22 @@ The personal blog, `literal-blog` and the product's platform repo follow it.
 - **Stateless logic** that is long or shared goes in utils, as pure
   functions and data.
 - **Styles** are scoped to the component that uses them. A style that
-  several components share goes in `@/styles/<something>.sass` as mixins,
-  `@use`d from the scoped block.
+  several components share goes in `@/styles/<something>.sass` as a mixin.
+  `@use` that file from the scoped block.
 - **Grouping**: related components, composables and utils go in
   subdirectories. Set `pathPrefix: false` for component names when it
   helps. Give a util folder an `index.ts` barrel.
 - **Auto-imports**: `imports.dirs` covers `~/composables/**`, `~/utils/*`
-  and `~/utils/*/index.ts`. App code does not import these by path.
-- **Lint**: eslint and markdownlint pass before you report a change done.
-  If a repo has no eslint, markdownlint or line-length check, set them up
-  as coming-soon has them.
-- **Domain logic** goes in `app/lib/<area>/`, imported by path, with a
-  README table in each folder.
+  and `~/utils/*/index.ts`. App code does not import composables or utils
+  by path.
+- **Domain logic** goes in `app/lib/<area>/`, with a README table in each
+  folder. App code imports it by path.
 - **Workspace packages** (`packages/*`) are grouped by concern, export
   through subpaths in `package.json`, and never import the app. A package
   has its own tests and README.
+- **Lint**: eslint and markdownlint pass before you report a change done.
+  If a repo has no eslint, markdownlint or line-length check, set up the
+  missing ones as coming-soon has them.
 
-`references/evidence.md` has the sources and the rest of the owner's Vue
-rules.
+`references/evidence.md` has the sources and more of the user's Vue rules:
+function length, `provide`/`inject`, `useTemplateRef` and `shallowRef`.

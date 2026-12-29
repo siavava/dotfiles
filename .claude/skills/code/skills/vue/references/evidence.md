@@ -4,8 +4,8 @@ Memory files are in `~/.claude/projects/-Users-siavava/memory/`.
 
 | Rule | Source |
 |---|---|
-| Atomic components, composables, utils, scoped styles, grouping, auto-imports, lint | The skill as the owner wrote it; `vue-code-conventions.md` (2026-10-31); `~/workspace/literal/coming-soon` |
-| `app/lib/<area>/` by path, README tables | `vue-code-conventions.md`; the platform repository's `app/lib` |
+| Atomic components, composables, utils, scoped styles, grouping, auto-imports, lint | The skill as the user wrote it; `vue-code-conventions.md` (2026-10-31); `~/workspace/literal/coming-soon` |
+| `app/lib/<area>/` by path, README tables | `vue-code-conventions.md`; the platform repo's `app/lib` |
 | Workspace packages | `vue-code-conventions.md`: "grouped by concern, with barrels as their export surfaces"; `platform/packages` (8) and `web/shared/packages` (12) |
 
 ## More rules from `vue-code-conventions.md`
@@ -18,7 +18,7 @@ Memory files are in `~/.claude/projects/-Users-siavava/memory/`.
 - Each folder has a README table in the form of
   `web/blog/app/composables/*/README.md`.
 
-## Repositories differ
+## Repos differ
 
 - Root barrel: `web/shared` always has one. The platform's `ai`, `text`
   and `memory` packages have none, and `packages/ai` forbids it.
@@ -28,5 +28,5 @@ Memory files are in `~/.claude/projects/-Users-siavava/memory/`.
   and `server/utils` has 92 files in one folder. Do not copy this.
 
 There is no `code:typescript`. TypeScript outside Vue components is in the
-Nuxt repositories and in their packages, which this skill covers. The
-`e2e` repository is one test harness with its own layout.
+Nuxt repos and in their packages, which this skill covers. The
+`e2e` repo is one test harness with its own layout.
