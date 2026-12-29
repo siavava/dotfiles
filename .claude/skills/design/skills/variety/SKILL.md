@@ -1,5 +1,5 @@
 ---
-name: ai-design-homogeneity-review
+name: variety
 description: Audit a website, web app or frontend repo for the default typography and styling choices that make AI-built UIs look interchangeable (Inter or Geist left as-is, blanket tracking-tight, tiny uppercase eyebrows, purple gradients, untouched Tailwind/shadcn starter values) and propose brand-aware fixes. Use when someone asks why their site looks generic, AI-made, templated or "like every other shadcn app", or asks for a font, typography or visual-defaults review of a site or codebase.
 ---
 
