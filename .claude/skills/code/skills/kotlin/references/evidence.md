@@ -22,13 +22,13 @@ are in `~/.claude/projects/-Users-siavava/memory/`.
 
 - Feature to feature: the README forbids it, but 8 such dependencies exist
   (for example `reader` on `chat` and `editor`), with no cycle. For a new
-  one, move the shared part to `data` or `design`, or ask the owner.
+  one, move the shared part to `data` or `design`, or ask the user.
 - File size: 6 main files are past 1000 lines, mostly `client/…/LiveX.kt`.
   No tool checks it.
 - README per folder: none. The root README has a module table, and it is
   out of date. Add a folder README when you add a module (inference).
 - Tests of `client`, `feature/plan` and `feature/editor` are flat.
-- Width: android stops at 100. The owner's general rule permits a rare
+- Width: android stops at 100. The user's general rule permits a rare
   line up to 130.
 - core's `android/` module has 2-space indent and no ktlint.
 
@@ -36,7 +36,7 @@ are in `~/.claude/projects/-Users-siavava/memory/`.
 
 From `detail-android-app.md`:
 
-- A gate without `ktlintCheck` let a pull request break `main`.
+- A gate without `ktlintCheck` let a PR break `main`.
 - "building on fixtures" in the Gradle log means that core was not built.
 - Toolchain: AGP with built-in Kotlin (no `kotlin.android` plugin),
   Compose that needs `compileSdk` 37.1. Read the `-sources.jar` for current
