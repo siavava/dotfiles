@@ -5,18 +5,19 @@ description: Squash-merge the open pull requests of the current repository, one 
 
 # Squash-merge
 
-Scope: the pull requests the user names, else every open one by the user.
-Merge a bot's pull request only when the user names it.
+Scope: the PRs the user names, else every open PR by the user. Merge a
+bot's PR only when the user names it.
 
 ## Rules
 
 - No `gh pr merge --auto`, merge queue or merge-when-ready.
-- Merge one at a time, pinned to the sha the checks ran on.
-- Green means every check on the head is `SUCCESS`, `SKIPPED` or `NEUTRAL`.
-  On a failure, read the log, then fix the cause or report it. Rerun a
-  check once, only when its log shows a flake, and say so.
+- Merge one PR at a time, pinned to the sha the CI checks ran on.
+- Green means every CI check on the head commit is `SUCCESS`, `SKIPPED` or
+  `NEUTRAL`. If a CI check fails, read its log, then fix the cause or
+  report it. Rerun a CI check once, only when its log shows a flake, and
+  say so in the report.
 - Give every wait a deadline.
-- Identity, signing and bot trailers: the user's CLAUDE.md.
+- For identity, signing and bot trailers, obey the user's CLAUDE.md.
 
 ## Steps
 
@@ -31,9 +32,9 @@ gh api repos/{owner}/{repo}/stacks \
   --jq '.[] | {number, layers: [.pull_requests[].number]}'
 ```
 
-Order: a pull request's base first, then the green ones, then oldest
-first. If a dependent pull request is not in a GitHub stack, retarget it
-to the real base after its base merges.
+Order: a PR's base before the PR, then the green PRs, then oldest first. If
+a dependent PR is not in a GitHub stack, retarget it to the real base after
+the PR below it merges.
 
 If the same generated file (a `.cloc`, a line or file count) is in two or
 more diffs (`gh pr diff <n> --name-only`), read
@@ -42,27 +43,28 @@ merge.
 
 ### 2. Merge
 
-Before each merge, make the body match the diff, and add any result it
-promised "once CI finishes" (`gh pr edit <n> --body-file`).
+Before each merge, make the PR body match the diff. Add any result that the
+body promised "once CI finishes" (`gh pr edit <n> --body-file <file>`).
 
-A layer of a stack (listed by the `stacks` call): read
-[references/stacks.md](references/stacks.md) and use its call. `gh pr
-merge` cannot merge a layer.
+If the PR is a layer of a stack (the `stacks` call in step 1 lists it), read
+[references/stacks.md](references/stacks.md) and use its merge call.
+`gh pr merge` cannot merge a layer.
 
 ```bash
 gh pr merge <n> --squash --match-head-commit <sha> --subject "<title> (#<n>)"
 gh pr view <n> --json state,mergeCommit --jq '.state + " " + .mergeCommit.oid'
 ```
 
-- The user's own pull request keeps GitHub's default squash body. A bot's
-  takes `--body` with only the trailer.
-- Delete the branch only where the repo deletes branches on merge.
-- Confirm `MERGED` and record the sha.
+- The user's own PR keeps GitHub's default squash body. For a bot's PR, add
+  `--body` with only the trailer.
+- Delete the branch only if `delete_branch_on_merge` is `true`.
+- Check that the state is `MERGED`, and record the merge sha.
 
-### 3. Catch up the next pull request
+### 3. Update the next PR
 
-Poll `mergeStateStatus` with a deadline while it is `UNKNOWN`. Rebase when
-it is `BEHIND` or `DIRTY`, or when the merge changed CI workflow files:
+While the next PR's `mergeStateStatus` is `UNKNOWN`, poll it, with a
+deadline. Rebase the PR if the status is `BEHIND` or `DIRTY`, or if the last
+merge changed CI workflow files:
 
 1. In a worktree of the branch: `git fetch origin <base>`, then
    `git rebase origin/<base>`.
@@ -70,23 +72,24 @@ it is `BEHIND` or `DIRTY`, or when the merge changed CI workflow files:
    [references/conflicts.md](references/conflicts.md).
 3. Run the repo's lint, typecheck or fast tests. Check that signed commits
    are still signed (`git log --format=%G?`).
-4. `git push --force-with-lease`, only to the user's own branch. Ask first
-   for someone else's. Ask a bot to rebase its own (`@dependabot rebase`).
+4. Run `git push --force-with-lease`, only to the user's own branch. For
+   another person's branch, ask the user first. For a bot's branch, comment
+   so that the bot rebases it (`@dependabot rebase`).
 
-Then wait, in the background, and return to step 2:
+Then wait for the CI checks, in the background, and return to step 2:
 
 ```bash
 timeout 45m gh pr checks <n> --watch --interval 30
 ```
 
-On a timeout, report the checks still pending.
+On a timeout, report the CI checks that are still pending.
 
 ### 4. Finish
 
-1. Report the base branch's push run for the last merge
+1. Find the result of the base branch's push run for the last merge
    (`gh run list --branch <base> --limit 5`). A run skipped because the
    same tree already passed is a pass.
-2. If an inventory was held back, refresh it now
+2. If you took an inventory off the branches, refresh it now
    ([references/inventories.md](references/inventories.md)).
 3. If `grep -l <repo> ../*/.gitmodules ../.gitmodules` finds a parent
    repo, read [references/parent-bump.md](references/parent-bump.md)
@@ -94,6 +97,6 @@ On a timeout, report the checks still pending.
 4. Stop every watch you started. Offer to remove the merged branches'
    worktrees.
 
-Report, per pull request: the merge sha, what it needed first, the base
-run, and the parent bump's sha and run. Also the inventory refresh's sha,
-and each pull request left unmerged with the reason.
+Report, for each PR: the merge sha, what it needed before the merge, the
+base run, and the parent bump's sha and run. Also report the inventory
+refresh's sha, and each PR left unmerged with the reason.
