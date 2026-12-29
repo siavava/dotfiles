@@ -2,7 +2,7 @@
 
 ## Diagnose
 
-- **CI**: find the run by full SHA, skipping `event=dynamic` (Dependabot's
+- **CI**: find the run by the full head SHA, skipping `event=dynamic` (Dependabot's
   updater):
 
   ```bash
@@ -11,8 +11,8 @@
   gh run view <id> --log-failed
   ```
 
-- **Vercel preview**: the deployment id is at the end of the check's `targetUrl`.
-  Run `vercel inspect dpl_<id> --scope <team> --logs` and grep for `[error]`,
+- **Vercel preview**: the deployment id is at the end of the CI check's
+  `targetUrl`. Run `vercel inspect dpl_<id> --scope <team> --logs` and grep for `[error]`,
   `Restored build cache` and `packages installed`.
 - **`failure` deploy status on an intermediate main commit**: usually a build the
   host cancelled for a newer commit. Check only the latest commit.
@@ -29,14 +29,14 @@
    enough, bump the peer in the same branch.
 3. **Deploy-only failure** that a clean local production build does not reproduce:
    suspect the host's restored build cache. Push the other fixes first. If a fresh
-   build still fails, let the user pick: a dashboard redeploy without cache, or a
-   no-cache env var.
+   build still fails, ask the user to choose: a dashboard redeploy without cache,
+   or a no-cache env var.
 4. **A major the toolchain cannot run yet**: the error is inside a tool that loads
    the package's internals (`ERR_PACKAGE_PATH_NOT_EXPORTED`, "is not a function"
    from a plugin, a parser that rejects the version). Check every consumer with
    `bun pm view <consumer>@latest peerDependencies --json` (or `npm view`). If the
-   latest releases still cap below the major, no code fix exists. Example:
-   TypeScript 7.0.2 ships no JS compiler API, `vue-tsc` loads
+   peer ranges of the latest releases still end below the major, no code fix
+   exists. Example: TypeScript 7.0.2 ships no JS compiler API, `vue-tsc` loads
    `typescript/lib/tsc`, and typescript-eslint peers at `<6.1`. After the user
    agrees:
    - Comment `@dependabot ignore this major version` on the PR. Dependabot closes
@@ -86,12 +86,14 @@ git add package.json bun.lock && git alt commit -m "(update): merge main into th
 
 Then:
 
-1. Confirm that `git diff --stat origin/main` lists only the PR's files.
+1. Check that `git diff --stat origin/main` lists only the PR's files.
 2. Run the full production build.
-3. Push, wait for every check, and merge.
-4. `git worktree remove --force <path>`.
+3. Push, and wait for every CI check.
+4. Merge the PR, with the squash subject and body from section 1 of `pr:deps`.
+5. Remove your scratch worktree: `git worktree remove --force <path>`.
 
 A grouped PR (`gh pr view N --json body` lists its bumps) can hide several
-failures behind the first. For several red PRs, fix in parallel with subagents,
-one worktree each, and merge serially, with main merged into each after the
-previous merge.
+failures behind the first.
+
+For several red PRs, fix in parallel with subagents, one worktree each. Merge the
+PRs serially. After each merge, merge main into the next PR's branch.
