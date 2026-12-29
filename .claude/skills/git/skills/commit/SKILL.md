@@ -1,4 +1,5 @@
 ---
+name: commit
 description: Commit working-tree changes as granular, conventionally-formatted commits
 ---
 
@@ -6,7 +7,7 @@ description: Commit working-tree changes as granular, conventionally-formatted c
 
 Commit the current working-tree changes.
 
-> NOTE: related to `/push`
+> NOTE: related to `/git:push`
 
 Follow these rules exactly:
 

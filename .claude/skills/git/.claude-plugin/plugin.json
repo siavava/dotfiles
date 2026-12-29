@@ -1,0 +1,6 @@
+{
+  "name": "git",
+  "version": "1.0.0",
+  "description": "Local git work: commit, push, split, re-sign and reword commits.",
+  "author": { "name": "siavava" }
+}

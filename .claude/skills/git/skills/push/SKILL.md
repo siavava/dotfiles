@@ -1,4 +1,5 @@
 ---
+name: push
 description: Push the current branch to its remote
 ---
 
@@ -6,7 +7,7 @@ description: Push the current branch to its remote
 
 Push the current branch to its remote with `git push`.
 
-> NOTE: related to `/commit`
+> NOTE: related to `/git:commit`
 
 Follow these rules exactly:
 

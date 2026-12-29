@@ -1,4 +1,5 @@
 ---
+name: tidy
 description: Remove narration/noise comments repo-wide, keeping doc-comments and directives
 ---
 
@@ -8,7 +9,7 @@ Strip comments that only **narrate** what the code does or restate the obvious, 
 keeping the comments that carry real information. Language-agnostic. This edits source
 only — it does not commit or push.
 
-> NOTE: related to `/commit`. Run this before committing, then review the diff.
+> NOTE: related to `/git:commit`. Run this before committing, then review the diff.
 
 ## Scope
 

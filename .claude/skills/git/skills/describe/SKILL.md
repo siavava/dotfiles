@@ -1,4 +1,5 @@
 ---
+name: describe
 description: Rewrite terse/generic commit messages on the branch to describe the actual changes
 ---
 
@@ -8,7 +9,7 @@ Rewrite vague or generic commit messages (`update`, `wip`, `fix stuff`, `enrich 
 on the current branch so each names what it actually changed — derived from the commit's
 files. Leaves already-good messages untouched.
 
-> NOTE: rewrites history. related to `/commit` and `/resign`.
+> NOTE: rewrites history. related to `/git:commit` and `/git:resign`.
 
 ## Range
 
@@ -34,7 +35,7 @@ files. Leaves already-good messages untouched.
 `git filter-branch` and history rewrites **strip GPG/SSH signatures and do not re-apply
 them**. If `commit.gpgsign=true` (or the branch's commits were signed), the rewrite leaves
 them unsigned. After rewriting, **re-sign the range** (`git rebase -f --gpg-sign <base>`,
-i.e. run `/resign`) and verify `git log --format='%G?'` shows all `G`.
+i.e. run `/git:resign`) and verify `git log --format='%G?'` shows all `G`.
 
 ## Hard rules
 

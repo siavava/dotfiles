@@ -1,14 +1,15 @@
 ---
+name: recommit
 description: Split a large or mixed working tree into granular, size-capped semantic commits
 ---
 
 # Recommit (granular, size-capped)
 
-The heavy-duty companion to `/commit`, for when the working tree is a **large or mixed
+The heavy-duty companion to `/git:commit`, for when the working tree is a **large or mixed
 pile** of changes (a big feature branch, a bulk edit, a long-running uncommitted session).
 Break it into many small, semantically-scoped commits, none of them huge.
 
-> NOTE: related to `/commit` and `/push`. For a handful of tidy changes, use `/commit`.
+> NOTE: related to `/git:commit` and `/git:push`. For a handful of tidy changes, use `/git:commit`.
 
 ## Grouping (semantic first, then size)
 

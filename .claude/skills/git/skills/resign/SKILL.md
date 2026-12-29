@@ -1,4 +1,5 @@
 ---
+name: resign
 description: Re-sign unsigned commits on the current branch (e.g. after a history rewrite)
 ---
 
@@ -8,11 +9,11 @@ Re-sign commits on the current branch that ended up **unsigned** — most often 
 history rewrite (`git rebase`, `git filter-branch`, `git commit-tree`) dropped their
 GPG/SSH signatures. Restores the branch to fully-signed.
 
-> NOTE: related to `/commit`, `/describe-commits`.
+> NOTE: related to `/git:commit`, `/git:describe`.
 
 ## When to use
 
-- After `/describe-commits` or any `filter-branch`/rebase that stripped signatures.
+- After `/git:describe` or any `filter-branch`/rebase that stripped signatures.
 - When `git log --format='%h %G? %s'` shows `N` (unsigned) on commits that should be `G`.
 
 ## Steps
@@ -41,4 +42,4 @@ GPG/SSH signatures. Restores the branch to fully-signed.
 ## Report
 
 Show the before/after `%G?` counts and confirm the whole range is `G`. If a push is
-needed, say so and wait for an explicit `/push`.
+needed, say so and wait for an explicit `/git:push`.
