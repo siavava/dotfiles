@@ -46,8 +46,10 @@ folder and give its path.
   comments, error messages, commit bodies or PR bodies. Invoke
   `text:interface` (was `interface-text`) before you write text a person
   reads in the product.
-- **Code**: doc-comments only. In a Vue or Nuxt repo, invoke
-  `vue-nuxt-structure`.
+- **Code**: doc-comments only. Invoke the `code:` skill of the language
+  before you add or move a module: `code:vue` (was `vue-nuxt-structure`),
+  `code:rust`, `code:python`, `code:swift`, `code:kotlin`,
+  `code:purescript`, `code:haskell`. For another language, `code:base`.
 - **Dev server**: start it without asking, on your own port. If
   `preview_start` waits on approval, use a background shell command and
   `navigate`.
