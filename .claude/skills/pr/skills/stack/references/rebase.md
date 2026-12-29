@@ -11,12 +11,13 @@ gh stack rebase --upstack
 gh stack push
 ```
 
-Exit code 3 is a conflict. Resolve and `git add` the files it names, then run
-`gh stack rebase --continue`. `gh stack rebase --abort` restores each branch.
+Exit code 3 is a conflict. Resolve the files that the output names, `git add`
+them, then run `gh stack rebase --continue`. To restore each branch instead,
+run `gh stack rebase --abort`.
 
 ## Follow main
 
-This fetches, rebases each layer and pushes:
+This command fetches, rebases each layer and pushes:
 
 ```bash
 gh stack sync
@@ -25,7 +26,7 @@ gh stack sync
 - **Exit code 3:** a conflict, with all branches unchanged. Run
   `gh stack rebase` and resolve it there.
 - **"Sync aborted" with exit code 0:** the local stack and GitHub's differ, and
-  nothing changed. Read both, then ask which one to keep.
+  nothing changed. Read both stacks, then ask the user which one to keep.
 
 ## After each rebase
 

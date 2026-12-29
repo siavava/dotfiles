@@ -1,4 +1,4 @@
-# Rollout of stacked pull requests
+# Rollout of stacked PRs
 
 Written on 2026-12-24. Update this file after each step.
 
@@ -7,9 +7,10 @@ Written on 2026-12-24. Update this file after each step.
 - With squash, each layer becomes one commit on `main`.
 - Reviews and required checks are evaluated against `main`, not against the
   branch below.
-- `github.event.pull_request.stack` has a pull request's position, so a workflow
-  can skip an expensive job on some layers.
-- Our repositories have no required checks, so `/pr:merge` must read each layer's.
+- `github.event.pull_request.stack` has a PR's position, so a workflow can
+  skip an expensive job on some layers.
+- Our repos have no required CI checks, so `/pr:merge` must read the CI checks
+  of each layer.
 - A stack of 3 layers has 3 CI runs. The records of `platform`, `server` and
   `pharos` skip jobs whose inputs passed before, so the rebase after a merge
   should cost little.
@@ -22,13 +23,14 @@ Written on 2026-12-24. Update this file after each step.
 
 1. **Trial:** link dissect #19 and #21, which already build on each other. Merge
    them with `/pr:merge` once the user approves.
-2. **Open points:** answer them from the trial, and correct the two skills.
+2. **Open points:** answer them from the trial, and correct
+   `pr:stack` and `pr:merge`.
 3. **Other skills:** teach `work:operator` (its brief and `merge-train.sh`) and
    `work:swarm` to use a stack for tasks that depend on each other.
-4. **Product repositories:** use a stack for the next feature that needs two or
-   more dependent pull requests.
+4. **Product repos:** use a stack for the next feature that needs two or more
+   dependent PRs.
 5. **CI, only if the minutes grow:** run the expensive jobs on the lowest open
-   layer only. The others get them when they become the lowest.
+   layer only. Each other layer gets them when it becomes the lowest.
 
 ## Open points
 
