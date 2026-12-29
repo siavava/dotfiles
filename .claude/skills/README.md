@@ -51,6 +51,14 @@ directory, which the dotfiles repo tracks.
 | `work:swarm` | `swarm` | Build a large plan in parallel |
 | `work:handoff` | `handoff` | Write the state of a session for the next |
 | `work:distill` | `git-good` | Turn a session's method into a skill |
+| `code:base` | new | Code rules for every language |
+| `code:vue` | `vue-nuxt-structure` | Vue and Nuxt, and their packages |
+| `code:rust` | new | Rust crates and modules |
+| `code:python` | new | Python packages |
+| `code:swift` | new | Swift apps and packages |
+| `code:kotlin` | new | Kotlin and Android modules |
+| `code:purescript` | new | PureScript in a Nuxt app |
+| `code:haskell` | new | Haskell libraries (weak evidence) |
 
 ## Decisions
 
@@ -61,8 +69,26 @@ directory, which the dotfiles repo tracks.
   `text/skills/simple`. Its `SKILL.md` is not changed.
 - A name is one plain word. `choreograph`, `operator`, `swarm` and `stack`
   kept theirs.
-- Not grouped: `vue-nuxt-structure` and `author-course-notes` have no
-  related skill. `find-skills` is a third-party link.
+- Not grouped: `author-course-notes` has no related skill. `find-skills`
+  is a third-party link.
+
+## The code group
+
+- The prefix is `code`. The skills give layout, names, tests and gates,
+  so `structure` was too narrow. `lang` does not fit `code:base`, and
+  `repo` reads as git work.
+- Names are lower case. `code:Vue` loads, but then a typed name must have
+  the capital, and no other name has one.
+- `code:base` has the rules of every language. A language skill invokes
+  it and adds only what is specific to the language.
+- Each skill has `references/evidence.md`: the repository paths and
+  memory files behind each rule, the rules that are an inference, and the
+  points where the repositories differ.
+- A repository's own rule wins over a skill.
+- No `code:typescript`: TypeScript outside Vue components is in the Nuxt
+  repositories and their packages, which `code:vue` covers.
+- `code:haskell` is from one small library that has no CI. Its tool rules
+  are a proposal.
 
 ## Old names
 
@@ -82,7 +108,7 @@ cd ~ && git rm -r -q .claude/commands \
   .claude/skills/{asd-ste100,choreograph,improve-animations,interface-text} \
   .claude/skills/{make-interfaces-feel-better,operator,pull-request} \
   .claude/skills/{repo-text,review-animations,sm,stack,sub-session} \
-  .claude/skills/{swarm,update-deps}
+  .claude/skills/{swarm,update-deps,vue-nuxt-structure}
 ```
 
 Then remove the "(was `old-name`)" notes from `~/.claude/CLAUDE.md`, the
