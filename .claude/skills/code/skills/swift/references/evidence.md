@@ -19,13 +19,13 @@ Memory files are in `~/.claude/projects/-Users-siavava/memory/`.
 ## Not current practice
 
 - File size: 7 app files in ios and 42 in mac are past 1000 lines. No tool
-  checks it. The limit is the owner's goal (`code-file-size-and-tests.md`).
-- README per folder: no Swift repository has one. The root README has a
+  checks it. The limit is the user's goal (`code-file-size-and-tests.md`).
+- README per folder: no Swift repo has one. The root README has a
   layout table. Add a folder README when you add a folder (inference from
   `dissect-repo.md` and `vue-code-conventions.md`).
 - Test folders are flat, not a mirror of the source folders.
 
-## Repositories differ
+## Repos differ
 
 - Past 100 columns: ios fails, mac warns and fails past 130, core's Swift
   is not linted.
