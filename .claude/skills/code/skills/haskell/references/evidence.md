@@ -7,7 +7,7 @@ The evidence is weak. Read on 2026-12-28:
 - `~/workspace/statics/functional-scraper/haskell`: code from 2022-2023
   that its README calls legacy. Do not copy it.
 
-No session transcript and no memory file has a rule of the owner's that is
+No session transcript and no memory file has a rule of the user's that is
 specific to Haskell.
 
 | Rule | Source |
@@ -23,10 +23,10 @@ specific to Haskell.
 
 ## Proposal, not practice
 
-- The repository has no formatter, linter, CI, Makefile or test framework.
+- The repo has no formatter, linter, CI, Makefile or test framework.
 - It has one test file for all topics. "One test module for each library
   module" comes from `code:base`.
 - No folder has a README. The entry module's Haddock header names each
   part, which does the same work. Whether a folder README is also
-  necessary is the owner's decision.
+  necessary is the user's decision.
 - 18 lines are past 100 columns, most of them in the test.
