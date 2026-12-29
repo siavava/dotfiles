@@ -1,12 +1,12 @@
-# Land the packages
+# Merge the packages
 
 ## Merge
 
 1. Run `pr.sh watch` in the background.
-2. Give its output file to `pr.sh ready`, or one pull request to `pr.sh facts`,
-   and do the merge check.
-3. `land.sh <repo> <n> <slug> <head> "<note>" <id> ...` with the full hash that
-   you read and each package that the pull request delivers. Give the call 10
+2. Give the output file of `pr.sh watch` to `pr.sh ready`, or one PR to
+   `pr.sh facts`. Then do the merge check.
+3. Run `land.sh <repo> <n> <slug> <head> "<note>" <id> ...` with the full hash
+   that you read and each package that the PR delivers. Give the call 10
    minutes. With `"merge": "ask"`, add `--word "<the user's words>"`.
 4. A branch behind its base may merge. Then read the run on the base branch
    before the next group of merges.
@@ -17,9 +17,10 @@ same arguments.
 
 ## The merge check
 
-`!!` is a fault that blocks the merge. `??` can be a request to wait. If it is
-not one, give `land.sh` the option `--not-a-wait "<why>"`. Check the title, body
-and pictures against `pr:rules` (was `pull-request`), then read:
+`!!` starts a fault that blocks the merge. `??` starts a text that can be a
+request to wait. If you read the text and it is not such a request, give
+`land.sh` the option `--not-a-wait "<why>"`. Check the title, body and pictures
+against the `pr:rules` skill (was `pull-request`), then read:
 
 1. **Title:** true for the diff, with a concrete verb. Correct it with
    `gh pr edit <n> --title`.
@@ -39,7 +40,7 @@ and pictures against `pr:rules` (was `pull-request`), then read:
 | Event | Repeat |
 | --- | --- |
 | The base moved, and the branch merges with no conflict | nothing |
-| The base moved, and the merge has a conflict | format, linter, tests of those files |
+| The base moved, and the merge has a conflict | format, linter, tests of the files in conflict |
 | A review fix after the gate | the tests that the fix touches |
 | Two branches meet in one module | the combined tree, one time |
 | A red job that the change cannot cause | the whole CI run, one time |
@@ -49,9 +50,9 @@ and pictures against `pr:rules` (was `pull-request`), then read:
 
 ## Join: the combined tree
 
-Two branches can merge with no conflict and still be wrong. Prove the combined
-tree when open branches meet in one module or schema, in an interface and its
-callers, or in a list that a test compares.
+Prove the combined tree when open branches meet in one module or schema, in an
+interface and its callers, or in a list that a test compares. A merge with no
+conflict is not a proof.
 
 1. Order: the critical path first, then the smaller change.
 2. Run `join.sh prove <repo> join-<name> <branch> ...`. On a conflict, resolve
@@ -62,9 +63,9 @@ callers, or in a list that a test compares.
 4. Merge the first branch.
 5. Merge the base into the second branch, and make its files the same as in the
    join worktree.
-6. After the last merge, run `join.sh same <repo> join-<name>`. If the
-   base also took other commits, compare only the files of the branches.
-7. `worktree.sh clear <repo> join-<name> join <last commit of the join>`
+6. After the last merge, run `join.sh same <repo> join-<name>`. If the base also
+   took other commits, compare only the files of the branches.
+7. Run `worktree.sh clear <repo> join-<name> join <last commit of the join>`.
 
 When a branch leaves the group, take a new join name.
 
@@ -73,29 +74,31 @@ resolutions. Neither changes the worktrees of the packages.
 
 ## Stacked branches
 
-Stack a package only when it waits for one open pull request and nothing else.
-Two levels at most.
+Stack a package only when it waits for one open PR and nothing else. A stack has
+two levels at most.
 
 ```bash
 worktree.sh make <repo>:<upper slug>:<lower slug>
 make-run.py --stacked run.js <upper id>
 ```
 
-1. Name the lower branch and its pull request in the scope. The closer stops
-   before the push.
+1. Name the lower branch and its PR in the scope file of the upper package. The
+   closer stops before the push.
 2. After the squash merge of the lower branch, run
    `join.sh squash <repo> <slug> <last lower head> <squash>`. The last head is
-   at `refs/keep/<lower slug>`. On a conflict, resolve, commit and run it again.
-3. `git diff --stat origin/<base> HEAD` must show no file of the lower package.
+   at `refs/keep/<lower slug>`. On a conflict, resolve it, commit and run the
+   same line again.
+3. Run `git diff --stat origin/<base> HEAD`. It must show no file of the lower
+   package.
 4. Start `<upper id>:close` without `--stacked`.
 
 Never rebase a stacked branch: a rebase signs the commits of another identity as
 the user.
 
-## Order between repositories
+## Order between repos
 
 For a change of a wire format or a library, write this order in the ledger when
-you merge the change that sets it. It also binds the deploy.
+you merge the change that sets the order. The order also binds the deploy.
 
 1. The library or the server that accepts both forms.
 2. The clients that send the new form.

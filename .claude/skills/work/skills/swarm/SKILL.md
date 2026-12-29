@@ -16,20 +16,19 @@ that runs it is the operator.
 1. The operator cuts the plan into packages: `swarm.json` (the project),
    `packages.json` (the packages) and one scope file for each package.
 2. Each package gets its own worktree and branch.
-3. `make-run.py` writes a workflow script, and the Workflow tool runs it.
-4. The run gives each package four kinds of agent:
+3. A workflow run gives each package four kinds of workflow agent:
    - a builder
-   - two read-only reviewers, each with one lens: correctness (or "no behaviour
-     change" for a refactor), and the standard. A `light` package has only the
-     first
+   - two read-only reviewers. The first checks correctness, or "no behaviour
+     change" for a refactor. The second checks the standard. A `light` package
+     has only the first
    - a closer, which handles the findings, runs the gate one time and opens one
-     pull request
+     PR
    - a CI watcher
-5. The operator checks and merges each green pull request. The packages that
-   waited for it can then start.
+4. The operator checks and merges each green PR. The packages that waited for
+   that PR can then start.
 
 Start a swarm only when the user asked for the build-out and at least four
-packages can run together. A repository that lands by direct push stays with the
+packages can run together. For a repo that lands by direct push, use the
 `work:operator` skill.
 
 First read, in `~/.claude/skills/work/skills/`:
@@ -43,7 +42,7 @@ First read, in `~/.claude/skills/work/skills/`:
 
 ## Terms
 
-- **Package:** one concern in one repository.
+- **Package:** one concern in one repo.
 - **Slug:** the name of a package's branch and worktree.
 - **Run:** one start of a workflow script. Its id starts with `wf_`.
 - **Stage:** where a run starts a package: `fresh`, `build`, `review`, `close`.
@@ -51,13 +50,14 @@ First read, in `~/.claude/skills/work/skills/`:
 - **Slot:** the right to run one heavy build. All runs share the slots.
 - **Critical path:** the longest chain of packages that remains.
 - **Wave:** packages that a plan starts together.
-- **Stack:** a branch on top of the branch of an open pull request.
+- **Stack:** a branch on top of the branch of an open PR.
 - **Join:** a trial merge of open branches, to test the combined tree.
 
 ## Commands
 
-The first lines of each file in `scripts/` show its options. Set `SWARM_CONFIG`
-in each call:
+The first lines of each file in `scripts/` show its options. In the table, a
+bare word is a subcommand of the script before it. Set `SWARM_CONFIG` in each
+call:
 
 ```bash
 SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/work/skills/swarm/scripts/plan.py next
@@ -72,54 +72,57 @@ SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/work/skills/swarm/scripts/plan.py 
 | Stack or join branches | `join.sh prove`, `same`, `squash` | `phases/landing.md` |
 | Record | `plan.py answer`, `done`, `audit` | `phases/landing.md` |
 | Clean up | `worktree.sh later`, `clear`, `trash` | `phases/landing.md` |
-| Repair a stop, a full disk or a database, or continue in a new session | `pr.sh ci`, `agents.py on`, `ended`, `plan.py restore` | `phases/faults.md` |
+| Repair a stop, a full disk or a database | `pr.sh ci`, `agents.py on`, `ended` | `phases/faults.md` |
+| Continue in a new session | `agents.py ended`, `plan.py restore` | `phases/faults.md` |
 | Change a script or the template | `test.sh` (needs `node`) | |
 
-Only scripts and agents call `config.py shell`, `plan.py open`, `id`, `waits`,
-`check-done` and `agents.py prompt`.
+Only scripts and workflow agents call `config.py shell`, `plan.py open`, `id`,
+`waits`, `check-done` and `agents.py prompt`.
 
 ## The loop
 
-Repeat until `plan.py next` prints only packages that wait for the user.
+Repeat until `plan.py next` prints only packages that wait for the user. Then
+obey "The end" in `phases/landing.md`.
 
-1. **Choose** from `plan.py next`, also ahead of a wave that the plan names.
-   Packages on the critical path get the first slots, reviews and merges. Then
-   take packages that open many others. When a critical package waits only for a
-   merge, stack it.
+1. **Choose** packages that `plan.py next` marks `READY`, also when the plan
+   puts them in a later wave. Packages on the critical path get the first slots,
+   reviews and merges. Then take packages that many others wait for. When a
+   package on the critical path waits only for a merge, stack it.
 2. **Start.** Run `worktree.sh make <repo>:<slug> ...`, then
    `make-run.py run.js <id> ...`. Read the run file and start it with the
    Workflow tool and its `scriptPath`. Record the run id, not the task id:
    `plan.py launched <wf_ id> run.js`.
-3. **Wait.** Do not poll. Use `agents.py now` when an agent is much slower than
-   the others. If a builder stops on purpose, its package stops. A closer stops
-   before the push without the user's word. A red CI job gets two fixes at most.
+3. **Wait.** Do not poll. When a workflow agent is much slower than the others,
+   use `agents.py now`. If a builder stops on purpose, its package stops.
+   Without the user's word, a closer stops before the push. A red CI job gets
+   two fixes at most.
 4. **Merge** one at a time (`phases/landing.md`).
 5. **Fill the free slots** with a new run.
 
 Workflow agents take no messages. Write a better rule into the template
-(`scripts/run-template.js`) or `swarm.json` for the next run. Apply it to the
-open work at the merge check.
+(`scripts/run-template.js`) or `swarm.json` for the next run. Apply the rule to
+the open work at the merge check.
 
-CI is the full gate. Do not run a whole suite locally.
+Do not run a whole suite locally: CI runs it.
 
 ## What always waits for the user
 
-- A push or a merge in a repository with no standing word.
+- A push or a merge in a repo with no standing word.
 - A deploy, and each merge, bump or migration that starts one.
 - A key, a secret, an account or an access right.
 - Money: a plan, a billing fault, more CI minutes, a paid service.
 - The removal of an old path, old data or a fallback. The new path must also
   have run in production.
 - A change that a user of the product sees, when the plan did not decide it.
-- A weaker gate: a merge with a red or missing check, or a local proof.
+- A weaker gate: a merge with a red or missing CI check, or a local proof.
 
 Record the answer to a `USER:` wait with
 `plan.py answer "USER:<question>" "<the user's words>"`.
 
 When the user is away, continue with everything else. Decide an open design
-question on the side of the plan. Record it in the ledger with a number, the
-reason and the rejected choice, and mark it if the user must see it before a
-deploy. List the open points in each report.
+question on the side of the plan. Record the decision in the ledger with a
+number, the reason and the rejected choice. If the user must see the decision
+before a deploy, mark it. List the open points in each report.
 
 ## Hard protections
 
@@ -128,7 +131,7 @@ deploy. List the open points in each report.
   an approval.
 - A denied action is final for each agent and session, unless the user allows
   it.
-- Never remove a worktree by hand while an agent can work in it.
+- Never remove a worktree by hand while an agent can work in that worktree.
 - Look at a closer's worktree before you resolve a conflict in its branch. The
   closer may have resolved it.
 - Never resume a run that a newer run replaced.
