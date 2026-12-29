@@ -47,9 +47,10 @@ Nothing an agent starts may outlive its report.
 
 # Skills to invoke first
 
-- Before you open, edit or merge a pull request: `pull-request`.
+- Before you open, edit or merge a pull request: `pr:rules`
+  (was `pull-request`).
 - Before you write text into a repository (docs, comments, messages,
-  labels, commit bodies, PR bodies): `repo-text`.
+  labels, commit bodies, PR bodies): `text:technical` (was `repo-text`).
 - Before you work in a Vue or Nuxt repository: `vue-nuxt-structure`.
 
 Never auto-merge a pull request or arm merge-when-ready. Merge only when the
