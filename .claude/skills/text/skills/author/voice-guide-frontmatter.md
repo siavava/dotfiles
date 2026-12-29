@@ -3,10 +3,12 @@
 Rewrite AI-sounding prose in the frontmatter: readers see it on cards, hovers and
 index pages.
 
-First read `~/.claude/skills/author-course-notes/voice-guide.md`. All of it applies,
+First read `~/.claude/skills/text/skills/author/voice-guide.md`. All of it applies,
 except its ban on frontmatter edits for these fields.
 
 ## Edit ONLY
+
+The profile names the frontmatter fields that hold prose. For course notes:
 
 - Lesson files: the prose inside the `summary:` block scalar.
 - Subject `index.md` files: the prose inside `blurb:`, `description:`, and the
@@ -25,7 +27,7 @@ scalar indicator (`>` / `|`), `title`, `module`, `order`, `topics`, `sources`,
 - Keep the quoting style of single-line values (`caption: "…"`).
 - Keep summaries the same length or shorter.
 
-## Voice targets seen in this corpus's summaries
+## Voice targets seen in course-notes summaries
 
 "X is a trap", "honest reporting", "real or luck", "the cure is structure",
 "the trick", "in disguise", "cashes that in", "changed everything", "the through-line",

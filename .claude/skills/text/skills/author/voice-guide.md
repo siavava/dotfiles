@@ -1,7 +1,8 @@
 # De-AI rewrite guide
 
 Rewrite **aggressively** any sentence that sounds like an LLM wrote it. The goal is
-terse, human, scientific prose: good lecture notes, not a magazine explainer.
+terse, human, scientific prose: good lecture notes or a good reference manual, not a
+magazine explainer.
 
 ## The user's own examples (calibrate to these)
 
@@ -58,7 +59,8 @@ GOOD (plain lead-in + bulleted definitions):
 13. **Fake-balance filler**: "it depends on your use case", "there's no
     one-size-fits-all" → cut, or give the actual criterion.
 14. **Second-person coaching**: "you might wonder", "you'll notice", "don't worry if"
-    → delete or state the fact. Imperative instructions are good.
+    → delete or state the fact. Imperative instructions are good, and so is "you" in
+    a step that the reader does.
 
 ## Preferred constructions
 
@@ -82,9 +84,9 @@ GOOD (plain lead-in + bulleted definitions):
 - Callouts keep their shape (`> **Definition (Name).** …`, `> **Theorem …** …`).
   Rewrite only the prose after the bold marker.
 - Change voice only: no technical claims, numbers, or notation. Do not add or remove
-  figures, equations, tables, algorithms, callouts, or content a student needs. A
+  figures, equations, tables, algorithms, callouts, or content a reader needs. A
   paragraph can become a bullet list.
-- Never refer to lectures, professors, or courses.
+- In course notes, never refer to lectures, professors, or courses.
 
 ## Method
 

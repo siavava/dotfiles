@@ -1,6 +1,6 @@
 # Content standards
 
-- **Voice**: `../voice-guide.md` applies to all prose, callouts and `summary`
+- **Voice**: `../../voice-guide.md` applies to all prose, callouts and `summary`
   included.
 - **Callouts**: definitions, theorems, lemmas and invariants use
   `> **Definition (Name).** …`. A bare `> …` renders as a quotation.

@@ -1,6 +1,6 @@
 {
   "name": "text",
   "version": "1.0.0",
-  "description": "Rules for text: interface text, repository text and Simplified Technical English.",
+  "description": "Rules for text: interface text, repository text, Simplified Technical English and large bodies of text.",
   "author": { "name": "siavava" }
 }

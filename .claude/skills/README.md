@@ -29,6 +29,7 @@ directory, which the dotfiles repo tracks.
 | `text:interface` | `interface-text` | Text a person reads in a product |
 | `text:technical` | `repo-text` | Text written into a repository |
 | `text:simple` | `asd-ste100` | Simplified Technical English |
+| `text:author` | `author-course-notes` | A large body of text from sources |
 | `design:variety` | `ai-design-homogeneity-review` | Find generic, AI-default styling |
 | `design:polish` | `make-interfaces-feel-better` | Visual detail of an interface |
 | `design:choreograph` | `choreograph` | Several elements that move together |
@@ -69,8 +70,10 @@ directory, which the dotfiles repo tracks.
   `text/skills/simple`. Its `SKILL.md` is not changed.
 - A name is one plain word. `choreograph`, `operator`, `swarm` and `stack`
   kept theirs.
-- Not grouped: `author-course-notes` has no related skill. `find-skills`
-  is a third-party link.
+- `text:author` is the former `author-course-notes`, made general. Its core
+  holds for any large body of text. The rules of one kind of text are a
+  profile in `profiles/`, and course notes are the first profile.
+- Not grouped: `find-skills` is a third-party link.
 
 ## The code group
 
