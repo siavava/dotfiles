@@ -1,4 +1,4 @@
-# Pull request body
+# PR body
 
 Invoke `pr:rules` (`~/.claude/skills/pr/skills/rules/SKILL.md`) for the shape
 and wording. In addition:
@@ -15,8 +15,9 @@ and wording. In addition:
   |---|---|---|
   | Find row, desktop | 56px rounded field at 16px | 24px square field at 12px |
 
-- **Files**: the output of
-  `git diff --name-status origin/main...HEAD | scripts/files-block.sh`.
+- **Files**: the output of this command, run in the branch's worktree:
+  `git diff --name-status origin/main...HEAD |
+  ~/.claude/skills/work/skills/operator/scripts/files-block.sh`.
 
-An inventory-only PR has the same shape in six lines. Its Verification says that
-CI should find the code unchanged and skip the code legs.
+An inventory-only PR has the same shape in six lines. Its Verification section
+says that CI should find the code unchanged and skip the code legs.

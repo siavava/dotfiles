@@ -1,6 +1,6 @@
 # The `literal-software` repos
 
-| Repo | Checks on a full run |
+| Repo | CI checks on a full run |
 |---|---|
 | `platform` (Nuxt) | 10, or 5 on an inventory-only PR |
 | `server` (Rust) | 13 |
