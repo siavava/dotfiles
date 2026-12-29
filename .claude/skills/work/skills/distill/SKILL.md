@@ -32,22 +32,34 @@ Reconstruct what was done, from start to end, before you write anything:
 
 ## Phase 2: Write the skill
 
-### Name and location
+### Group, name and location
 
-Create `~/.claude/skills/<name>/SKILL.md`, with one directory for each skill. If
-the skill belongs to a group, create
-`~/.claude/skills/<group>/skills/<name>/SKILL.md` instead. It is then invoked as
-`<group>:<name>`. `~/.claude/skills/README.md` lists the groups.
+Each skill belongs to a group and is invoked as `<group>:<name>`. Do not create
+a skill outside a group.
 
-Pick a name that says what the skill does: verb first, kebab-case, for example
-`author-course-notes` or `migrate-api-versions`. Never name it after this
-session or the project unless the skill is inherently project-bound.
+1. Read `~/.claude/skills/README.md`: it lists the groups and their skills.
+2. If a skill there already does this kind of work, extend that skill (a new
+   section, a reference file or a profile) and do not create a new one.
+3. Else choose the group that fits what the skill is about: `text`, `design`,
+   `git`, `pr`, `work` or `code` at this time. Create
+   `~/.claude/skills/<group>/skills/<name>/SKILL.md`.
+4. If no group fits, create a group. Name the group after the subject that
+   its future skills will share, not after this skill:
+   - `~/.claude/skills/<group>/.claude-plugin/plugin.json` with `name`,
+     `version`, `description` and `author`, in the form of the other groups.
+   - `~/.claude/skills/<group>/skills/<name>/SKILL.md`.
+5. Add the skill, and a new group, to the table in the README.
+
+The name is one plain word that says what the skill does, in lower case, for
+example `text:author` or `pr:deps`. The folder name gives the name. Never name
+a skill or a group after this session or the project unless the skill is
+inherently project-bound.
 
 ### Frontmatter
 
 ```markdown
 ---
-name: <kebab-case-name>
+name: <name>
 description: <one paragraph: what it does, what inputs it needs, when to trigger it>
 ---
 ```
@@ -89,5 +101,7 @@ integration" section. Describe generic fallbacks there for other contexts.
 
 ## Report
 
-Print the skill path and a one-paragraph summary. Remind the user that any
-future session can invoke the skill by name.
+Print the skill path, its `<group>:<name>` and a one-paragraph summary. Say
+if you created a group or extended a skill. Remind the user that a new session
+can invoke the skill by that name, and that an open session must run
+`/reload-plugins` first.
