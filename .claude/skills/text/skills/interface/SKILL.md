@@ -6,7 +6,8 @@ description: Rules for product interface text. Use BEFORE you write, change, or 
 # Interface text
 
 Write what the person sees or can do, in everyday words, usually in one short
-sentence. For interface text, this skill overrides `text:simple` (was `asd-ste100`).
+sentence. For interface text, this skill overrides `text:simple` (was
+`asd-ste100`).
 
 In the `detail` product, also read [references/detail.md](references/detail.md)
 for the fixed names and the places where texts live.
