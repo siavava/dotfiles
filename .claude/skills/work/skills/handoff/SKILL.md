@@ -1,4 +1,5 @@
 ---
+name: handoff
 description: Write a session-handoff document so any fresh session can resume this work
 ---
 
@@ -7,8 +8,8 @@ description: Write a session-handoff document so any fresh session can resume th
 Summarize the current session's work into a durable handoff document that a brand-new
 session (with none of this context) can read and resume from.
 
-> NOTE: related to `/git-good` (which distills the session's *method* into a reusable
-> skill; /handoff captures the session's *state*).
+> NOTE: related to `/work:distill` (which distills the session's *method* into a reusable
+> skill; /work:handoff captures the session's *state*).
 
 ## Where it goes
 
@@ -49,4 +50,4 @@ on first use.
   failed attempt is itself a gotcha.
 - If the session covered several unrelated streams of work, write one handoff per
   stream, each with its own slug.
-- If arguments are passed (`/handoff <scope>`), restrict the handoff to that scope.
+- If arguments are passed (`/work:handoff <scope>`), restrict the handoff to that scope.

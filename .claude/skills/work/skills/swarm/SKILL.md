@@ -2,10 +2,10 @@
 name: swarm
 description: >-
   Build a large plan as about eight or more parallel packages. Workflow agents
-  turn each into one reviewed, green pull request. Trigger on "/swarm", "run
+  turn each into one reviewed, green pull request. Trigger on "/work:swarm", "/swarm", "run
   this as a swarm", "build the whole plan in parallel", "more parallel agents",
   or to finish a build-out faster. Not for one task, a few linked tasks on the
-  same files, an open design, or visual work judged step by step (use operator).
+  same files, an open design, or visual work judged step by step (use work:operator).
 ---
 
 # Swarm
@@ -30,13 +30,13 @@ that runs it is the operator.
 
 Start a swarm only when the user asked for the build-out and at least four
 packages can run together. A repository that lands by direct push stays with the
-operator skill.
+`work:operator` skill.
 
-First read, in `~/.claude/skills/`:
+First read, in `~/.claude/skills/work/skills/`:
 
 - `operator/SKILL.md`: its ledger, "Land, by repo" table and hard protections
   hold here
-- `sub-session/SKILL.md`, "Rules"
+- `subsession/SKILL.md`, "Rules"
 - `operator/references/check-in.md`: its checks and inventory rule hold here,
   but a branch behind its base may merge. Merge by `phases/landing.md`, never
   with `merge-train.sh`, which can merge a commit that you did not read
@@ -60,7 +60,7 @@ The first lines of each file in `scripts/` show its options. Set `SWARM_CONFIG`
 in each call:
 
 ```bash
-SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/swarm/scripts/plan.py next
+SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/work/skills/swarm/scripts/plan.py next
 ```
 
 | Phase | Commands | Read first |

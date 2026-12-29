@@ -1,4 +1,5 @@
 ---
+name: distill
 description: Review the session's work and distill it into a reusable global skill that can replicate it anywhere
 ---
 
@@ -8,7 +9,7 @@ Two phases: (1) thoroughly review everything done in the session (or the scope t
 user passes as arguments), then (2) author a **global skill** that lets any fresh
 session replicate that work, one-shot, at the same level of quality.
 
-> NOTE: related to `/handoff` (which captures session *state* for resuming; /git-good
+> NOTE: related to `/work:handoff` (which captures session *state* for resuming; /work:distill
 > captures the session's *method* for repeating).
 
 ## Phase 1 — Review the work
@@ -37,6 +38,10 @@ Create `~/.claude/skills/<name>/SKILL.md` (a directory per skill). Pick a name t
 says what the skill DOES (verb-first, kebab-case, e.g. `author-course-notes`,
 `migrate-api-versions`) — never name it after this session or the project unless the
 skill is inherently project-bound.
+
+A skill that belongs to a family goes in
+`~/.claude/skills/<group>/skills/<name>/SKILL.md` and is invoked as `<group>:<name>`.
+`~/.claude/skills/README.md` lists the families.
 
 Frontmatter:
 

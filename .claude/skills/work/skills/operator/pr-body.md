@@ -1,6 +1,6 @@
 # Pull request body
 
-Invoke `pull-request` (`~/.claude/skills/pull-request/SKILL.md`) for the shape
+Invoke `pr:rules` (`~/.claude/skills/pr/skills/rules/SKILL.md`) for the shape
 and wording. In addition:
 
 - **Title**: the clause of the branch's one commit, or the batch's theme.

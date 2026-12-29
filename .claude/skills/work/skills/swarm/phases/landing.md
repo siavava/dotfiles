@@ -19,7 +19,7 @@ same arguments.
 
 `!!` is a fault that blocks the merge. `??` can be a request to wait. If it is
 not one, give `land.sh` the option `--not-a-wait "<why>"`. Check the title, body
-and pictures against `pull-request`, then read:
+and pictures against `pr:rules` (was `pull-request`), then read:
 
 1. **Title:** true for the diff, with a concrete verb. Correct it with
    `gh pr edit <n> --title`.

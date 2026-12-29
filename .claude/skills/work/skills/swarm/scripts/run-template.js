@@ -294,7 +294,7 @@ Never. Never create a key, a secret or an account. Never deploy. Never merge a
 pull request or arm a merge. Never force a push and never rewrite a pushed
 commit. When a push is refused, fetch, merge and push again. ${CONFIG.never}
 
-Commits. Follow 'Rules' in ${CONFIG.operatorSkill}/../sub-session/SKILL.md for
+Commits. Follow 'Rules' in ${CONFIG.operatorSkill}/../subsession/SKILL.md for
 commits, code layout, text and aliases. Make small commits, one change each.
 Sign each authored commit as the configured user. Commit files that a tool wrote
 on their own, with '${CONFIG.generatedCommit}'. Such a commit is not signed by

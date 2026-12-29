@@ -11,8 +11,8 @@ A brief holds, in this order:
 5. Local-only spec failures of the repo, if it has any.
 6. This line, verbatim:
 
-   > Before anything else, invoke the `sub-session` skill and follow it. If
-   > you cannot, read `~/.claude/skills/sub-session/SKILL.md`.
+   > Before anything else, invoke the `work:subsession` skill and follow it. If
+   > you cannot, read `~/.claude/skills/work/skills/subsession/SKILL.md`.
 
 Paste nothing from that skill into the brief. Its Rules section binds your
 own commits too.

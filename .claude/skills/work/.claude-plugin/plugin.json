@@ -1,0 +1,6 @@
+{
+  "name": "work",
+  "version": "1.0.0",
+  "description": "How a session runs work: operator, sub-session, swarm, handoff and skill distilling.",
+  "author": { "name": "siavava" }
+}

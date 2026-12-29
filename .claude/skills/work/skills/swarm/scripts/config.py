@@ -36,7 +36,7 @@ NARRATION = (r"(owner|user) (asked|wanted|approved|requested)|"
              r"claude code")
 
 DEFAULTS = {
-    'operator_skill': '~/.claude/skills/operator',
+    'operator_skill': '~/.claude/skills/work/skills/operator',
     'transcripts': 'auto',
     'disk_path': '/',
     'min_free_gib': 25,

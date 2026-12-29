@@ -1,5 +1,5 @@
 ---
-name: sub-session
+name: subsession
 description: The report protocol and working rules for a session that an operator session started. Use it FIRST when your first message is a task from another Claude Code session, or when a brief says to invoke it. Triggers - "you are a sub-session", "report protocol", "READY FOR PR", "started from another session".
 ---
 
@@ -40,11 +40,12 @@ folder and give its path.
 - **Commits**: `(type): lowercase clause`, up to three plain sentences, no
   em-dashes. A generated file (bindings, a lockfile, a Gradle wrapper, an
   inventory, generated tokens) is its own `git alt commit`.
-- **Pull request**: invoke `pull-request` before you open one or edit its
-  body. The title has at most 60 characters.
-- **Text**: invoke `repo-text` before you write docs, comments, error
-  messages, commit bodies or PR bodies. Invoke `interface-text` before you
-  write text a person reads in the product.
+- **Pull request**: invoke `pr:rules` (was `pull-request`) before you open
+  one or edit its body. The title has at most 60 characters.
+- **Text**: invoke `text:technical` (was `repo-text`) before you write docs,
+  comments, error messages, commit bodies or PR bodies. Invoke
+  `text:interface` (was `interface-text`) before you write text a person
+  reads in the product.
 - **Code**: doc-comments only. In a Vue or Nuxt repo, invoke
   `vue-nuxt-structure`.
 - **Dev server**: start it without asking, on your own port. If

@@ -5,7 +5,7 @@
   "worktrees": "/abs/path/to/.worktrees",
   "ledger": "/abs/path/to/notes/OPERATOR.md",
   "transcripts": "auto",
-  "operator_skill": "~/.claude/skills/operator",
+  "operator_skill": "~/.claude/skills/work/skills/operator",
   "packages": "/abs/path/to/notes/packages.json",
   "scopes": "/abs/path/to/notes/scopes",
   "disk_path": "/",

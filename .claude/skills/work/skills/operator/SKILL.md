@@ -1,6 +1,6 @@
 ---
 name: operator
-description: Run a session as the operator of a stream of work - one sub-session per task, a ledger of their states, and briefing, relaying, merging, deploy watch and clean-up. Trigger on "/operator", "coordinate this work", "run this as the operator", "start a sub-session for", or when the user drops a second independent task while one is running.
+description: Run a session as the operator of a stream of work - one sub-session per task, a ledger of their states, and briefing, relaying, merging, deploy watch and clean-up. Trigger on "/work:operator", "/operator", "coordinate this work", "run this as the operator", "start a sub-session for", or when the user drops a second independent task while one is running.
 ---
 
 # Operator
