@@ -7,12 +7,12 @@ and `~/workspace/web/api`. Memory files are in
 
 | Rule | Source |
 |---|---|
-| One job, `//!` line | pharos `docs/design/architecture.md` "Module design": one sentence with no "and". Over 90% of files in all six repositories start with `//!` |
+| One job, `//!` line | pharos `docs/design/architecture.md` "Module design": one sentence with no "and". Over 90% of files in all six repos start with `//!` |
 | Feature module lists the steps | pharos "Module design"; dissect `src/compile/build/mod.rs` |
 | Private children, re-export by name | dissect `src/project/mod.rs`; `dissect-repo.md`: "nested modules with narrow visibility" |
 | `lib.rs` is the map | dissect `src/lib.rs`, `src/main.rs`; cli `main.rs` |
-| No inline test bodies | `code-file-size-and-tests.md` (the owner's words); pharos gate step `inline-tests`. Of 807 files added to server, core and cli since 2026-12-15, none has one |
-| `tests/name.rs` with `#[path]` | `dissect-repo.md` (the layout the owner asked for), dissect `src/README.md` |
+| No inline test bodies | `code-file-size-and-tests.md` (the user's words); pharos gate step `inline-tests`. Of 807 files added to server, core and cli since 2026-12-15, none has one |
+| `tests/name.rs` with `#[path]` | `dissect-repo.md` (the layout the user asked for), dissect `src/README.md` |
 | Top `tests/` by domain | dissect `tests/commands/` with `support.rs` |
 | README per folder | dissect has 60, and `tests/readmes.rs` fails when a file is not named |
 | Function size | dissect `clippy.toml` (`too-many-lines-threshold = 50`), pharos 60 |
@@ -21,10 +21,10 @@ and `~/workspace/web/api`. Memory files are in
 | Format | `rustfmt.toml` in all six: `tab_spaces = 2`; `max_width` 80 (dissect, api) or 100 (pharos, server, cli) |
 | Gate | dissect `ci.yml`; `rust-gate-toolchain.md` (local nightly passed a lint that CI's stable denied) |
 
-"In a new repository use the dissect form" is an inference: dissect is the
-newest layout, and the owner asked for it by name.
+The dissect form for a new repo is an inference: dissect is the
+newest layout, and the user asked for it by name.
 
-## Repositories differ
+## Repos differ
 
 | Point | Difference |
 |---|---|
@@ -50,6 +50,6 @@ newest layout, and the owner asked for it by name.
 - `server-worktree-core-worktree.md`: a new server worktree shows all
   files deleted until `core.worktree` is set.
 - `dissect-repo.md`: dissect is public. Put no name from a private
-  repository in its code, text or logs.
+  repo in its code, text or logs.
 - The server README says that `src/` has no `#[cfg(test)]` code. That is
   not correct.
