@@ -23,8 +23,8 @@ For the wording of the body, invoke `text:technical` (was `repo-text`).
   - one row per place and state (surface, scheme, width)
   - a screenshot in each cell, hosted where the PR can show it (a path on
     the PR's branch, or an image upload)
-  - the computed values beside it where a picture does not show the
-    difference
+  - the computed values beside the screenshot, where a picture does not
+    show the difference
   - for a large redesign, the most significant samples, five at most
 - No Claude attribution in the body.
 
@@ -32,12 +32,13 @@ For the wording of the body, invoke `text:technical` (was `repo-text`).
 
 Describe the change, never the request. Do not write "the owner asked for",
 "the user wanted", "a follow-up from", "per the brief", "approved" or
-"turned it down". State the problem and what the code now does. Tell a
-dropped first attempt as a finding about the code, not as a verdict.
+"turned it down". State the problem and what the code now does. If a first
+attempt was dropped, describe it as a finding about the code, not as a
+verdict.
 
 ## Merge
 
-Never auto-merge and never arm GitHub's merge-when-ready. The repositories
-have no required checks, so it merges immediately. Merge by hand, after
-every check on the head commit has finished green, and only when the user
-asks.
+Never auto-merge and never arm GitHub's merge-when-ready. The repos have no
+required CI checks, so an armed PR merges immediately. Merge by hand, only
+when the user asks, and only after every CI check on the head commit has
+finished green.
