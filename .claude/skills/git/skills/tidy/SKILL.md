@@ -1,63 +1,71 @@
 ---
 name: tidy
-description: Remove narration/noise comments repo-wide, keeping doc-comments and directives
+description: Remove narration and noise comments and dead code from the current diff, a named path or repo-wide, and keep doc-comments and directives. Use it before a commit, or when the user asks to clean up comments. Triggers - "/git:tidy", "/tidy-comments", "tidy comments", "remove the narration comments".
 ---
 
-# Tidy Comments
+# Tidy comments
 
-Strip comments that only **narrate** what the code does or restate the obvious, while
-keeping the comments that carry real information. Language-agnostic. This edits source
-only — it does not commit or push.
+Delete comments that only narrate the code or restate the obvious. Keep
+comments that carry real information. These rules apply to every language.
 
-> NOTE: related to `/git:commit`. Run this before committing, then review the diff.
+This skill edits source only. Do not commit or push. Invoke it before
+`git:commit`, then review the diff.
 
 ## Scope
 
-- Default: the files changed in the current diff (`git diff --name-only HEAD` plus
-  untracked source files). If the user names a path/dir/glob, use that instead. If they
-  say "whole repo", sweep all source, but **never** touch vendored/generated trees
-  (`node_modules`, `dist`, `build`, `.next`, `target`, `vendor`, `third_party`, lockfiles,
-  minified files, snapshots).
-- Fan out with subagents by directory when the surface is large; each agent does the
-  work itself, verifies, and reports counts.
+- Default: the files in the current diff (`git diff --name-only HEAD`) plus
+  untracked source files.
+- If the user names a path, directory or glob, use that instead.
+- If the user says "whole repo", sweep all source, but never touch vendored or
+  generated trees: `node_modules`, `dist`, `build`, `.next`, `target`,
+  `vendor`, `third_party`, lockfiles, minified files, snapshots.
+- If the scope is large, give each directory to a subagent. Each subagent does
+  the work itself, checks its changes and reports its counts.
 
-## DELETE (the point of the command)
+## Delete
 
-- Inline comments inside function/method bodies that narrate the next line(s) or the
-  author's reasoning: `// now we loop`, `// build the map`, `# increment counter`,
-  `// we do X because Y` where the code already shows X.
-- Step/section-divider comments (`// --- Setup ---`, `# === helpers ===`).
-- Redundant comments restating a name or type (`// the user store`, `// returns bool`).
-- Commented-out code (dead code) — remove it; git history is the archive.
-- Template/markup narration comments (pug `//-`, HTML `<!-- ... -->` used as notes),
-  and stylesheet narration (`// this centers it`).
+- Comments inside a function or method body that narrate the next lines or the
+  author's reasoning: `// now we loop`, `// build the map`,
+  `# increment counter`, or `// we do X because Y` where the code already
+  shows X.
+- Step and section dividers (`// --- Setup ---`, `# === helpers ===`).
+- Comments that restate a name or type (`// the user store`,
+  `// returns bool`).
+- Commented-out code. Git history is the archive.
+- Narration in templates and markup (pug `//-`, HTML `<!-- ... -->` used as
+  notes) and in stylesheets (`// this centers it`).
 
-When deleting, remove the whole comment and any blank line it leaves behind; keep the
-surrounding code byte-identical otherwise. Bias **hard** toward deletion — when unsure
-whether a comment adds information beyond the code, delete it.
+Remove the whole comment and any blank line it leaves behind. Keep the
+surrounding code byte-identical otherwise. If you are not sure that a comment
+adds information beyond the code, delete it.
 
-## KEEP (do not touch)
+## Keep
 
-- **Doc-comments on exported/public API**: JSDoc `/** … */` on exports, Python module/
-  class/function docstrings, Rust `///` and `//!`, Go doc comments, Java/C# `/** … */`.
-  These are the sanctioned docs.
-- Tooling/directive comments: `eslint-disable*`, `@ts-expect-error`, `@ts-ignore`,
-  `prettier-ignore`, `// nolint`, `# type: ignore`, `# noqa`, `# pragma`, `#[allow(...)]`,
-  `// @vite-ignore`, shebangs, coding/encoding lines, license/copyright headers.
-- Actionable `TODO`/`FIXME`/`HACK`/`XXX` with a concrete note.
-- A **rare** one-line caveat about a genuinely non-obvious footgun whose loss risks a
-  real regression (a browser/OS quirk, an ordering requirement, a security rationale not
-  visible from the code). Keep it terse. If in doubt, delete.
+Do not touch these comments:
 
-## Verify (only what you changed)
+- **Doc-comments on exported or public API**: JSDoc `/** … */` on exports,
+  Python module, class and function docstrings, Rust `///` and `//!`, Go doc
+  comments, Java and C# `/** … */`.
+- **Tooling directives and headers**: `eslint-disable*`, `@ts-expect-error`,
+  `@ts-ignore`, `prettier-ignore`, `// nolint`, `# type: ignore`, `# noqa`,
+  `# pragma`, `#[allow(...)]`, `// @vite-ignore`, shebangs, encoding lines,
+  license and copyright headers.
+- **Actionable notes**: `TODO`, `FIXME`, `HACK` or `XXX` with a concrete note.
+- **Rare one-line caveats** about a non-obvious trap, where the loss of the
+  comment risks a real regression: a browser or OS quirk, an ordering
+  requirement, a security reason that the code does not show. Keep the caveat
+  terse. If in doubt, delete it.
 
-- Run the project's linter/formatter and (fast) typecheck on the changed files if one
-  exists (eslint, ruff, gofmt, cargo check, etc.). Deleting comments must not change
-  behavior or break lint.
-- Re-scan changed files: no narration lines should remain — only doc-comments and the
-  directives listed above.
+## Check only what you changed
+
+1. If the project has a linter/formatter or a fast typecheck (eslint, ruff,
+   gofmt, cargo check and similar), run them on the changed files. The
+   deletions must not change behavior or break lint.
+2. Scan the changed files again. No narration may remain, only the comments
+   listed under "Keep".
 
 ## Report
 
-Per area: files touched, comments deleted, doc-comments/directives preserved, and any
-caveat you deliberately kept (with the one-line reason). Then stop — do not commit.
+For each area, give the files touched, the comments deleted, and the
+doc-comments and directives preserved. List each caveat you deliberately kept,
+with a one-line reason. Then stop.
