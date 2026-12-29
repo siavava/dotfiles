@@ -14,7 +14,7 @@ and `work:operator` skills. Memory files are in
 | One-way dependencies | `bench.common`, `bench.paths`, `bench.env` are leaves; `adapters` and `build` import `bench`, not the reverse |
 | Command shape | `bench/run.py`, `build/make_tasks.py`: `sys.exit(main(sys.argv[1:]))` |
 | Short functions | 2 of 381 functions are past 40 lines; `prose-bench-code-style.md`: "avoid awkwardly long functions" |
-| `Optional[X]` | `prose-bench-code-style.md` (the owner's words); `pyproject.toml` ignores `UP045`; 24 files use it, none uses `X \| None` |
+| `Optional[X]` | `prose-bench-code-style.md` (the user's words); `pyproject.toml` ignores `UP045`; 24 files use it, none uses `X \| None` |
 | Docstrings | 359 of 381 functions; ruff D213, D401 off |
 | Tests | `tests/` with 8 `test_*.py`, helpers `fakes.py`, `results.py`, `tasks.py`; no `conftest.py` |
 | Gate | prose-bench `pyproject.toml`: ruff at 80 columns, 2-space indent; pyright strict |
@@ -23,11 +23,11 @@ and `work:operator` skills. Memory files are in
 ## Not current practice
 
 - README per folder: prose-bench has one in the root and in `build/` only.
-  The rule in `code:base` is the owner's goal. Add a README when you add a
+  The rule in `code:base` is the user's goal. Add a README when you add a
   folder (inference).
 - File size is met: the longest file has 520 lines.
 
-## Repositories differ
+## Repos differ
 
 | Point | prose-bench | Others |
 |---|---|---|
@@ -39,4 +39,4 @@ and `work:operator` skills. Memory files are in
 | Types | strict | none in the skill scripts, which use the standard library only |
 
 The step-comment rule overrides `no-narration-comments.md` in prose-bench
-only. The owner did not say whether it holds in other repositories.
+only. The user did not say whether it holds in other repos.
