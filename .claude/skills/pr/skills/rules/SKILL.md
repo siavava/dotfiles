@@ -5,7 +5,7 @@ description: The shape of every pull request and the rule for merging one. Use i
 
 # Pull requests
 
-For the wording of the body, invoke `text:technical` (was `repo-text`).
+For the wording of the body, invoke `text:technical`.
 
 ## Shape
 

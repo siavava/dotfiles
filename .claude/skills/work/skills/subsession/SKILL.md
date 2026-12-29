@@ -42,14 +42,14 @@ folder and give its path.
 - **Commits**: `(type): lowercase clause`, up to three plain sentences, no
   em-dashes. A generated file (bindings, a lockfile, a Gradle wrapper, an
   inventory, generated tokens) is its own `git alt commit`.
-- **PR**: invoke `pr:rules` (was `pull-request`) before you open one or edit its
+- **PR**: invoke `pr:rules` before you open one or edit its
   body. The title has at most 60 characters.
-- **Text**: invoke `text:technical` (was `repo-text`) before you write docs,
+- **Text**: invoke `text:technical` before you write docs,
   comments, error messages, commit bodies or PR bodies. Invoke
-  `text:interface` (was `interface-text`) before you write text a person
+  `text:interface` before you write text a person
   reads in the product.
 - **Code**: doc-comments only. Invoke the `code:` skill of the language
-  before you add or move a module: `code:vue` (was `vue-nuxt-structure`),
+  before you add or move a module: `code:vue`,
   `code:rust`, `code:python`, `code:swift`, `code:kotlin`,
   `code:purescript`, `code:haskell`. For another language, `code:base`.
 - **Dev server**: start it without asking, on your own port. If

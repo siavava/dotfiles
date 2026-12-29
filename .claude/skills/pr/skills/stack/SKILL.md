@@ -24,11 +24,11 @@ Before the first use of a stack in a repo, read
 
 ## Rules
 
-- Invoke `pr:rules` (was `pull-request`) for each layer's title and body. For
+- Invoke `pr:rules` for each layer's title and body. For
   branch names, signing and identity, obey the user's CLAUDE.md.
 - Each layer passes lint and tests alone. Do not repair a layer in the next one.
 - Push the stack once, when all layers are ready.
-- Merge only on the user's word, with `/pr:merge` (was `/sm`), never
+- Merge only on the user's word, with `/pr:merge`, never
   `gh pr merge`. Approval of one layer does not cover the layers above it.
 - Only one session pushes to a stack's branches.
 - Never run these, because they open a prompt or a full-screen view:

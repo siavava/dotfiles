@@ -1,1 +1,0 @@
-../work/skills/operator/brief.md

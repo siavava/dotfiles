@@ -5,7 +5,7 @@ description: House rules for text that an agent writes into a repository - READM
 
 # Repo text
 
-1. Invoke the `text:simple` skill (was `asd-ste100`) and obey it. Use strict
+1. Invoke the `text:simple` skill and obey it. Use strict
    mode for procedures, error messages and labels. Use STE-flavored mode
    for READMEs, docstrings, comments and PR bodies.
 2. Write the text this way the first time. Decide what the reader must

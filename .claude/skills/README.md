@@ -14,7 +14,7 @@ its skills are invoked as `group:name`, for example `/text:interface`.
   must run `/reload-plugins` to see a new group or a new skill name.
 
 Claude Code 2.1.358 (the desktop app's version) loads these groups. Version
-2.1.69 does not: it shows only the old names. Run `claude update` if you use
+2.1.69 does not load them. Run `claude update` if you use
 the terminal CLI.
 
 The alternative was a local marketplace in `~/.claude/local-plugins`. It
@@ -24,7 +24,7 @@ directory, which the dotfiles repo tracks.
 
 ## Groups
 
-| Skill | Old name | Use |
+| Skill | Was | Use |
 |---|---|---|
 | `text:interface` | `interface-text` | Text a person reads in a product |
 | `text:technical` | `repo-text` | Text written into a repository |
@@ -92,24 +92,10 @@ directory, which the dotfiles repo tracks.
 
 ## Old names
 
-Each old name is a short skill, or a file in `~/.claude/commands`, that sends
-the reader to the new name and gives the file path if the session does not
-have that name. The other entries in an old folder are links to the moved
-files, so an old path such as `operator/scripts/ledger.py` is still correct.
+The names in the "Was" column no longer exist. Until 2026-12-29 each one was a
+short skill, or a file in `~/.claude/commands`, that sent the reader to the new
+name. A brief or a note that still has an old name must change to the new one.
 
-A link that is a whole skill folder does not work as an old name: Claude Code
+If an old name must come back for a time, make it a real folder with a short
+`SKILL.md`. A link that is a whole skill folder does not work: Claude Code
 then drops the `group:name` copy as a duplicate.
-
-Remove the old names only when no running session uses them:
-
-```bash
-cd ~ && git rm -r -q .claude/commands \
-  .claude/skills/{ai-design-homogeneity-review,animation-performance} \
-  .claude/skills/{asd-ste100,choreograph,improve-animations,interface-text} \
-  .claude/skills/{make-interfaces-feel-better,operator,pull-request} \
-  .claude/skills/{repo-text,review-animations,sm,stack,sub-session} \
-  .claude/skills/{swarm,update-deps,vue-nuxt-structure}
-```
-
-Then remove the "(was `old-name`)" notes from `~/.claude/CLAUDE.md`, the
-skills and the memory files.
