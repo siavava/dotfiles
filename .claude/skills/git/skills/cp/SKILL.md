@@ -1,29 +1,23 @@
 ---
 name: cp
-description: Tidy comments, commit working-tree changes, then push (shorthand for /git:tidy & /git:commit & /git:push)
+description: Tidy comments, commit the working-tree changes, then push (shorthand for /git:tidy, /git:commit and /git:push). Use it when the user asks for all three in one step. Triggers - "/git:cp", "/cp", "tidy, commit and push".
 ---
 
-# Tidy, Commit & Push
+# Tidy, commit and push
 
-Shorthand for running `/git:tidy`, then `/git:commit`, then `/git:push`.
+Invoke these three skills in order, and obey every rule in each one:
 
-Do all three, in order:
+1. `git:tidy`, on its default scope. Include its edits in the commits of
+   step 2. Never give the tidy edits a commit of their own, and never mention
+   the tidy in a commit message.
+2. `git:commit`. If there is nothing to commit, say so and skip step 3.
+3. `git:push`.
 
-1. **Tidy** — run `/git:tidy` on its default scope (the files in the current diff
-   plus untracked source files) and follow every rule in it: delete narration and
-   dead code, keep doc-comments and directives, verify with the project's linter.
-   Fold the resulting edits into the commits below; never give them a commit of
-   their own or mention the tidy in a commit message.
+`git:tidy` says not to commit, and `git:commit` says not to push unless asked.
+Here, continue to the next step: `git:cp` is the request to commit and push.
 
-2. **Commit** — follow every rule in `/git:commit`: inspect `git status --short` and
-   `git diff` first, group changes by concern into granular commits staged
-   explicitly by path, use the `(type): lowercase description` convention, never add
-   a `Co-Authored-By`/"Generated with Claude" trailer, and never amend existing
-   commits. Show the resulting `git log --oneline` for the new commits.
+These rules have no exception in `git:cp`:
 
-3. **Push** — then follow every rule in `/git:push`: confirm the branch and upstream with
-   `git status -sb`, `git push` (or `git push -u origin <branch>` if no upstream),
-   show the output, and never force-push. If the push is rejected, stop and report —
-   do not pull, rebase, merge, or force.
-
-If there is nothing to commit, say so and skip the push.
+- Never amend an existing commit.
+- Never force-push. If the push is rejected, stop and report the rejection. Do
+  not pull, rebase or merge.
