@@ -4,11 +4,13 @@ import {
   handleOf,
   rowOf,
   rowText,
+  sessionCell,
   utcMinute,
 } from "./ledger.ts";
 import type { Column, Ledger, Row } from "./ledger.ts";
+import { words } from "./ledger-text.ts";
+import { checkStall } from "./stall-check.ts";
 import { Stop } from "./stop.ts";
-import { stallReport } from "./transcript.ts";
 
 const STATES = [
   "starting",
@@ -22,7 +24,6 @@ const STATES = [
   "DONE",
   "stalled",
 ];
-const STALL_SECONDS = 600;
 
 /** The columns that `set` can write. The handle makes the session cell. */
 const VALUES = COLUMNS.filter((column) => column !== "session");
@@ -44,7 +45,8 @@ export function init(ledger: Ledger, label: string | undefined): void {
 }
 
 /** Adds or changes one row, and prints only that row. */
-export function setRow(ledger: Ledger, handle: string, pairs: string[]): void {
+export function setRow(ledger: Ledger, name: string, pairs: string[]): void {
+  const handle = words(name).join(" ");
   const given = readPairs(pairs);
   checkState(given.state);
 
@@ -95,7 +97,7 @@ function checkState(state: string | undefined): void {
 }
 
 function addRow(ledger: Ledger, handle: string): Row {
-  const row = rowOf([handle]);
+  const row = rowOf([sessionCell(handle)]);
   row.state = "starting";
   row.at = utcMinute();
   ledger.rows.push(row);
@@ -106,7 +108,7 @@ function addRow(ledger: Ledger, handle: string): Row {
 /** A new state sets the time of the report, unless the caller gives it. */
 function fillRow(row: Row, handle: string, given: Given): void {
   if (given.id !== undefined) {
-    row.session = `${handle} (${given.id})`;
+    row.session = sessionCell(handle, words(given.id).join(" "));
   }
 
   if (given.state !== undefined && given.state !== row.state) {
@@ -122,20 +124,19 @@ function fillRow(row: Row, handle: string, given: Given): void {
   }
 }
 
-/** Prints each active session that waits or is idle for too long. */
+/** Prints each active session that needs a look, and why. */
 export function stalls(ledger: Ledger): void {
   const paths = ledger.worktrees();
   let found = false;
 
   for (const row of ledger.rows) {
     const handle = handleOf(row.session);
-    const path = paths.get(handle);
 
-    if (!isActive(row) || path === undefined) {
+    if (!isActive(row)) {
       continue;
     }
 
-    const fault = stallFault(quietReport(path));
+    const fault = checkStall(paths.get(handle) ?? "");
 
     if (fault !== undefined) {
       found = true;
@@ -150,28 +151,4 @@ export function stalls(ledger: Ledger): void {
 
 function isActive(row: Row): boolean {
   return row.state === "starting" || row.state === "working";
-}
-
-/** A session without a path, or with a bad transcript, gives no report. */
-function quietReport(path: string): string {
-  if (path === "") {
-    return "";
-  }
-
-  try {
-    return stallReport(path);
-  } catch {
-    return "";
-  }
-}
-
-/** Says why a stall report needs a look, or nothing. */
-export function stallFault(report: string): string | undefined {
-  const age = Number(/(?:^|\s)(\d+)s$/.exec(report)?.[1] ?? 0);
-
-  if (report !== "no transcript" && age <= STALL_SECONDS) {
-    return undefined;
-  }
-
-  return report.startsWith("ok") ? `idle ${age}s` : report;
 }

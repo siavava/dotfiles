@@ -16,8 +16,10 @@ set adds the row if the handle is new, and prints only that row. Keys: id
 (the local_... session id), task, repo, branch, state, pr, at, next, wt (the
 session's worktree path, kept beside the ledger for stalls), log (one log
 line to add). A new state sets at to now (UTC) unless at is given.
-stalls runs stall.ts on each starting or working session that has a wt, and
-prints only the sessions to look at.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
 `;
 
 runScript((args) => {

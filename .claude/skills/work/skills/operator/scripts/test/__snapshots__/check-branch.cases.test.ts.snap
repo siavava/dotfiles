@@ -48,6 +48,18 @@ exports[`check-branch.ts an option without a value is refused 1`] = `
 }
 `;
 
+exports[`check-branch.ts a pull request that is not a number is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"--pr: '' is not a whole number
+"
+,
+  "stdout": "",
+}
+`;
+
 exports[`check-branch.ts a good branch 1`] = `
 {
   "code": 0,
@@ -211,12 +223,49 @@ ok    origin/main is an ancestor
 ok    1 commits, authored ones signed
 ok    commit subjects
 ok    commit messages
-FAIL  11 added lines over 130 columns:
+FAIL  12 added lines over 130 columns:
         150	a.ts
         150	B.ts
-        150	café.ts
         150	my__snapshots__/z
-        150	with space.ts	
+        150	src/block
+        150	with space.ts
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts a width is a number of characters, for each diff setting 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts a width is a number of characters, for each diff setting 2`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    2 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+WARN  1 added lines over 100 columns:
+        101	café.ts
 ok    no process names the worktree
 "
 ,

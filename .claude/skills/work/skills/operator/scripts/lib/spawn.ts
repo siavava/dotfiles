@@ -15,6 +15,8 @@ export interface RunOptions {
   limit?: number;
   /** latin1 keeps each byte of the output as one character. */
   encoding?: "utf8" | "latin1";
+  /** The working folder, in place of that of the script. */
+  cwd?: string;
   /** File descriptor for stdout, in place of the result. */
   stdoutTo?: number;
   /** File descriptor for stderr. */
@@ -42,6 +44,7 @@ export function run(
     maxBuffer: Number.POSITIVE_INFINITY,
     stdio: streams(options),
     timeout: options.limit,
+    cwd: options.cwd,
   });
 
   const code = exitCode(result);

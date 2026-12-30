@@ -11,8 +11,13 @@
    list. `<n>.subject` replaces a title too long for 72 characters with its
    ` (#N)`.
 4. Run `scripts/merge-train.ts <n>…` in the background with `REPO`, `MSG_DIR` and
-   `MIN_CHECKS` (the number of CI checks a full run shows on that repo). Its
-   output ends in `train done`, or in a `STOP` line with the reason.
+   `MIN_CHECKS` (the number of CI checks a full run shows on that repo). Write
+   each number as a plain whole number (`WAIT_SECONDS=2700`, not `45*60`). The
+   last line of stdout is `train done`, or has `STOP:` with the reason. A `STOP`
+   has an exit code that is not 0. An absent variable, no PR number, a closed
+   PR and a failed `gh` call also give a `STOP`. If a `gh` call failed, read its
+   error on stderr, correct the cause and run the train again. A PR that is
+   already merged does not stop it.
 5. On a red CI check, read the log. Fix a few lines yourself, in a signed
    commit, or send the PR back to the sub-session with the log. Rerun a flake
    once, and say so.
@@ -27,4 +32,5 @@ when `mergeStateStatus` is `BEHIND` or `DIRTY`.
 Keep inventories (`.cloc`, any tracked count) out of feature PRs. After a
 batch's last merge on a repo, refresh its inventory once
 (`scripts/cloc-refresh.ts <checkout> <name>`) with `git alt commit`, as its own
-PR on a product repo.
+PR on a product repo. `<name>` is the repo name in the first line of its
+`.cloc`: `# <name> — source inventory`.

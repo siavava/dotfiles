@@ -26,12 +26,15 @@ New:
 
 - \`new.ts\`
 - \`both.ts\`
+- \`to\`
 - \`A\`
+- \`"n\\tl.md"\`
 
 Changed:
 
 - \`src/a b.ts\`
-- \`"q\\303\\251.ts"\`
+- \`type.ts\`
+- \`qé.ts\`
 
 Renamed:
 

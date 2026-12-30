@@ -34,9 +34,23 @@ export function cellText(value: string): string {
   return words(value.replaceAll("|", "/")).join(" ") || NONE;
 }
 
-/** The handle in a session cell: "<handle> (<session id>)". */
+/**
+ * Makes the session cell: "<handle>" or "<handle> (<session id>)". A handle that
+ * ends like an id gets an empty id part, so `handleOf` finds it again.
+ */
+export function sessionCell(handle: string, id?: string): string {
+  if (id !== undefined) {
+    return `${handle} (${id})`;
+  }
+
+  return handleOf(handle) === handle ? handle : `${handle} (${NONE})`;
+}
+
+/** The handle in a session cell. The last "(…)" is the id. */
 export function handleOf(cell: string): string {
-  return strip(cell.split(" (")[0] ?? "");
+  const start = cell.endsWith(")") ? cell.lastIndexOf(" (") : -1;
+
+  return start < 0 ? cell : strip(cell.slice(0, start));
 }
 
 /** Makes a row from its cells, with "—" for each absent one. */
@@ -56,7 +70,17 @@ export function rowOf(cells: string[]): Row {
 }
 
 export function rowText(row: Row): string {
-  return `| ${COLUMNS.map((column) => row[column]).join(" | ")} |`;
+  const cells = COLUMNS.map((column) => row[column].replaceAll("|", "\\|"));
+
+  return `| ${cells.join(" | ")} |`;
+}
+
+/** The cells of a table line. A "|" after a backslash is part of a cell. */
+function cellsOf(line: string): string[] {
+  return line
+    .replace(/^\|+|(?<!\\)\|+$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((cell) => strip(cell).replaceAll("\\|", "|"));
 }
 
 /** The operator's ledger file: a title, a table of sessions and a log. */
@@ -88,8 +112,7 @@ export class Ledger {
     if (line.startsWith("# ")) {
       this.title = line;
     } else if (line.startsWith("|") && line !== HEAD && line !== RULE) {
-      const cells = line.replace(/^\|+|\|+$/g, "").split("|");
-      this.rows.push(rowOf(cells.map(strip)));
+      this.rows.push(rowOf(cellsOf(line)));
     } else if (line.startsWith("- ")) {
       this.log.push(line);
     }

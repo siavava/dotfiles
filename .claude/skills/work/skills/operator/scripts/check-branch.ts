@@ -11,7 +11,7 @@
  * added lines, and processes that name the worktree. With --pr: the title,
  * the head branch and the body.
  */
-import { enterFolder, required } from "./lib/arguments.ts";
+import { enterFolder, required, wholeNumber } from "./lib/arguments.ts";
 import {
   checkBase,
   checkBranchName,
@@ -66,6 +66,10 @@ function readOptions(args: string[]): Options {
 
     if (value === undefined) {
       throw new Stop(1, `${scriptName()}: $2: unbound variable`);
+    }
+
+    if (name === "pr") {
+      wholeNumber(value, "--pr");
     }
 
     options[name] = value;

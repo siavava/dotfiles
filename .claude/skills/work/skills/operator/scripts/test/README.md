@@ -1,12 +1,12 @@
 # Tests of the operator scripts
 
 Run `bun test` in the folder above. The tests write only below a temporary
-folder and use no network. They need `git` and `ssh-keygen`.
+folder and use no network. They need `git`, `ssh-keygen` and `mkfifo`.
 
 - `<name>.cases.test.ts`: runs the script `<name>.ts` and compares its exit
   code, output and files with a stored result.
 - `checks.test.ts`: the rules of `check-branch` and `merge-train`.
-- `ledger.test.ts`: the limits and ages of a stall.
+- `ledger.test.ts`: the limits and ages of a stall, and the session cell.
 - `spawn.test.ts`: child processes and time limits.
 - `text.test.ts`: whitespace, paths and the locale.
 - `support.ts`: the temporary folder, and the check of a stored result.

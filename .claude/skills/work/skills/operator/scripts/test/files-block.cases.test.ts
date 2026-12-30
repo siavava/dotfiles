@@ -17,6 +17,7 @@ const STATUS = [
   'M\t"q\\303\\251.ts"',
   "A",
   "D\t",
+  'A\t"n\\tl.md"',
 ].join("\n");
 
 const latin = Buffer.from("A\tcaf\xe9.ts\nM\tcr.ts\r\nA\tn\0ul\n", "latin1");

@@ -18,8 +18,10 @@ set adds the row if the handle is new, and prints only that row. Keys: id
 (the local_... session id), task, repo, branch, state, pr, at, next, wt (the
 session's worktree path, kept beside the ledger for stalls), log (one log
 line to add). A new state sets at to now (UTC) unless at is given.
-stalls runs stall.ts on each starting or working session that has a wt, and
-prints only the sessions to look at.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
 
 "
 ,
@@ -358,8 +360,10 @@ set adds the row if the handle is new, and prints only that row. Keys: id
 (the local_... session id), task, repo, branch, state, pr, at, next, wt (the
 session's worktree path, kept beside the ledger for stalls), log (one log
 line to add). A new state sets at to now (UTC) unless at is given.
-stalls runs stall.ts on each starting or working session that has a wt, and
-prints only the sessions to look at.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
 
 "
 ,
@@ -385,8 +389,10 @@ set adds the row if the handle is new, and prints only that row. Keys: id
 (the local_... session id), task, repo, branch, state, pr, at, next, wt (the
 session's worktree path, kept beside the ledger for stalls), log (one log
 line to add). A new state sets at to now (UTC) unless at is given.
-stalls runs stall.ts on each starting or working session that has a wt, and
-prints only the sessions to look at.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
 
 "
 ,
@@ -471,7 +477,95 @@ exports[`ledger.ts a ledger with other line ends 1`] = `
 }
 `;
 
-exports[`ledger.ts stalls without worktrees 1`] = `
+exports[`ledger.ts a handle with a pipe and brackets keeps one row 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| a\\|b (new) (—) | one | — | — | starting | — | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| a\\|b (new) (—) | one | — | — | starting | — | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts a handle with a pipe and brackets keeps one row 2`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| a\\|b (new) (local_7\\|8) | one | — | — | starting | — | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+    "worktrees.tsv": 
+"a|b (new)	/w
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| a\\|b (new) (local_7\\|8) | one | — | — | starting | — | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts a handle with a pipe and brackets keeps one row 3`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| a\\|b (new) (local_7\\|8) | two | — | — | starting | 3 | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| a\\|b (new) (local_7\\|8) | two | — | — | starting | 3 | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts stalls without an active session 1`] = `
 {
   "code": 0,
   "files": {},
@@ -491,7 +585,10 @@ exports[`ledger.ts stalls names only the sessions to look at 1`] = `
   "stdout": 
 "idle: idle <age>
 waits: PENDING Bash <age>
+broken: the transcript is not readable
 none: no transcript
+nowt: no worktree path
+nopath: no worktree path
 "
 ,
 }

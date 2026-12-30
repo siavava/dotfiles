@@ -77,6 +77,21 @@ describe("merge-train.ts", () => {
     const options = { args: ["5"], env };
     const now = box.check("merge-train.ts", options);
     expect(now.code).toBe(1);
+    expect(now.stdout).toStartWith("STOP: ");
+  });
+
+  test.each<[string, string[], Record<string, string>]>([
+    ["no pull request", [], {}],
+    ["a number that is not one", ["5", "#6"], {}],
+    ["an expression as a time", ["5"], { WAIT_SECONDS: "45*60" }],
+    ["a word as a count", ["5"], { MIN_CHECKS: "ten" }],
+    ["a part of a second", ["5"], { POLL_SECONDS: "0.5" }],
+    ["a negative time", ["5"], { SETTLE_SECONDS: "-1" }],
+  ])("%s stops before the first merge", (_, args, env) => {
+    const now = check({}, env, args);
+    expect(now.code).toBe(1);
+    expect(now.stdout).toMatch(/^STOP: .*\n$/);
+    expect(now.files["gh/calls"]).toBe("");
   });
 
   test("a merge", () => {
@@ -114,9 +129,11 @@ describe("merge-train.ts", () => {
 
   test.each<[string, Check[], number]>([
     ["FAILURE", [{ conclusion: "FAILURE" }, { status: "QUEUED" }], 1],
-    ["a commit status, which has no status field", [{ state: "ERROR" }], 3],
+    ["a red commit status", [...GREEN, { state: "ERROR" }], 1],
+    ["a green commit status", [...GREEN, { state: "SUCCESS" }], 0],
+    ["a commit status that waits", [...GREEN, { state: "PENDING" }], 3],
     ["TIMED_OUT", [...GREEN, { conclusion: "TIMED_OUT" }], 1],
-    ["COMPLETED", [{ conclusion: "", status: "COMPLETED" }], 1],
+    ["COMPLETED", [{ conclusion: "", status: "COMPLETED" }], 3],
     ["each pending state", [
       { conclusion: null },
       { conclusion: "", status: "PENDING" },
@@ -141,25 +158,57 @@ describe("merge-train.ts", () => {
   test("polls until the checks are green", () => {
     const wait = pull([{ status: "QUEUED" }]);
     const unknown = pull(GREEN, { mergeable: "UNKNOWN" });
-    const failed = { code: 1, stderr: "no network\n" };
     const now = check(
-      { [VIEW]: [wait, failed, unknown, pull(GREEN)] },
+      { [VIEW]: [wait, unknown, pull(GREEN)] },
       { WAIT_SECONDS: "60" },
     );
     expect(now.code).toBe(0);
     expect(now.files["gh/used-pr_view_5___repo_a_b___json_headRefOid_mergeable"
-      + "_state_title_statusCheckRollup"]).toBe("4");
-    expect(now.stderr).toBe("no network\n");
+      + "_state_title_statusCheckRollup"]).toBe("3");
   });
 
-  test("too few checks, no answer and an unknown merge state", () => {
+  test("a closed pull request", () => {
+    const closed = pull(GREEN, { state: "CLOSED", mergeable: "UNKNOWN" });
+    const now = check({ [VIEW]: [closed] }, { WAIT_SECONDS: "60" });
+    expect(now.code).toBe(8);
+    expect(now.stdout).toBe("#5 STOP: the pull request is closed\n");
+  });
+
+  test("a backslash in a title", () => {
+    const now = check({ [VIEW]: [pull(GREEN, { title: "(x): a\\b" })] });
+    const call = now.files["gh/calls"]?.split("\n")[3] ?? "";
+    expect(JSON.parse(call)).toContain("(x): a\\b (#5)");
+  });
+
+  test.each<[string, string, string]>([
+    ["the state", VIEW, "#5 STOP: gh pr view 5 failed"],
+    ["the base", BASE, "#5 STOP: gh pr view 5 failed"],
+    ["the comparison", COMPARE, `#5 STOP: gh api ${COMPARE.slice(4)} failed`],
+    ["the result", MERGED, "#5 STOP: merge exit 0, result not known: gh pr"],
+    [
+      "the commit",
+      "api repos/a/b/commits/c0ffee",
+      "#5 STOP: gh api repos/a/b/commits/c0ffee failed",
+    ],
+  ])("a call of gh that fails: %s", (_, call, line) => {
+    const failed = { text: '{"message":"no"}', stderr: "no net\n", code: 1 };
+    const now = check({ [call]: [failed] }, { WAIT_SECONDS: "60" });
+    expect(now.code).toBe(9);
+    expect(now.stdout).toContain(line);
+    expect(now.stdout).toEndWith("failed with exit code 1\n");
+  });
+
+  test("an answer that is not JSON", () => {
+    const now = check({ [VIEW]: [{ text: "<html>" }] });
+    expect(now.code).toBe(9);
+    expect(now.stdout).toBe("#5 STOP: gh pr view 5 gave no JSON object\n");
+  });
+
+  test("too few checks and an unknown merge state", () => {
     expect(check({}, { MIN_CHECKS: "4" }).code).toBe(3);
     expect(check({}, { MIN_CHECKS: "3" }).code).toBe(0);
-    expect(check({ [VIEW]: [{ code: 1 }] }).stdout).toBe(
-      "#5 STOP: timed out; checks: ; mergeable: \n",
-    );
-    const closed = pull(GREEN, { state: "CLOSED", mergeable: "UNKNOWN" });
-    expect(check({ [VIEW]: [closed] }).code).toBe(3);
+    const unknown = pull(GREEN, { mergeable: "UNKNOWN" });
+    expect(check({ [VIEW]: [unknown] }).code).toBe(3);
   });
 
   test("another base", () => {
@@ -168,7 +217,6 @@ describe("merge-train.ts", () => {
     const compare = COMPARE.replace("main", "stack");
     const more = { ...base, [compare]: [{ json: { behind_by: 0 } }] };
     expect(check(more, { BASE: "stack" }).code).toBe(0);
-    expect(check({ [BASE]: [{ code: 1 }] }).stdout).toContain("base is , not");
   });
 
   test("behind the base", () => {
@@ -176,8 +224,6 @@ describe("merge-train.ts", () => {
     expect(check(behind).code).toBe(6);
     expect(check(behind, { ALLOW_BEHIND: "0" }).code).toBe(6);
     expect(check(behind, { ALLOW_BEHIND: "1" }).code).toBe(0);
-    const error = { [COMPARE]: [{ text: '{"message":"no"}', code: 1 }] };
-    expect(check(error).stdout).toContain('head is {"message":"no"} commit(s)');
   });
 
   test("a body with a list", () => {
@@ -215,7 +261,6 @@ describe("merge-train.ts", () => {
     expect(now.stdout).toEndWith("#5 STOP: not merged: b\nc\n");
     expect(check({ ...refused }).code).toBe(0);
     expect(check({ ...open, "pr merge 5": [{}] }).code).toBe(4);
-    expect(check({ [MERGED]: [{ code: 1 }] }).code).toBe(4);
   });
 
   test("no folder for logs", () => {

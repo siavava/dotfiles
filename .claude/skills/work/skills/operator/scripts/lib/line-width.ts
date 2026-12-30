@@ -1,5 +1,6 @@
+import { unquoteName } from "./git-names.ts";
 import { indent } from "./lines.ts";
-import { sortUnique } from "./locale.ts";
+import { sortUnique, textLength } from "./locale.ts";
 import type { Report } from "./report.ts";
 import { git } from "./spawn.ts";
 
@@ -7,48 +8,85 @@ const PREFERRED = 100;
 const MOST = 130;
 const SHOWN = 5;
 
-/**
- * Files that tools write. Each dot is any character, so "src/block" also
- * matches.
- */
-const GENERATED = new RegExp(
-  "(^|/)(__snapshots__/|.*.lock$|.*lock.json$|.*.cloc$|.*.svg$|.*.snap$)",
-);
+/** Files that tools write: whole names, the ends of names, and a folder. */
+const GENERATED_NAMES = ["lock.json"];
+const GENERATED_ENDS = [".lock", "-lock.json", ".cloc", ".svg", ".snap"];
+const GENERATED_FOLDER = "__snapshots__";
 
-/** The length of the prefix "+++ b/" before a file name. */
-const NAME_START = 6;
+/** The start of a hunk: the numbers of removed and of added lines. */
+const HUNK = /^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@/;
 
 export interface WideLine {
   width: number;
   file: string;
 }
 
+export function isGenerated(file: string): boolean {
+  const parts = file.split("/");
+  const name = parts.pop() ?? "";
+
+  return parts.includes(GENERATED_FOLDER)
+    || GENERATED_NAMES.includes(name)
+    || GENERATED_ENDS.some((end) => name.endsWith(end));
+}
+
 /**
- * Finds the added lines over 100 columns in a diff. Each character of `diff`
- * is one byte, so the width is a number of bytes.
+ * Finds the added lines over 100 columns in a diff with the prefixes "a/" and
+ * "b/". Each character of `diff` is one byte. The width is a number of Unicode
+ * characters. The counts of a hunk tell its lines from a file header.
  */
 export function wideLines(diff: string): WideLine[] {
   const wide: WideLine[] = [];
   let file = "";
+  let removed = 0;
+  let added = 0;
 
   for (const line of diff.split("\n")) {
-    if (line.startsWith("+++ ")) {
-      file = line.slice(NAME_START);
-    } else if (line.startsWith("+") && !GENERATED.test(file)) {
-      const width = line.length - 1;
+    if (removed > 0 && line.startsWith("-")) {
+      removed -= 1;
+    } else if (added > 0 && line.startsWith("+")) {
+      added -= 1;
+      const width = widthOf(line.slice(1));
 
-      if (width > PREFERRED) {
+      if (width > PREFERRED && !isGenerated(file)) {
         wide.push({ width, file });
       }
+    } else if (line.startsWith("+++ ")) {
+      file = fileOf(line);
+    } else {
+      const counts = HUNK.exec(line);
+      removed = counts ? Number(counts[1] ?? 1) : removed;
+      added = counts ? Number(counts[2] ?? 1) : added;
     }
   }
 
   return wide;
 }
 
+/** The file of a "+++ b/…" line. Git puts a tab after a name with a space. */
+function fileOf(line: string): string {
+  const name = line.slice("+++ ".length).replace(/\t$/, "");
+
+  return unquoteName(name).replace(/^b\//, "");
+}
+
+function widthOf(bytes: string): number {
+  return textLength(Buffer.from(bytes, "latin1").toString());
+}
+
 export function checkWidth(report: Report, base: string): void {
   const diff = git(
-    ["diff", "--unified=0", `${base}...HEAD`],
+    [
+      "-c",
+      "core.quotePath=false",
+      "diff",
+      "--unified=0",
+      "--no-color",
+      "--no-ext-diff",
+      "--src-prefix=a/",
+      "--dst-prefix=b/",
+      `${base}...HEAD`,
+    ],
     { encoding: "latin1" },
   );
   const wide = wideLines(diff.text);

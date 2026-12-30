@@ -1,8 +1,8 @@
 import { closeSync, openSync, readFileSync } from "node:fs";
-import { askText } from "./github.ts";
+import { askText, GithubFault } from "./github.ts";
 import type { Fields } from "./github.ts";
 import { linesOf } from "./lines.ts";
-import { countChecks, readState } from "./pull-request-state.ts";
+import { readState } from "./pull-request-state.ts";
 import type { PullRequestState } from "./pull-request-state.ts";
 import { gh, trimNewlines } from "./spawn.ts";
 import { bodyFile, messageFault, squashSubject } from "./squash-message.ts";
@@ -26,6 +26,18 @@ export interface TrainSettings {
 
 /** Merges one pull request, or stops the train and says why. */
 export function mergeOne(number: string, settings: TrainSettings): void {
+  try {
+    mergeSteps(number, settings);
+  } catch (error) {
+    if (error instanceof GithubFault) {
+      throw stop(9, number, error.message);
+    }
+
+    throw error;
+  }
+}
+
+function mergeSteps(number: string, settings: TrainSettings): void {
   const pr = waitForGreen(number, settings);
 
   if (pr === undefined) {
@@ -72,6 +84,10 @@ function waitForGreen(
       return undefined;
     }
 
+    if (pr.state === "CLOSED") {
+      throw stop(8, number, "the pull request is closed");
+    }
+
     checkNotBlocked(number, pr);
 
     if (isReady(pr, settings.minChecks)) {
@@ -95,7 +111,7 @@ function wholeSeconds(): number {
 }
 
 function checkNotBlocked(number: string, pr: PullRequestState): void {
-  if (countChecks(pr.checks).red > 0) {
+  if (pr.counts.red > 0) {
     throw stop(
       1,
       number,
@@ -109,7 +125,7 @@ function checkNotBlocked(number: string, pr: PullRequestState): void {
 }
 
 function isReady(pr: PullRequestState, minChecks: number): boolean {
-  const { pending, total } = countChecks(pr.checks);
+  const { pending, total } = pr.counts;
 
   return pending === 0 && total >= minChecks && pr.mergeable === "MERGEABLE";
 }
@@ -213,12 +229,7 @@ function checkMerged(
   code: number,
   settings: TrainSettings,
 ): string {
-  const merged = viewPullRequest(
-    number,
-    settings.repo,
-    "state,mergeCommit",
-    mergeResult,
-  );
+  const merged = askMerged(number, code, settings);
   console.log(`#${number} merge exit ${code} -> ${merged}`);
 
   if (!merged.startsWith("MERGED")) {
@@ -227,6 +238,29 @@ function checkMerged(
   }
 
   return merged.replace(/^MERGED /, "");
+}
+
+/** A fault here leaves it open if the merge happened, and must say so. */
+function askMerged(
+  number: string,
+  code: number,
+  settings: TrainSettings,
+): string {
+  try {
+    return viewPullRequest(
+      number,
+      settings.repo,
+      "state,mergeCommit",
+      mergeResult,
+    );
+  } catch (error) {
+    if (error instanceof GithubFault) {
+      const text = `merge exit ${code}, result not known: ${error.message}`;
+      throw new GithubFault(text);
+    }
+
+    throw error;
+  }
 }
 
 /** "<state> <commit>", with no commit before the merge. */

@@ -60,6 +60,7 @@ describe("check-branch.ts", () => {
     ["an absent worktree", ["none"], 2],
     ["another option", ["wt", "--what"], 2],
     ["an option without a value", ["wt", "--base"], 1],
+    ["a pull request that is not a number", ["wt", "--pr", ""], 1],
   ])("%s is refused", (_, args, code) => {
     const now = box.check("check-branch.ts", { args });
     expect([now.code, now.stdout]).toEqual([code, ""]);
@@ -119,6 +120,7 @@ describe("check-branch.ts", () => {
   test("the first files with wide lines, without generated ones", () => {
     const names = [
       "bun.lock",
+      "a b.lock",
       "src/block",
       "package-lock.json",
       ".cloc",
@@ -136,12 +138,20 @@ describe("check-branch.ts", () => {
       box.write(`wt/${name}`, WIDE(150) + WIDE(150));
     }
 
-    // The width is a number of bytes.
-    box.write("wt/caf\u00e9.ts", `${"\u00e9".repeat(75)}\n`);
     box.commit("wt", "(x): y");
-    box.git("wt", "config", "core.quotePath", "false");
     const { stdout } = check([], { LC_ALL: "en_US.UTF-8" });
-    expect(stdout).toContain("FAIL  11 added lines over 130 columns:");
+    expect(stdout).toContain("FAIL  12 added lines over 130 columns:");
+    expect(stdout).toContain("150\tsrc/block\n");
+  });
+
+  test("a width is a number of characters, for each diff setting", () => {
+    commitFile("caf\u00e9.ts", `${"\u00e9".repeat(100)}\n`, "(x): y");
+    box.git("wt", "config", "diff.noprefix", "true");
+    box.git("wt", "config", "color.ui", "always");
+    expect(check([], { LC_ALL: "C" }).stdout).toContain("ok    width");
+    commitFile("caf\u00e9.ts", `++ ${"\u00e9".repeat(98)}\n`, "(x): y");
+    const { stdout } = check([], { LC_ALL: "C" });
+    expect(stdout).toContain("WARN  1 added lines over 100 columns:");
   });
 
   test("a process that names the worktree", () => {

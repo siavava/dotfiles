@@ -4,11 +4,11 @@ exports[`merge-train.ts REPO is required 1`] = `
 {
   "code": 1,
   "files": {},
-  "stderr": 
-"merge-train.ts: REPO: set REPO=owner/name
+  "stderr": "",
+  "stdout": 
+"STOP: merge-train.ts: REPO: set REPO=owner/name
 "
 ,
-  "stdout": "",
 }
 `;
 
@@ -16,11 +16,83 @@ exports[`merge-train.ts MSG_DIR is required 1`] = `
 {
   "code": 1,
   "files": {},
-  "stderr": 
-"merge-train.ts: MSG_DIR: set MSG_DIR to the folder holding <pr>.body files
+  "stderr": "",
+  "stdout": 
+"STOP: merge-train.ts: MSG_DIR: set MSG_DIR to the folder holding <pr>.body files
 "
 ,
-  "stdout": "",
+}
+`;
+
+exports[`merge-train.ts no pull request stops before the first merge 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"STOP: give the number of at least one pull request
+"
+,
+}
+`;
+
+exports[`merge-train.ts a number that is not one stops before the first merge 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"STOP: pull request: '#6' is not a whole number
+"
+,
+}
+`;
+
+exports[`merge-train.ts an expression as a time stops before the first merge 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"STOP: WAIT_SECONDS: '45*60' is not a whole number
+"
+,
+}
+`;
+
+exports[`merge-train.ts a word as a count stops before the first merge 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"STOP: MIN_CHECKS: 'ten' is not a whole number
+"
+,
+}
+`;
+
+exports[`merge-train.ts a part of a second stops before the first merge 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"STOP: POLL_SECONDS: '0.5' is not a whole number
+"
+,
+}
+`;
+
+exports[`merge-train.ts a negative time stops before the first merge 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"STOP: SETTLE_SECONDS: '-1' is not a whole number
+"
+,
 }
 `;
 
@@ -139,7 +211,56 @@ exports[`merge-train.ts the checks: FAILURE 1`] = `
 }
 `;
 
-exports[`merge-train.ts the checks: a commit status, which has no status field 1`] = `
+exports[`merge-train.ts the checks: a red commit status 1`] = `
+{
+  "code": 1,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"#5 STOP: a check is red on 01234567: SUCCESS,SKIPPED,NEUTRAL,ERROR
+"
+,
+}
+`;
+
+exports[`merge-train.ts the checks: a green commit status 1`] = `
+{
+  "code": 0,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+["pr","view","5","--repo","a/b","--json","baseRefName"]
+["api","repos/a/b/compare/main...0123456789abcdef"]
+["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
+["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
+["api","repos/a/b/commits/c0ffee"]
+"
+,
+    "logs/merge-5.log": 
+"one
+two
+three
+four
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL,SUCCESS
+#5 merge exit 0 -> MERGED c0ffee
+#5 message attribution lines: 1
+train done
+"
+,
+}
+`;
+
+exports[`merge-train.ts the checks: a commit status that waits 1`] = `
 {
   "code": 3,
   "files": {
@@ -150,7 +271,7 @@ exports[`merge-train.ts the checks: a commit status, which has no status field 1
   },
   "stderr": "",
   "stdout": 
-"#5 STOP: timed out; checks: NONE; mergeable: MERGEABLE
+"#5 STOP: timed out; checks: SUCCESS,SKIPPED,NEUTRAL,PENDING; mergeable: MERGEABLE
 "
 ,
 }
@@ -175,7 +296,7 @@ exports[`merge-train.ts the checks: TIMED_OUT 1`] = `
 
 exports[`merge-train.ts the checks: COMPLETED 1`] = `
 {
-  "code": 1,
+  "code": 3,
   "files": {
     "gh/calls": 
 "["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
@@ -184,7 +305,7 @@ exports[`merge-train.ts the checks: COMPLETED 1`] = `
   },
   "stderr": "",
   "stdout": 
-"#5 STOP: a check is red on 01234567: COMPLETED
+"#5 STOP: timed out; checks: COMPLETED; mergeable: MERGEABLE
 "
 ,
 }
@@ -267,7 +388,184 @@ exports[`merge-train.ts polls until the checks are green 1`] = `
 "["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
 ["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
 ["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+["pr","view","5","--repo","a/b","--json","baseRefName"]
+["api","repos/a/b/compare/main...0123456789abcdef"]
+["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
+["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
+["api","repos/a/b/commits/c0ffee"]
+"
+,
+    "logs/merge-5.log": 
+"one
+two
+three
+four
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
+#5 merge exit 0 -> MERGED c0ffee
+#5 message attribution lines: 1
+train done
+"
+,
+}
+`;
+
+exports[`merge-train.ts a closed pull request 1`] = `
+{
+  "code": 8,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"#5 STOP: the pull request is closed
+"
+,
+}
+`;
+
+exports[`merge-train.ts a backslash in a title 1`] = `
+{
+  "code": 0,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+["pr","view","5","--repo","a/b","--json","baseRefName"]
+["api","repos/a/b/compare/main...0123456789abcdef"]
+["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(x): a\\\\b (#5)","--body-file","<root>/case/msgs/5.body"]
+["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
+["api","repos/a/b/commits/c0ffee"]
+"
+,
+    "logs/merge-5.log": 
+"one
+two
+three
+four
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
+#5 merge exit 0 -> MERGED c0ffee
+#5 message attribution lines: 1
+train done
+"
+,
+}
+`;
+
+exports[`merge-train.ts a call of gh that fails: the state 1`] = `
+{
+  "code": 9,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+"
+,
+  },
+  "stderr": 
+"no net
+"
+,
+  "stdout": 
+"#5 STOP: gh pr view 5 failed with exit code 1
+"
+,
+}
+`;
+
+exports[`merge-train.ts a call of gh that fails: the base 1`] = `
+{
+  "code": 9,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+["pr","view","5","--repo","a/b","--json","baseRefName"]
+"
+,
+  },
+  "stderr": 
+"no net
+"
+,
+  "stdout": 
+"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
+#5 STOP: gh pr view 5 failed with exit code 1
+"
+,
+}
+`;
+
+exports[`merge-train.ts a call of gh that fails: the comparison 1`] = `
+{
+  "code": 9,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+["pr","view","5","--repo","a/b","--json","baseRefName"]
+["api","repos/a/b/compare/main...0123456789abcdef"]
+"
+,
+  },
+  "stderr": 
+"no net
+"
+,
+  "stdout": 
+"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
+#5 STOP: gh api repos/a/b/compare/main...0123456789abcdef failed with exit code 1
+"
+,
+}
+`;
+
+exports[`merge-train.ts a call of gh that fails: the result 1`] = `
+{
+  "code": 9,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+["pr","view","5","--repo","a/b","--json","baseRefName"]
+["api","repos/a/b/compare/main...0123456789abcdef"]
+["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
+["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
+"
+,
+    "logs/merge-5.log": 
+"one
+two
+three
+four
+"
+,
+  },
+  "stderr": 
+"no net
+"
+,
+  "stdout": 
+"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
+#5 STOP: merge exit 0, result not known: gh pr view 5 failed with exit code 1
+"
+,
+}
+`;
+
+exports[`merge-train.ts a call of gh that fails: the commit 1`] = `
+{
+  "code": 9,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
 ["pr","view","5","--repo","a/b","--json","baseRefName"]
 ["api","repos/a/b/compare/main...0123456789abcdef"]
 ["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
@@ -284,20 +582,36 @@ four
 ,
   },
   "stderr": 
-"no network
+"no net
 "
 ,
   "stdout": 
 "#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
 #5 merge exit 0 -> MERGED c0ffee
-#5 message attribution lines: 1
-train done
+#5 STOP: gh api repos/a/b/commits/c0ffee failed with exit code 1
 "
 ,
 }
 `;
 
-exports[`merge-train.ts too few checks, no answer and an unknown merge state 1`] = `
+exports[`merge-train.ts an answer that is not JSON 1`] = `
+{
+  "code": 9,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"#5 STOP: gh pr view 5 gave no JSON object
+"
+,
+}
+`;
+
+exports[`merge-train.ts too few checks and an unknown merge state 1`] = `
 {
   "code": 3,
   "files": {
@@ -314,7 +628,7 @@ exports[`merge-train.ts too few checks, no answer and an unknown merge state 1`]
 }
 `;
 
-exports[`merge-train.ts too few checks, no answer and an unknown merge state 2`] = `
+exports[`merge-train.ts too few checks and an unknown merge state 2`] = `
 {
   "code": 0,
   "files": {
@@ -347,7 +661,7 @@ train done
 }
 `;
 
-exports[`merge-train.ts too few checks, no answer and an unknown merge state 3`] = `
+exports[`merge-train.ts too few checks and an unknown merge state 3`] = `
 {
   "code": 3,
   "files": {
@@ -359,31 +673,6 @@ exports[`merge-train.ts too few checks, no answer and an unknown merge state 3`]
 ["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
 ["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
 ["api","repos/a/b/commits/c0ffee"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-"
-,
-  },
-  "stderr": "",
-  "stdout": 
-"#5 STOP: timed out; checks: ; mergeable: 
-"
-,
-}
-`;
-
-exports[`merge-train.ts too few checks, no answer and an unknown merge state 4`] = `
-{
-  "code": 3,
-  "files": {
-    "gh/calls": 
-"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-["api","repos/a/b/commits/c0ffee"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
 ["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
 "
 ,
@@ -444,33 +733,6 @@ four
 #5 merge exit 0 -> MERGED c0ffee
 #5 message attribution lines: 1
 train done
-"
-,
-}
-`;
-
-exports[`merge-train.ts another base 3`] = `
-{
-  "code": 7,
-  "files": {
-    "gh/calls": 
-"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/stack...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-["api","repos/a/b/commits/c0ffee"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-"
-,
-  },
-  "stderr": "",
-  "stdout": 
-"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
-#5 STOP: base is , not main
 "
 ,
 }
@@ -552,38 +814,6 @@ four
 #5 merge exit 0 -> MERGED c0ffee
 #5 message attribution lines: 1
 train done
-"
-,
-}
-`;
-
-exports[`merge-train.ts behind the base 4`] = `
-{
-  "code": 6,
-  "files": {
-    "gh/calls": 
-"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-["api","repos/a/b/commits/c0ffee"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-"
-,
-  },
-  "stderr": "",
-  "stdout": 
-"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
-#5 STOP: head is {"message":"no"} commit(s) behind main; rebase and rerun CI
 "
 ,
 }
@@ -823,53 +1053,6 @@ exports[`merge-train.ts GitHub refuses the merge 3`] = `
 "#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
 #5 merge exit 0 -> OPEN 
 #5 STOP: not merged: 
-"
-,
-}
-`;
-
-exports[`merge-train.ts GitHub refuses the merge 4`] = `
-{
-  "code": 4,
-  "files": {
-    "gh/calls": 
-"["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-["api","repos/a/b/commits/c0ffee"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-["pr","view","5","--repo","a/b","--json","headRefOid,mergeable,state,title,statusCheckRollup"]
-["pr","view","5","--repo","a/b","--json","baseRefName"]
-["api","repos/a/b/compare/main...0123456789abcdef"]
-["pr","merge","5","--repo","a/b","--squash","--match-head-commit","0123456789abcdef","--subject","(web): add a thing (#5)","--body-file","<root>/case/msgs/5.body"]
-["pr","view","5","--repo","a/b","--json","state,mergeCommit"]
-"
-,
-    "logs/merge-5.log": 
-"one
-two
-three
-four
-"
-,
-  },
-  "stderr": "",
-  "stdout": 
-"#5 green on 01234567: SUCCESS,SKIPPED,NEUTRAL
-#5 merge exit 0 -> 
-#5 STOP: not merged: three
-four
 "
 ,
 }

@@ -18,18 +18,37 @@
  * allows a base other than main. WAIT_SECONDS (2700) is the time limit for the
  * checks of one pull request. LOG_DIR gets merge-<n>.log. POLL_SECONDS (30) is
  * the time between two questions, and SETTLE_SECONDS (8) the time after a
- * merge.
+ * merge. Each number is a plain whole number, such as 2700. An expression, such
+ * as 45*60, stops the train.
  *
- * Exit codes: 1 red check, 2 conflict, 3 timeout, 4 not merged, 5 commit
- * message, 6 behind the base, 7 other base.
+ * The last line of stdout is "train done" or a line with "STOP:" and the
+ * reason. A call of gh that fails stops the train. Its error is on stderr.
+ *
+ * Exit codes: 1 red check, or a wrong variable or argument, 2 conflict,
+ * 3 timeout, 4 not merged, 5 commit message, 6 behind the base, 7 other base,
+ * 8 closed, 9 gh failed.
  */
-import { required, setting } from "./lib/arguments.ts";
+import {
+  numberSetting,
+  required,
+  setting,
+  wholeNumber,
+} from "./lib/arguments.ts";
 import { mergeOne } from "./lib/merge-train.ts";
 import type { TrainSettings } from "./lib/merge-train.ts";
-import { runScript } from "./lib/stop.ts";
+import { runScript, Stop } from "./lib/stop.ts";
 
 runScript((numbers) => {
+  try {
+    return runTrain(numbers);
+  } catch (error) {
+    throw stopLine(error);
+  }
+});
+
+function runTrain(numbers: string[]): number {
   const settings = readSettings();
+  checkNumbers(numbers);
 
   for (const number of numbers) {
     mergeOne(number, settings);
@@ -38,15 +57,37 @@ runScript((numbers) => {
   console.log("train done");
 
   return 0;
-});
+}
+
+/** Checks each number before the first merge. */
+function checkNumbers(numbers: string[]): void {
+  if (numbers.length === 0) {
+    throw new Stop(1, "give the number of at least one pull request");
+  }
+
+  for (const number of numbers) {
+    wholeNumber(number, "pull request");
+  }
+}
+
+/** Prints the reason on stdout, unless the train printed it. */
+function stopLine(error: unknown): Stop {
+  const text = error instanceof Error ? error.message : String(error);
+
+  if (text !== "") {
+    console.log(`STOP: ${text}`);
+  }
+
+  return new Stop(error instanceof Stop ? error.code : 1);
+}
 
 function readSettings(): TrainSettings {
   const { env } = process;
 
   return {
     repo: required(env.REPO, "REPO", "set REPO=owner/name"),
-    minChecks: Number(setting("MIN_CHECKS", "1")),
-    waitSeconds: Number(setting("WAIT_SECONDS", "2700")),
+    minChecks: numberSetting("MIN_CHECKS", 1),
+    waitSeconds: numberSetting("WAIT_SECONDS", 2700),
     logFolder: setting("LOG_DIR", setting("TMPDIR", "/tmp")),
     messageFolder: required(
       env.MSG_DIR,
@@ -55,7 +96,7 @@ function readSettings(): TrainSettings {
     ),
     base: setting("BASE", "main"),
     allowBehind: env.ALLOW_BEHIND === "1",
-    pollSeconds: Number(setting("POLL_SECONDS", "30")),
-    settleSeconds: Number(setting("SETTLE_SECONDS", "8")),
+    pollSeconds: numberSetting("POLL_SECONDS", 30),
+    settleSeconds: numberSetting("SETTLE_SECONDS", 8),
   };
 }

@@ -95,10 +95,19 @@ On each report:
    screenshots of visual work.
 
 Every 30 minutes (`ScheduleWakeup`, `noop` when nothing changed), run
-`ledger.ts stalls`. It prints `no stall`, or each `starting` or `working`
-session whose last tool call has waited over 10 minutes or that has been idle
-that long. Look for a tool result or new commits before you call a session
-`stalled`, then tell the user what it waits on.
+`ledger.ts stalls`. It prints `no stall`, or one line for each `starting` or
+`working` session that needs a look:
+
+- `PENDING <tool> <age>s`: its last tool call has waited over 10 minutes.
+- `idle <age>s`: it has been idle for over 10 minutes.
+- `no worktree path`: the ledger has no `wt` for it. Set `wt`, then run `stalls`
+  again.
+- `no transcript`, `the transcript is not readable` or `the stall check took
+  over 60 seconds`: the check says nothing about the session. Look at the
+  session itself (`list_events`, `limit` 8).
+
+Look for a tool result or new commits before you call a session `stalled`, then
+tell the user what it waits on.
 
 ### 3. Relay go-aheads
 

@@ -1,4 +1,4 @@
-/** The length and the order of text follow the locale of the caller. */
+/** The order of text and the kinds of space follow the locale of the caller. */
 type Category = "LC_CTYPE" | "LC_COLLATE";
 
 const collator = new Intl.Collator("en");
@@ -11,13 +11,9 @@ export function usesUtf8(category: Category): boolean {
   return /\.utf-?8$/i.test(name);
 }
 
-/** The length of a text: characters in a UTF-8 locale, bytes in others. */
+/** The number of Unicode characters of a text, the same in each locale. */
 export function textLength(text: string): number {
-  if (usesUtf8("LC_CTYPE")) {
-    return [...text].length;
-  }
-
-  return Buffer.byteLength(text);
+  return [...text].length;
 }
 
 /** Compares two texts in the sort order of the locale. */

@@ -98,8 +98,19 @@ describe("ledger.ts", () => {
     expect(check("set", "menu", "task=x").code).toBe(0);
   });
 
-  test("stalls without worktrees", () => {
+  test("a handle with a pipe and brackets keeps one row", () => {
     box.write(FILE, LEDGER);
+    const handle = "a|b (new)";
+    check("set", handle, "task=one");
+    check("set", handle, "id=local_7|8", "wt=/w");
+    const { stdout, files } = check("set", handle, "task=two", "pr=3");
+    expect(stdout).toStartWith("| a\\|b (new) (local_7\\|8) | two | ");
+    expect(files[FILE]?.match(/^\| a/gm)?.length).toBe(1);
+    expect(files["worktrees.tsv"]).toBe(`${handle}\t/w\n`);
+  });
+
+  test("stalls without an active session", () => {
+    box.write(FILE, LEDGER.replace("working", "PR open"));
     expect(check("stalls").stdout).toBe("no stall\n");
   });
 
@@ -135,7 +146,9 @@ describe("ledger.ts", () => {
       [hourAgo, hourAgo],
     );
     expect(stdout.replace(/ \d+s/g, " <age>")).toBe(
-      "idle: idle <age>\nwaits: PENDING Bash <age>\nnone: no transcript\n",
+      "idle: idle <age>\nwaits: PENDING Bash <age>\n"
+        + "broken: the transcript is not readable\nnone: no transcript\n"
+        + "nowt: no worktree path\nnopath: no worktree path\n",
     );
   });
 });

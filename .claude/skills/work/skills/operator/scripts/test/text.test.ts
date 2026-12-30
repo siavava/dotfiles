@@ -34,16 +34,19 @@ test.each([
   expect(relativePath(path, base, "/work")).toBe(relative);
 });
 
-describe("length and order", () => {
+test.each(["en_US.UTF-8", "C"])("a length counts characters in %s", (name) => {
+  process.env.LC_ALL = name;
+  expect(textLength("a\u00e9\u{1f600}")).toBe(3);
+});
+
+describe("order", () => {
   test("in a UTF-8 locale", () => {
     process.env.LC_ALL = "en_US.UTF-8";
-    expect(textLength("a\u00e9\u{1f600}")).toBe(3);
     expect(compareText("a", "B")).toBeLessThan(0);
   });
 
   test("in the C locale", () => {
     process.env.LC_ALL = "C";
-    expect(textLength("a\u00e9")).toBe(3);
     expect(sortUnique(["b", "a", "B", "a"])).toEqual(["B", "a", "b"]);
   });
 });

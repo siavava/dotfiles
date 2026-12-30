@@ -16,7 +16,7 @@ and wording. In addition:
   | Find row, desktop | 56px rounded field at 16px | 24px square field at 12px |
 
 - **Files**: the output of this command, run in the branch's worktree:
-  `git diff --name-status origin/main...HEAD |
+  `git -c core.quotePath=false diff --name-status origin/main...HEAD |
   ~/.claude/skills/work/skills/operator/scripts/files-block.ts`.
 
 An inventory-only PR has the same shape in six lines. Its Verification section

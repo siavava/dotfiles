@@ -1,4 +1,4 @@
-import { symlinkSync } from "node:fs";
+import { chmodSync, symlinkSync } from "node:fs";
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
 import { Sandbox } from "./support.ts";
 
@@ -40,13 +40,20 @@ function makeDirty(...paths: string[]): void {
   }
 }
 
+/** The path at the start of each line. */
+function paths(stdout: string): string[] {
+  return stdout.trimEnd().split("\n").map((line) => line.split(" ")[0] ?? "");
+}
+
 describe("unpushed.ts", () => {
   test("needs a folder", () => {
     expect(check([]).code).toBe(1);
   });
 
   test("an absent and an empty folder", () => {
-    expect(check(["none"]).stdout).toBe("");
+    const absent = check(["none"]);
+    expect(absent.stdout).toBe(". FAULT No such file or directory\n");
+    expect(absent.code).toBe(1);
     box.write("wt/file", "x");
     box.write("wt/plain/platform/x", "x");
     expect(check().stdout).toBe("");
@@ -66,14 +73,75 @@ describe("unpushed.ts", () => {
     ]);
   });
 
-  test("a relative root finds only the first checkout", () => {
+  test("a relative root finds each checkout", () => {
     makeDirty("wt/a/core", "wt/b/core");
     expect(check(["wt/"]).stdout).toBe(
-      "a/core main ahead-of-main=0 unpushed=- dirty=1\n",
+      "a/core main ahead-of-main=0 unpushed=- dirty=1\n"
+        + "b/core main ahead-of-main=0 unpushed=- dirty=1\n",
     );
   });
 
-  test("given names replace the usual ones", () => {
+  test("the root, a checkout below it, and nested ones with any name", () => {
+    box.clone("wt");
+    const ignored = "direct\n.hidden\nnode_modules\n*.origin\n";
+    box.write("wt/.git/info/exclude", ignored);
+    box.write("wt/new", "x");
+    makeDirty("wt/direct", "wt/direct/.hidden/3/4/5/six", "wt/node_modules/a");
+    expect(paths(check().stdout)).toEqual([
+      ".",
+      "direct",
+      "direct/.hidden/3/4/5/six",
+    ]);
+  });
+
+  test("a linked worktree in a clean checkout", () => {
+    box.clone("main");
+    box.git("main", "worktree", "add", "-q", "../wt/session");
+    box.git("main", "worktree", "add", "-q", "../wt/session/any");
+    box.write("main/.git/info/exclude", "any\n");
+    box.write("wt/session/any/new", "x");
+    expect(paths(check().stdout)).toEqual(["session/any"]);
+  });
+
+  test("a folder and a checkout that cannot be read are faults", () => {
+    // The case folder must stay readable for the check of its files.
+    box.write("../out/closed/core/.git", "x");
+    box.clone("../out/session");
+    box.write("../out/session/.git/info/exclude", "empty\n");
+    box.write("../out/session/empty/.git/x", "x");
+    box.clone("../out/status");
+    box.write("../out/status/.git/index", "broken");
+    box.clone("../out/offline");
+    box.git("../out/offline", "remote", "set-url", "origin", "/none");
+    const closed = `${box.root}/out/closed`;
+    chmodSync(closed, 0);
+
+    try {
+      const { code, stdout } = check(["../out"]);
+      expect(code).toBe(1);
+      expect(stdout.split("\n")).toEqual([
+        "closed FAULT Permission denied",
+        "offline FAULT origin gave no answer to a fetch",
+        "session/empty FAULT git cannot read this checkout",
+        "status FAULT git status failed with exit code 128",
+        "",
+      ]);
+      expect(paths(check(["../out", "other"]).stdout)).toEqual(["closed"]);
+    } finally {
+      chmodSync(closed, 0o755);
+    }
+  });
+
+  test("an upstream that is a local branch does not count", () => {
+    box.clone("wt/a");
+    box.commit("wt/a", "(x): one");
+    box.git("wt/a", "switch", "-qc", "task", "--track", "main");
+    expect(check().stdout).toBe(
+      "a task ahead-of-main=1 unpushed=- dirty=0\n",
+    );
+  });
+
+  test("with names, only checkouts with these names count", () => {
     makeDirty("wt/a/other", "wt/a/docs");
     expect(check([`${box.case}/wt/`, "none", "other"]).stdout).toBe(
       "a/other main ahead-of-main=0 unpushed=- dirty=1\n",
@@ -112,6 +180,7 @@ describe("unpushed.ts", () => {
     symlinkSync("../real", `${box.case}/wt/.hidden`);
     symlinkSync("none", `${box.case}/wt/broken`);
     const { stdout } = check([`${box.case}/wt`]);
-    expect(stdout).toBe("link/core main ahead-of-main=0 unpushed=- dirty=1\n");
+    // Both links lead to one checkout, which counts one time.
+    expect(paths(stdout)).toEqual([".hidden/core"]);
   });
 });
