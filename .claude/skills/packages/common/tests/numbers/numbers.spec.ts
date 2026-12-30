@@ -2,6 +2,7 @@ import { afterEach, expect, test } from 'bun:test'
 
 import {
   checkPullNumber,
+  minutesToSeconds,
   plainWhole,
   secondsFrom,
   wholeFrom,
@@ -61,6 +62,24 @@ test('a variable has a default, and a wrong one stops with 2', () => {
     process.env[NAME] = text
     expect(stopOf(() => secondsFrom(NAME, 1)))
       .toMatchObject({ code: 2, text: `config: ${NAME} is not a number of seconds: ${text}` })
+  }
+})
+
+test('a time that no timer can hold stops with 2', () => {
+  expect(minutesToSeconds('0', 'WAIT')).toBe(0)
+  expect(minutesToSeconds('35791', 'WAIT')).toBe(2_147_460)
+  expect(stopOf(() => minutesToSeconds('35792', 'WAIT')))
+    .toMatchObject({ code: 2, text: 'WAIT is over 35791 minutes: 35792' })
+  expect(stopOf(() => minutesToSeconds('1h', 'WAIT')))
+    .toMatchObject({ code: 2, text: 'WAIT is not a whole number: 1h' })
+
+  process.env[NAME] = '2147483'
+  expect(secondsFrom(NAME, 1)).toBe(2_147_483)
+
+  for (const text of ['2147483.5', '2147484', '9'.repeat(400)]) {
+    process.env[NAME] = text
+    expect(stopOf(() => secondsFrom(NAME, 1)))
+      .toMatchObject({ code: 2, text: `config: ${NAME} is over 2147483 seconds: ${text}` })
   }
 })
 

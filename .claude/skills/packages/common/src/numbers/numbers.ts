@@ -4,6 +4,13 @@
  */
 import { fail, WrongInput } from '../output/index.ts'
 
+/**
+ * The most seconds that a timer can hold. It counts milliseconds in 31 bits,
+ * and after a larger number it ends at once.
+ */
+const MAX_SECONDS = Math.floor((2 ** 31 - 1) / 1000)
+const MAX_MINUTES = Math.floor(MAX_SECONDS / 60)
+
 /** Returns a whole number of 0 or more, or null for another text. */
 export function plainWhole(text: string): number | null {
   const number = /^\d+$/.test(text) ? Number(text) : Number.NaN
@@ -21,6 +28,20 @@ export function wholeNumber(text: string, name: string): number {
   return number
 }
 
+/**
+ * Returns the seconds of a number of minutes, or stops. It also stops for a
+ * time that no timer can hold.
+ */
+export function minutesToSeconds(text: string, name: string): number {
+  const minutes = wholeNumber(text, name)
+
+  if (minutes > MAX_MINUTES) {
+    throw new WrongInput(`${name} is over ${MAX_MINUTES} minutes: ${text}`)
+  }
+
+  return minutes * 60
+}
+
 /** Returns the whole number in a variable, or its default, or stops. */
 export function wholeFrom(variable: string, normal: number): number {
   const text = process.env[variable] || String(normal)
@@ -29,7 +50,8 @@ export function wholeFrom(variable: string, normal: number): number {
 
 /**
  * Returns the seconds in a variable, or its default, or stops. The number can
- * have a fraction, such as `0.5`.
+ * have a fraction, such as `0.5`. It also stops for a time that no timer can
+ * hold.
  */
 export function secondsFrom(variable: string, normal: number): number {
   const text = process.env[variable] || String(normal)
@@ -38,7 +60,13 @@ export function secondsFrom(variable: string, normal: number): number {
     fail(`${variable} is not a number of seconds: ${text}`)
   }
 
-  return Number(text)
+  const seconds = Number(text)
+
+  if (seconds > MAX_SECONDS) {
+    fail(`${variable} is over ${MAX_SECONDS} seconds: ${text}`)
+  }
+
+  return seconds
 }
 
 /** Stops with exit code 2 when a text is not the number of a pull request. */
