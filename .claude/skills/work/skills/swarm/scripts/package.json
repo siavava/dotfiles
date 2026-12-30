@@ -2,6 +2,32 @@
   "name": "swarm-scripts",
   "private": true,
   "type": "module",
+  "exports": {
+    "./agents": "./src/agents/index.ts",
+    "./config": "./src/config/index.ts",
+    "./join": "./src/join/index.ts",
+    "./land": "./src/land/index.ts",
+    "./ledger": "./src/ledger/index.ts",
+    "./make-run": "./src/make-run/index.ts",
+    "./plan": "./src/plan/index.ts",
+    "./pr": "./src/pr/index.ts",
+    "./sibling": "./src/sibling/index.ts",
+    "./slug": "./src/slug/index.ts",
+    "./worktree": "./src/worktree/index.ts"
+  },
+  "imports": {
+    "#agents": "./src/agents/index.ts",
+    "#config": "./src/config/index.ts",
+    "#join": "./src/join/index.ts",
+    "#land": "./src/land/index.ts",
+    "#ledger": "./src/ledger/index.ts",
+    "#make-run": "./src/make-run/index.ts",
+    "#plan": "./src/plan/index.ts",
+    "#pr": "./src/pr/index.ts",
+    "#sibling": "./src/sibling/index.ts",
+    "#slug": "./src/slug/index.ts",
+    "#worktree": "./src/worktree/index.ts"
+  },
   "scripts": {
     "test": "bun test --parallel=4",
     "typecheck": "tsc --noEmit -p ."

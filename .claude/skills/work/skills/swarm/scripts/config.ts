@@ -5,11 +5,15 @@
  * Reads the configuration file of a swarm, named by SWARM_CONFIG.
  * phases/setup.md explains each field.
  */
-import { pathFaults, secretFaults } from './lib/config-check.ts'
-import { loadConfig, type Config } from './lib/config.ts'
-import { terminal } from './lib/output.ts'
-import { patternFaults } from './lib/pattern.ts'
-import { fail, runMain } from './lib/stop.ts'
+import { fail, runMain, terminal } from '@skills/common/output'
+
+import {
+  loadConfig,
+  pathFaults,
+  patternFaults,
+  secretFaults,
+  type Config,
+} from '#config'
 
 /** Prints each fault and returns the exit code. */
 function check(config: Config): number {

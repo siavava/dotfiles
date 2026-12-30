@@ -1,0 +1,999 @@
+{
+  "make > two repositories, and a branch that exists in one of them": [
+    {
+      "code": 0,
+      "stdout": ["","a/web at <sha-1:7> dirty=0","b/api at <sha-1:7> dirty=0","c/web at <sha-1:7> dirty=0"],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/notes/state/msgs/web/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/a/": [],
+        "<root>/wt/a/web/": [],
+        "<root>/wt/a/web/.git": ["gitdir: <root>/web/.git/worktrees/web",""],
+        "<root>/wt/a/web/.gitignore": ["target","notes.local",""],
+        "<root>/wt/a/web/README.md": ["start",""],
+        "<root>/wt/a/web/src/": [],
+        "<root>/wt/a/web/src/list.txt": ["one",""],
+        "<root>/wt/b/": [],
+        "<root>/wt/b/api/": [],
+        "<root>/wt/b/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/b/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/b/api/README.md": ["start",""],
+        "<root>/wt/b/api/src/": [],
+        "<root>/wt/b/api/src/list.txt": ["one",""],
+        "<root>/wt/c/": [],
+        "<root>/wt/c/web/": [],
+        "<root>/wt/c/web/.git": ["gitdir: <root>/web/.git/worktrees/web1",""],
+        "<root>/wt/c/web/.gitignore": ["target","notes.local",""],
+        "<root>/wt/c/web/README.md": ["start",""],
+        "<root>/wt/c/web/src/": [],
+        "<root>/wt/c/web/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/b",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/b/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/b",
+          "",
+          ""
+        ],
+        "git -C <root>/web for-each-ref": [
+          "<sha-1> commit\trefs/heads/a",
+          "<sha-1> commit\trefs/heads/c",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/web worktree": [
+          "worktree <root>/web",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/a/web",
+          "HEAD <sha-1>",
+          "branch refs/heads/a",
+          "",
+          "worktree <root>/wt/c/web",
+          "HEAD <sha-1>",
+          "branch refs/heads/c",
+          "",
+          ""
+        ],
+        "git -C <root>/api config": [],
+        "git -C <root>/wt/b/api status": ["## b",""],
+        "git -C <root>/wt/b/api log": ["<sha-1> <sha-2> G (feat): add the list","<sha-2>  G (feat): start",""],
+        "git -C <root>/wt/b/api config": ["core.worktree=<root>/wt/b/api",""]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["","FAILED a/web","d/api at <sha-1:7> dirty=0"],
+      "stderr": ["","fatal: a branch named 'a' already exists"],
+      "changes": {
+        "<root>/wt/d/": [],
+        "<root>/wt/d/api/": [],
+        "<root>/wt/d/api/.git": ["gitdir: <root>/api/.git/worktrees/api1",""],
+        "<root>/wt/d/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/d/api/README.md": ["start",""],
+        "<root>/wt/d/api/src/": [],
+        "<root>/wt/d/api/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/b",
+          "<sha-1> commit\trefs/heads/d",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/b/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/b",
+          "",
+          "worktree <root>/wt/d/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/d",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/d/api status": ["## d",""],
+        "git -C <root>/wt/d/api log": ["<sha-1> <sha-2> G (feat): add the list","<sha-2>  G (feat): start",""],
+        "git -C <root>/wt/d/api config": ["core.worktree=<root>/wt/d/api",""]
+      }
+    }
+  ],
+  "make > a worktree with a pinned folder and one without": [
+    {
+      "code": 0,
+      "stdout": ["pin/api at <sha-1:7> dirty=0",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/pin/": [],
+        "<root>/wt/pin/api/": [],
+        "<root>/wt/pin/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/pin/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/pin/api/README.md": ["start",""],
+        "<root>/wt/pin/api/src/": [],
+        "<root>/wt/pin/api/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/pin",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/pin/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/pin",
+          "",
+          ""
+        ],
+        "git -C <root>/api config": [],
+        "git -C <root>/wt/pin/api status": ["## pin",""],
+        "git -C <root>/wt/pin/api log": ["<sha-1> <sha-2> G (feat): add the list","<sha-2>  G (feat): start",""],
+        "git -C <root>/wt/pin/api config": ["core.worktree=<root>/wt/pin/api",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": ["free/api at <sha-1:7> dirty=0",""],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/free/": [],
+        "<root>/wt/free/api/": [],
+        "<root>/wt/free/api/.git": ["gitdir: <root>/api/.git/worktrees/api1",""],
+        "<root>/wt/free/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/free/api/README.md": ["start",""],
+        "<root>/wt/free/api/src/": [],
+        "<root>/wt/free/api/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/free",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/pin",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/free/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/free",
+          "",
+          "worktree <root>/wt/pin/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/pin",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/free/api status": ["## free",""],
+        "git -C <root>/wt/free/api log": ["<sha-1> <sha-2> G (feat): add the list","<sha-2>  G (feat): start",""],
+        "git -C <root>/wt/free/api config": []
+      }
+    }
+  ],
+  "make > a path as slug": [
+    {
+      "code": 1,
+      "stdout": ["","STOP: '../x' is not a slug","ok/api at <sha-1:7> dirty=0"],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/ok/": [],
+        "<root>/wt/ok/api/": [],
+        "<root>/wt/ok/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/ok/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/ok/api/README.md": ["start",""],
+        "<root>/wt/ok/api/src/": [],
+        "<root>/wt/ok/api/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/ok",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/ok/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/ok",
+          "",
+          ""
+        ],
+        "git -C <root>/api config": [],
+        "git -C <root>/wt/ok/api status": ["## ok",""],
+        "git -C <root>/wt/ok/api log": ["<sha-1> <sha-2> G (feat): add the list","<sha-2>  G (feat): start",""],
+        "git -C <root>/wt/ok/api config": ["core.worktree=<root>/wt/ok/api",""]
+      }
+    }
+  ],
+  "make > an unknown repository": [
+    {
+      "code": 1,
+      "stdout": ["","ok/api at <sha-1:7> dirty=0"],
+      "stderr": ["","config: no repository \"nope\" in the configuration"],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/ok/": [],
+        "<root>/wt/ok/api/": [],
+        "<root>/wt/ok/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/ok/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/ok/api/README.md": ["start",""],
+        "<root>/wt/ok/api/src/": [],
+        "<root>/wt/ok/api/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/ok",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/ok/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/ok",
+          "",
+          ""
+        ],
+        "git -C <root>/api config": [],
+        "git -C <root>/wt/ok/api status": ["## ok",""],
+        "git -C <root>/wt/ok/api log": ["<sha-1> <sha-2> G (feat): add the list","<sha-2>  G (feat): start",""],
+        "git -C <root>/wt/ok/api config": ["core.worktree=<root>/wt/ok/api",""]
+      }
+    }
+  ],
+  "make > a branch that exists": [
+    {
+      "code": 1,
+      "stdout": ["FAILED one/api","two/api at <sha-1:7> dirty=0",""],
+      "stderr": ["fatal: a branch named 'one' already exists",""],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/two/": [],
+        "<root>/wt/two/api/": [],
+        "<root>/wt/two/api/.git": ["gitdir: <root>/api/.git/worktrees/api1",""],
+        "<root>/wt/two/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/two/api/README.md": ["start",""],
+        "<root>/wt/two/api/src/": [],
+        "<root>/wt/two/api/src/list.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/two/api status": ["## two",""],
+        "git -C <root>/wt/two/api log": ["<sha-1> <sha-3> G (feat): add the list","<sha-3>  G (feat): start",""],
+        "git -C <root>/wt/two/api config": ["core.worktree=<root>/wt/two/api",""]
+      }
+    }
+  ],
+  "make > a file in the place of the folder": [
+    {
+      "code": 1,
+      "stdout": ["FAILED one/api",""],
+      "stderr": [
+        "mkdir: <root>/wt/one: File exists",
+        "fatal: could not create leading directories of '<root>/wt/one/api/.git': Not a directory",
+        ""
+      ],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "make > a disk with less space than the floor": [
+    {
+      "code": 1,
+      "stdout": ["STOP: <n> GiB free, and the floor is 99999999",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "make > a floor with a fraction": [
+    {
+      "code": 1,
+      "stdout": ["STOP: <n> GiB free, and the floor is 99999999.5",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "make > a disk that is not known": [
+    {
+      "code": 1,
+      "stdout": ["STOP: the free space of /no/such/disk is not known",""],
+      "stderr": ["df: /no/such/disk: No such file or directory",""],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "make > an origin that does not answer": [
+    {
+      "code": 1,
+      "stdout": [],
+      "stderr": [
+        "fatal: '<root>/gh/origin.git' does not appear to be a git repository",
+        "fatal: Could not read from remote repository.",
+        "",
+        "Please make sure you have the correct access rights",
+        "and the repository exists.",
+        ""
+      ],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > a package that is done, with build output and a scratch folder": [
+    {
+      "code": 0,
+      "stdout": ["removed the branch one",""],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/work/one/": null,
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-7-<time>/": [],
+        "<root>/wt/.trash/one-7-<time>/build/": [],
+        "<root>/wt/.trash/one-7-<time>/build/0/": [],
+        "<root>/wt/.trash/one-7-<time>/build/0/out": ["big"],
+        "<root>/wt/.trash/one-7-<time>/build/1/": [],
+        "<root>/wt/.trash/one-7-<time>/build/1/out": ["big"],
+        "<root>/wt/.trash/one-7-<time>/scratch/": [],
+        "<root>/wt/.trash/one-7-<time>/scratch/notes": ["x"],
+        "<root>/wt/.trash/one-7-<time>/worktree/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-1>","branch refs/heads/main","",""],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "clear > a head above the branch, and a short name of a commit": [
+    {
+      "code": 0,
+      "stdout": ["removed the branch one",""],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-solo-<time>/": [],
+        "<root>/wt/.trash/one-solo-<time>/build/": [],
+        "<root>/wt/.trash/one-solo-<time>/worktree/": [],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-solo-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-3> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["KEPT two: the branch holds a commit that is not in the merged head",""],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "clear > no worktree and no branch": [
+    {
+      "code": 0,
+      "stdout": [],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/keep/none",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "clear > a branch with no worktree": [
+    {
+      "code": 0,
+      "stdout": ["removed the branch loose",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/keep/loose",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "clear > a branch with a dot beside a worktree of a like name": [
+    {
+      "code": 0,
+      "stdout": ["removed the branch a.b",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/a-b",
+          "<sha-2> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/a.b",
+          "<sha-1> commit\trefs/remotes/origin/a-b",
+          "<sha-2> commit\trefs/remotes/origin/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "clear > an agent that works there, and agents that are not known": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: an agent works there, or the agents are not known",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["KEPT one: an agent works there, or the agents are not known",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps a new file": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: files are not committed",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps an ignored file": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: git ignores notes.local, and it is not build output",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps an ignored file with a space": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: git ignores \"a b/\", and it is not build output",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps more folders": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: <root>/wt/one also holds: .hidden B shots ",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps a detached head": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: the worktree is not on the branch",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps a later commit": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: the branch holds a commit that is not in the merged head",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps a folder with no worktree": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: <root>/wt/one holds no worktree of api",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > keeps a worktree that git does not know": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: the worktree is not on the branch",""],
+      "stderr": ["fatal: not a git repository: (null)",""],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > a trash that does not take the folder": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: the move failed",""],
+      "stderr": [
+        "mkdir: <root>/wt/.trash: Not a directory",
+        "mv: rename <root>/wt/one to <root>/wt/.trash/one-1-<time>/worktree: Not a directory",
+        ""
+      ],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ]
+      }
+    }
+  ],
+  "clear > a bad slug": [
+    {
+      "code": 2,
+      "stdout": ["STOP: '..' is not a slug",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > a bad word": [
+    {
+      "code": 2,
+      "stdout": ["STOP: 'a/b' is not a slug",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > an unknown repository": [
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: no repository \"nope\" in the configuration",""],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > an unknown head": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: the head is not in the clone",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "clear > an empty head": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: the head is not in the clone",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "later > no list and an empty list": [
+    {
+      "code": 0,
+      "stdout": ["trash: 0 folders kept, free: <n> GiB",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 0,
+      "stdout": ["trash: 0 folders kept, free: <n> GiB",""],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "later > clears what is done and keeps the other rows": [
+    {
+      "code": 0,
+      "stdout": [
+        "STOP: '' is not a slug",
+        "still there:  ",
+        "removed the branch three",
+        "cleared api three",
+        "removed the branch one",
+        "cleared api one",
+        "cleared api three",
+        "KEPT two: an agent works there, or the agents are not known",
+        "still there: api two",
+        "still there: nope x",
+        "trash: 2 folders kept, free: <n> GiB",
+        ""
+      ],
+      "stderr": ["config: no repository \"nope\" in the configuration",""],
+      "changes": {
+        "<root>/wt/one/": null,
+        "<root>/wt/three/": null,
+        "git -C <root>/wt/three/api status": null,
+        "git -C <root>/wt/three/api log": null,
+        "git -C <root>/wt/three/api config": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/notes/state/later.txt": ["api two 2 <sha-1>","","  api   three  3   <sha-2> ","nope x 1 <sha-3>",""],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "<root>/wt/.trash/three-3-<time>/": [],
+        "<root>/wt/.trash/three-3-<time>/worktree/": [],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/": [],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/src/three/": [],
+        "<root>/wt/.trash/three-3-<time>/worktree/api/src/three/a.txt": ["three",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/two",
+          "<sha-3> commit\trefs/keep/one",
+          "<sha-2> commit\trefs/keep/three",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-3> commit\trefs/remotes/origin/one",
+          "<sha-2> commit\trefs/remotes/origin/three",
+          "<sha-1> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-4>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ]
+      }
+    }
+  ],
+  "trash > one day, and a number of hours": [
+    {
+      "code": 0,
+      "stdout": ["trash: 2 folders kept, free: <n> GiB",""],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/.trash/new-2-<time>/build/": null,
+        "<root>/wt/.trash/now-3-<time>/build/": null,
+        "<root>/wt/.trash/old-1-<time>/": null,
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 0,
+      "stdout": ["trash: 0 folders kept, free: <n> GiB",""],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/.trash/new-2-<time>/": null,
+        "<root>/wt/.trash/now-3-<time>/": null
+      }
+    }
+  ],
+  "trash > refuses the hours \"1h\"": [
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["the number of hours is not a whole number: 1h",""],
+      "changes": {}
+    }
+  ],
+  "trash > refuses the hours \"none\"": [
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["the number of hours is not a whole number: none",""],
+      "changes": {}
+    }
+  ],
+  "trash > refuses the hours \"-1\"": [
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["the number of hours is not a whole number: -1",""],
+      "changes": {}
+    }
+  ],
+  "trash > a folder that does not permit the removal": [
+    {
+      "code": 0,
+      "stdout": ["trash: 0 folders kept, free: <n> GiB",""],
+      "stderr": [
+        "rm: <root>/wt/.trash/old-1-<time>/a/stays: Permission denied",
+        "rm: <root>/wt/.trash/old-1-<time>/a: Directory not empty",
+        "rm: <root>/wt/.trash/old-1-<time>: Directory not empty",
+        ""
+      ],
+      "changes": {
+        "<root>/wt/.trash/old-1-<time>/b/": null,
+        "<root>/wt/.trash/old-1-<time>/c/": null,
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "the usage and a wrong configuration": [
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: worktree.ts make <repo>:<slug>[:<start>] ...",
+        "#        worktree.ts clear <repo> <slug> <pr or word> <head>",
+        "#        worktree.ts later",
+        "#        worktree.ts trash [hours]",
+        ""
+      ],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: worktree.ts make <repo>:<slug>[:<start>] ...",
+        "#        worktree.ts clear <repo> <slug> <pr or word> <head>",
+        "#        worktree.ts later",
+        "#        worktree.ts trash [hours]",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: worktree.ts make <repo>:<slug>[:<start>] ...",
+        "#        worktree.ts clear <repo> <slug> <pr or word> <head>",
+        "#        worktree.ts later",
+        "#        worktree.ts trash [hours]",
+        ""
+      ],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: /no/file.json: [Errno 2] No such file or directory: '/no/file.json'",""],
+      "changes": {}
+    }
+  ]
+}

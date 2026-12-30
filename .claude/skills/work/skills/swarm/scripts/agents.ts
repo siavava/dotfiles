@@ -16,28 +16,26 @@
  * "on" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A
  * caller that removes a folder must accept only 1.
  */
-import { endRun } from './lib/agents-end.ts'
-import { savePrompt } from './lib/agents-prompt.ts'
-import type { AgentsConfig } from './lib/agents-runs.ts'
-import { showNow, showOn, showSaid } from './lib/agents-show.ts'
-import { Expected, repr, wholeNumber } from './lib/agents-text.ts'
-import { loadConfig } from './lib/config.ts'
-import { terminal } from './lib/output.ts'
-import { runMain } from './lib/stop.ts'
-import { headerText } from './lib/usage.ts'
+import { wholeNumber } from '@skills/common/numbers'
+import { runMain, Stop, terminal } from '@skills/common/output'
+import { help } from '@skills/common/usage'
+
+import {
+  endRun,
+  Expected,
+  savePrompt,
+  showNow,
+  showOn,
+  showSaid,
+  type AgentsConfig,
+} from '#agents'
+import { loadConfig } from '#config'
 
 /** The events that `said` prints when the caller gives no count. */
 const SAID_COUNT = 5
 
 function said(config: AgentsConfig, word: string, count?: string): number {
-  const lines = count === undefined ? SAID_COUNT : wholeNumber(count)
-
-  if (lines === null) {
-    throw new TypeError(
-      `invalid literal for int() with base 10: ${repr(count!)}`,
-    )
-  }
-
+  const lines = count === undefined ? SAID_COUNT : wholeNumber(count, 'the count')
   showSaid(config, word, lines)
   return 0
 }
@@ -81,8 +79,7 @@ function runCommand(config: AgentsConfig, args: readonly string[]): number {
     return endRun(config, first, { stopped: second === '--stopped', label: third })
   }
 
-  terminal.warn(headerText())
-  return 2
+  return help()
 }
 
 /** Ends with 2 after each error, because 1 means "no agent" here. */
@@ -92,6 +89,10 @@ function main(): number {
   try {
     return runCommand(config, process.argv.slice(2))
   } catch (error) {
+    if (error instanceof Stop) {
+      throw error
+    }
+
     const { message, stack } = error as Error
 
     if (!(error instanceof Expected)) {

@@ -18,14 +18,12 @@
  * Each form makes commits only and does not push. After a conflict, resolve and
  * commit in the worktree, then run the same line again.
  */
-import { openConfig, useRepo } from './lib/config.ts'
-import { joinOf, type Join } from './lib/join-merge.ts'
-import { same } from './lib/join-proof.ts'
-import { prove } from './lib/join-prove.ts'
-import { joinSquash } from './lib/join-squash.ts'
-import { checkSlug } from './lib/slug.ts'
-import { runMain } from './lib/stop.ts'
-import { usage } from './lib/usage.ts'
+import { runMain } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
+
+import { openConfig, useRepo } from '#config'
+import { joinOf, joinSquash, prove, same, type Join } from '#join'
+import { checkSlug } from '#slug'
 
 type Form = (join: Join, args: readonly string[]) => Promise<number>
 

@@ -19,22 +19,28 @@
  *
  * An agent runs only "open". The operator records each state.
  */
-import { loadConfig } from './lib/config.ts'
-import { terminal } from './lib/output.ts'
-import { audit } from './lib/plan-audit.ts'
-import { check, openWaits, showNext, showOpen, showPath } from './lib/plan-order.ts'
-import { onBranch } from './lib/plan-packages.ts'
+import { runMain, terminal, type Work } from '@skills/common/output'
+import { help } from '@skills/common/usage'
+
+import { loadConfig } from '#config'
 import {
+  audit,
+  check,
   checkDone,
+  onBranch,
+  openPlan,
+  openWaits,
   recordAnswer,
   recordDone,
   recordLanded,
   recordStart,
+  requireState,
   restore,
-} from './lib/plan-record.ts'
-import { openPlan, requireState, type Plan } from './lib/plan-state.ts'
-import { runMain, Stop, type Work } from './lib/stop.ts'
-import { headerText } from './lib/usage.ts'
+  showNext,
+  showOpen,
+  showPath,
+  type Plan,
+} from '#plan'
 
 /** The work of a subcommand and the count of arguments that it takes. */
 interface Command {
@@ -103,7 +109,7 @@ function main(): Work {
   const command = COMMANDS.get(name)
 
   if (!command?.takes(rest.length)) {
-    throw new Stop(2, headerText(), 'stderr')
+    help()
   }
 
   return command.work(plan, rest)

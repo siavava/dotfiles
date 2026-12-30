@@ -22,16 +22,13 @@
  *        that ended in another way, and that GitHub did not start. A job that
  *        did not start failed with no step.
  */
-import { openConfig, type Config } from './lib/config.ts'
-import { terminal } from './lib/output.ts'
-import { hasText, textOfFile } from './lib/pr-body.ts'
-import { ci } from './lib/pr-ci.ts'
-import { facts } from './lib/pr-facts.ts'
-import { ready } from './lib/pr-ready.ts'
-import { watch } from './lib/pr-watch.ts'
-import { runMain } from './lib/stop.ts'
-import { usage } from './lib/usage.ts'
-import { checkPullNumber } from './lib/worktree-number.ts'
+import { hasText, textOfFile } from '@skills/common/files'
+import { checkPullNumber, plainWhole } from '@skills/common/numbers'
+import { runMain, terminal } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
+
+import { openConfig, type Config } from '#config'
+import { ci, facts, ready, watch } from '#pr'
 
 /** The minutes that `watch` waits when the caller gives none. */
 const MINUTES = '45'
@@ -40,13 +37,7 @@ type Command = (config: Config, args: string[]) => Promise<number>
 
 const COMMANDS: Record<string, Command> = {
   watch(config, [minutes]) {
-    const text = minutes || MINUTES
-
-    if (!/^\d+$/.test(text)) {
-      usage()
-    }
-
-    return watch(config, Number(text))
+    return watch(config, plainWhole(minutes || MINUTES) ?? usage())
   },
 
   ready(config, [file = '']) {

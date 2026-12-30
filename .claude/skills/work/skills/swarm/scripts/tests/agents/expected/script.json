@@ -1,0 +1,664 @@
+{
+  "the usage, for each wrong form": [
+    {
+      "args": [],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "The agents of the workflow runs of this session, from their transcripts.",
+        "",
+        "usage: agents.ts now                    each running agent and its last command",
+        "       agents.ts said <word> [count]    the last events of an agent by label",
+        "       agents.ts on <slug>              does an agent work in this worktree?",
+        "       agents.ts prompt <id> <stage>    save the last brief of a package",
+        "       agents.ts ended <run id>         take a finished run off the list",
+        "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
+        "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
+        "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
+        "caller that removes a folder must accept only 1.",
+        "",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["now","x"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "The agents of the workflow runs of this session, from their transcripts.",
+        "",
+        "usage: agents.ts now                    each running agent and its last command",
+        "       agents.ts said <word> [count]    the last events of an agent by label",
+        "       agents.ts on <slug>              does an agent work in this worktree?",
+        "       agents.ts prompt <id> <stage>    save the last brief of a package",
+        "       agents.ts ended <run id>         take a finished run off the list",
+        "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
+        "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
+        "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
+        "caller that removes a folder must accept only 1.",
+        "",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["on"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "The agents of the workflow runs of this session, from their transcripts.",
+        "",
+        "usage: agents.ts now                    each running agent and its last command",
+        "       agents.ts said <word> [count]    the last events of an agent by label",
+        "       agents.ts on <slug>              does an agent work in this worktree?",
+        "       agents.ts prompt <id> <stage>    save the last brief of a package",
+        "       agents.ts ended <run id>         take a finished run off the list",
+        "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
+        "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
+        "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
+        "caller that removes a folder must accept only 1.",
+        "",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_one","--agent"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "The agents of the workflow runs of this session, from their transcripts.",
+        "",
+        "usage: agents.ts now                    each running agent and its last command",
+        "       agents.ts said <word> [count]    the last events of an agent by label",
+        "       agents.ts on <slug>              does an agent work in this worktree?",
+        "       agents.ts prompt <id> <stage>    save the last brief of a package",
+        "       agents.ts ended <run id>         take a finished run off the list",
+        "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
+        "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
+        "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
+        "caller that removes a folder must accept only 1.",
+        "",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_one","--other"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "The agents of the workflow runs of this session, from their transcripts.",
+        "",
+        "usage: agents.ts now                    each running agent and its last command",
+        "       agents.ts said <word> [count]    the last events of an agent by label",
+        "       agents.ts on <slug>              does an agent work in this worktree?",
+        "       agents.ts prompt <id> <stage>    save the last brief of a package",
+        "       agents.ts ended <run id>         take a finished run off the list",
+        "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
+        "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
+        "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
+        "caller that removes a folder must accept only 1.",
+        "",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["else"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "The agents of the workflow runs of this session, from their transcripts.",
+        "",
+        "usage: agents.ts now                    each running agent and its last command",
+        "       agents.ts said <word> [count]    the last events of an agent by label",
+        "       agents.ts on <slug>              does an agent work in this worktree?",
+        "       agents.ts prompt <id> <stage>    save the last brief of a package",
+        "       agents.ts ended <run id>         take a finished run off the list",
+        "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
+        "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
+        "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
+        "caller that removes a folder must accept only 1.",
+        "",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "now": [
+    {
+      "args": ["now"],
+      "code": 0,
+      "stdout": [
+        "close A12                wf_two    4 min | ",
+        "build A3                 wf_one    5 min | <time> /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglongl",
+        "review (standard) A3     wf_one    5 min | ",
+        "?                        wf_one    4 min | ",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "now shows a silent agent of a listed run": [
+    {
+      "args": ["now"],
+      "code": 0,
+      "stdout": [
+        "build A9                 wf_old    5 min | silent 45 min | ",
+        "close A12                wf_two    4 min | ",
+        "build A3                 wf_one    5 min | <time> /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglongl",
+        "review (standard) A3     wf_one    5 min | ",
+        "?                        wf_one    4 min | ",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "said": [
+    {
+      "args": ["said","A3"],
+      "code": 0,
+      "stdout": [
+        "===== build A3",
+        " RUN {'z': 1.0, '2': \"it's\", '1': [True, None, 1e-07, '\\u200b\\n']}",
+        "<time> GOT t out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out ",
+        "<time> GOT [{'type': 'text', 'text': 'a \"b\" \\'c\\' é'}]",
+        "<time> GOT None",
+        "<time> RUN /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "===== review (standard) A3",
+        "",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","100"],
+      "code": 0,
+      "stdout": [
+        "===== build A3",
+        "<time> SAY Plan: 😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é",
+        "<time> RUN make test",
+        "<time> RUN Run it",
+        " RUN {'z': 1.0, '2': \"it's\", '1': [True, None, 1e-07, '\\u200b\\n']}",
+        "<time> GOT t out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out ",
+        "<time> GOT [{'type': 'text', 'text': 'a \"b\" \\'c\\' é'}]",
+        "<time> GOT None",
+        "<time> RUN /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "===== review (standard) A3",
+        "",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","1"],
+      "code": 0,
+      "stdout": [
+        "===== build A3",
+        "<time> RUN /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "===== review (standard) A3",
+        "",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","0"],
+      "code": 0,
+      "stdout": [
+        "===== build A3",
+        "<time> SAY Plan: 😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é😀é",
+        "<time> RUN make test",
+        "<time> RUN Run it",
+        " RUN {'z': 1.0, '2': \"it's\", '1': [True, None, 1e-07, '\\u200b\\n']}",
+        "<time> GOT t out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out ",
+        "<time> GOT [{'type': 'text', 'text': 'a \"b\" \\'c\\' é'}]",
+        "<time> GOT None",
+        "<time> RUN /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "===== review (standard) A3",
+        "",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","4"],
+      "code": 0,
+      "stdout": [
+        "===== build A3",
+        "<time> GOT t out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out ",
+        "<time> GOT [{'type': 'text', 'text': 'a \"b\" \\'c\\' é'}]",
+        "<time> GOT None",
+        "<time> RUN /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "===== review (standard) A3",
+        "",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","nobody"],
+      "code": 0,
+      "stdout": [],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","2","more"],
+      "code": 0,
+      "stdout": [
+        "===== build A3",
+        "<time> GOT None",
+        "<time> RUN /x/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "===== review (standard) A3",
+        "",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","it's"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["the count is not a whole number: it's"],
+      "files": {}
+    },
+    {
+      "args": ["said","A3","-2"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["the count is not a whole number: -2"],
+      "files": {}
+    },
+    {
+      "args": ["said","A3"," 4 "],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["the count is not a whole number:  4"],
+      "files": {}
+    }
+  ],
+  "on": [
+    {
+      "args": ["on","three"],
+      "code": 0,
+      "stdout": ["build A3 in wf_one, review (standard) A3 in wf_one",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","twelve"],
+      "code": 0,
+      "stdout": ["close A12 in wf_two",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","one"],
+      "code": 2,
+      "stdout": ["not known: build A7 in wf_two, with no transcript. Use agents.ts ended when it is dead",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","late"],
+      "code": 2,
+      "stdout": ["not known: build A7 in wf_two, with no transcript. Use agents.ts ended when it is dead",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","nine"],
+      "code": 2,
+      "stdout": [
+        "not known: build A9 in wf_old, build A7 in wf_two, with no transcript. Use agents.ts ended when it is dead",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "on, when no agent works": [
+    {
+      "args": ["on","one"],
+      "code": 1,
+      "stdout": ["no agent works in one",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","nine"],
+      "code": 2,
+      "stdout": ["not known: build A9 in wf_old. Use agents.ts ended when it is dead",""],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "prompt": [
+    {
+      "args": ["prompt","A1","close"],
+      "code": 0,
+      "stdout": ["<root>/notes/state/prompts/A1-close.txt",""],
+      "stderr": [],
+      "files": {
+        "state/prompts/A1-close.txt": ["Close é😀","","two\r","lines"]
+      }
+    },
+    {
+      "args": ["prompt","A3","review"],
+      "code": 0,
+      "stdout": ["<root>/notes/state/prompts/A3-review.txt",""],
+      "stderr": [],
+      "files": {
+        "state/prompts/A3-review.txt": ["Review in <root>/wt/three/api/"]
+      }
+    },
+    {
+      "args": ["prompt","A3","close"],
+      "code": 1,
+      "stdout": ["no brief of the stage close for A3",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["prompt","A7","build"],
+      "code": 1,
+      "stdout": ["no brief of the stage build for A7",""],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "prompt leaves out a brief that continues, and keeps an old one": [
+    {
+      "args": ["prompt","A1","close"],
+      "code": 1,
+      "stdout": ["no brief of the stage close for A1",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["prompt","A1","close"],
+      "code": 0,
+      "stdout": ["<root>/notes/state/prompts/A1-close.txt",""],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "ended": [
+    {
+      "args": ["ended","wf_one"],
+      "code": 1,
+      "stdout": ["wf_one stays on the list. No result yet: build A3, review (standard) A3, ?",""],
+      "stderr": [],
+      "files": {
+        "state/ended.txt": []
+      }
+    },
+    {
+      "args": ["ended","wf_one","--agent","build A3"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "agents: build A3 wrote an event in the last minute. If it is dead, wait <n> seconds and try again",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_two","--agent","build A7"],
+      "code": 0,
+      "stdout": ["wf_two stays on the list. No result yet: close A12",""],
+      "stderr": [],
+      "files": {
+        "state/ended.txt": ["wf_two f",""]
+      }
+    },
+    {
+      "args": ["ended","wf_none"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: no run wf_none",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_none","--stopped"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: no run wf_none",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_one","--agent","build A3"],
+      "code": 0,
+      "stdout": ["wf_one stays on the list. No result yet: review (standard) A3, ?",""],
+      "stderr": [],
+      "files": {
+        "state/ended.txt": ["wf_one b",""]
+      }
+    },
+    {
+      "args": ["ended","wf_one","--agent","nobody"],
+      "code": 1,
+      "stdout": ["wf_one stays on the list. No result yet: build A3, review (standard) A3, ?",""],
+      "stderr": [],
+      "files": {
+        "state/ended.txt": []
+      }
+    },
+    {
+      "args": ["ended","wf_one","--stopped"],
+      "code": 0,
+      "stdout": ["wf_one is off the list",""],
+      "stderr": [],
+      "files": {
+        "state/runs.txt": [],
+        "state/ended.txt": ["wf_one b","wf_one e","wf_one n",""]
+      }
+    }
+  ],
+  "ended, for a run with no transcripts": [
+    {
+      "args": ["on","one"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: no transcripts of wf_gone in \"<root>/session/subagents/workflows\"",""],
+      "files": {}
+    },
+    {
+      "args": ["now"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: no transcripts of wf_gone in \"<root>/session/subagents/workflows\"",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_gone"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: no transcripts of wf_gone. If it was stopped, add --stopped",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_gone","--stopped"],
+      "code": 0,
+      "stdout": ["wf_gone is off the list",""],
+      "stderr": [],
+      "files": {
+        "state/runs.txt": ["wf_one",""],
+        "state/ended.txt": []
+      }
+    }
+  ],
+  "faults of a transcript end with 2": [
+    {
+      "args": ["now"],
+      "code": 2,
+      "stdout": ["close A12                wf_two    4 min | ",""],
+      "stderr": "<stack>",
+      "files": {}
+    },
+    {
+      "args": ["now"],
+      "code": 2,
+      "stdout": ["close A12                wf_two    4 min | ",""],
+      "stderr": "<stack>",
+      "files": {}
+    },
+    {
+      "args": ["prompt","A3","build"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "agents: <root>/session/subagents/workflows/wf_one/agent-b.jsonl holds no message to the agent",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "a transcript with half of a character does not stop a command": [
+    {
+      "args": ["now"],
+      "code": 0,
+      "stdout": [
+        "close A12                wf_two    4 min | ",
+        "build A3                 wf_one    5 min | <time> a�",
+        "review (standard) A3     wf_one    5 min | ",
+        "?                        wf_one    4 min | ",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["said","A3"],
+      "code": 0,
+      "stdout": ["===== build A3","<time> RUN a�","===== review (standard) A3","",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","three"],
+      "code": 0,
+      "stdout": ["build A3 in wf_one, review (standard) A3 in wf_one",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["prompt","A3","build"],
+      "code": 0,
+      "stdout": ["<root>/notes/state/prompts/A3-build.txt",""],
+      "stderr": [],
+      "files": {
+        "state/prompts/A3-build.txt": ["Build � in <root>/wt/three/api/"]
+      }
+    }
+  ],
+  "faults of a journal end with 2": [
+    {
+      "args": ["on","one"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: 'agentId'",""],
+      "files": {}
+    },
+    {
+      "args": ["on","one"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: 'int' object has no attribute 'get'"],
+      "files": {}
+    },
+    {
+      "args": ["on","three"],
+      "code": 0,
+      "stdout": ["None in wf_one",""],
+      "stderr": [],
+      "files": {}
+    }
+  ],
+  "faults of the configuration end with 2": [
+    {
+      "args": ["now"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: set SWARM_CONFIG to the path of swarm.json",""],
+      "files": {}
+    },
+    {
+      "args": ["now"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: <root>/none: [Errno 2] No such file or directory: '<root>/none'",""],
+      "files": {}
+    },
+    {
+      "args": ["on","one"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: no transcripts of this session in \"\"",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_x"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: auto found no session. Give the path in \"transcripts\"",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_x","--stopped"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: auto found no session. Give the path in \"transcripts\"",""],
+      "files": {}
+    },
+    {
+      "args": ["on","three"],
+      "code": 0,
+      "stdout": ["build A3 in wf_one, review (standard) A3 in wf_one",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_two","--agent","x"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: [Errno 2] No such file or directory: '<root>/none/state/ended.txt'",""],
+      "files": {}
+    }
+  ]
+}

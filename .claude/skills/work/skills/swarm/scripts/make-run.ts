@@ -18,29 +18,25 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 
-import { loadConfig, type Config } from './lib/config.ts'
-import { freeGib } from './lib/disk.ts'
-import { logLine } from './lib/ledger.ts'
+import { freeGib, fullGib, shortGib } from '@skills/common/files'
+import { fail, runMain, Stop, terminal } from '@skills/common/output'
+import { headerText } from '@skills/common/usage'
+
+import { loadConfig, type Config } from '#config'
+import { logLine } from '#ledger'
 import {
+  ArgumentFault,
   blockOf,
   chooseSlots,
   fillTemplate,
-  TEMPLATE,
-} from './lib/make-run-file.ts'
-import {
-  ArgumentFault,
-  readOptions,
-  type Options,
-} from './lib/make-run-options.ts'
-import {
   inOrder,
+  readOptions,
   readRunPackages,
+  TEMPLATE,
+  type Options,
   type RunPackage,
-} from './lib/make-run-packages.ts'
-import { terminal } from './lib/output.ts'
-import { openPlan, requireState } from './lib/plan-state.ts'
-import { fail, runMain, Stop } from './lib/stop.ts'
-import { headerText } from './lib/usage.ts'
+} from '#make-run'
+import { openPlan, requireState } from '#plan'
 
 /** Returns the options, or stops with the usage and the fault. */
 function optionsOrStop(): Options {
@@ -65,7 +61,7 @@ function checkDisk(config: Config): number {
   }
 
   if (free < config.min_free_gib) {
-    fail(`${free} GiB free, the floor is ${config.min_free_gib}`)
+    fail(`${shortGib(free)} GiB free, the floor is ${config.min_free_gib}`)
   }
 
   return free
@@ -96,7 +92,7 @@ function main(): number {
   }
 
   const kept = packages.filter(item => !item.push)
-  terminal.say(`${target}: ${idsOf(packages)}, ${slots} slots, ${free} GiB free`)
+  terminal.say(`${target}: ${idsOf(packages)}, ${slots} slots, ${fullGib(free)} GiB free`)
 
   if (kept.length > 0) {
     terminal.say(`no push without the word of the user: ${idsOf(kept)}`)

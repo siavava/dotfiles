@@ -13,27 +13,30 @@
  *   --after               the merge is done: do only the steps after it
  * Give the call 10 minutes. After a stop in the middle, use --after.
  */
-import { openConfig, useRepo } from './lib/config.ts'
-import { freeText } from './lib/disk.ts'
+import { freeText } from '@skills/common/files'
+import { checkPullNumber } from '@skills/common/numbers'
+import { runMain, terminal } from '@skills/common/output'
+import { run } from '@skills/common/process'
+import { usage } from '@skills/common/usage'
+
+import { openConfig, useRepo } from '#config'
 import {
   clearWorktree,
   hasIds,
   keepHead,
   levelClone,
+  mergeIt,
+  parseOptions,
   planWith,
   recordPackages,
+  requireMerged,
   showReady,
+  stopLanding,
   writeMerge,
-} from './lib/land-after.ts'
-import { parseOptions, stopLanding, type Landing } from './lib/land-call.ts'
-import { mergeIt, requireMerged } from './lib/land-merge.ts'
-import { terminal } from './lib/output.ts'
-import { run } from './lib/run.ts'
-import { sibling } from './lib/sibling.ts'
-import { checkSlug } from './lib/slug.ts'
-import { runMain } from './lib/stop.ts'
-import { usage } from './lib/usage.ts'
-import { checkPullNumber } from './lib/worktree-number.ts'
+  type Landing,
+} from '#land'
+import { sibling } from '#sibling'
+import { checkSlug } from '#slug'
 
 /** Returns the packages of the branch, with a space after each one. */
 async function idsOfBranch({ repo, slug }: Landing): Promise<string> {

@@ -17,13 +17,11 @@
  * trash  Removes the build output in the trash, and each whole folder after 24
  *        hours or the hours that you give.
  */
-import { openConfig } from './lib/config.ts'
-import { runMain } from './lib/stop.ts'
-import { usage } from './lib/usage.ts'
-import { clearOne } from './lib/worktree-clear.ts'
-import { clearLater } from './lib/worktree-later.ts'
-import { makeAll } from './lib/worktree-make.ts'
-import { emptyTrash } from './lib/worktree-trash.ts'
+import { runMain } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
+
+import { openConfig } from '#config'
+import { clearLater, clearOne, emptyTrash, makeAll } from '#worktree'
 
 function make(args: string[]): Promise<number> {
   const config = openConfig()

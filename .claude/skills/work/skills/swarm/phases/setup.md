@@ -1,6 +1,7 @@
 # Set up a swarm and cut the plan
 
-Needs `git` 2.38 or later, `gh` and `bun` 1.4 or later.
+Needs `git` 2.38 or later, `gh` and `bun` 1.4 or later. The scripts need no
+install, but `packages/common` must be beside the skills.
 
 1. Copy both files of `starter/` to the session's notes folder and fill them in.
    Keep the scopes, the ledger and `state` there too: a reboot can clear the
@@ -160,11 +161,12 @@ Count on a PR that started each job, and again after each merge that changes CI:
 
 ```bash
 gh pr view <n> --repo <gh> --json statusCheckRollup \
-  --jq '.statusCheckRollup | length'
+  --jq '[.statusCheckRollup[] | .name // .context] | unique | length'
 ```
 
-A job left out by its own `if` still counts, as skipped. A workflow left out by
-a `paths` filter does not count, so use the smallest correct count there.
+Results with the same name are one check. A job left out by its own `if` still
+counts, as skipped. A workflow left out by a `paths` filter does not count, so
+use the smallest correct count there.
 
 ### Choose `heavy_slots`
 
