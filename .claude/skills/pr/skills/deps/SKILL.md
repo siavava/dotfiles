@@ -71,13 +71,13 @@ two bumps that pass alone can fail together. From the repo root, in the
 background (about five minutes per PR):
 
 ```bash
-~/.claude/skills/pr/skills/deps/merge-loop.sh -c "check,Vercel" \
+~/.claude/skills/pr/skills/deps/merge-loop.ts -c "check,Vercel" \
   -t "Co-authored-by: <bot> <email>" \
   "13|(deps): bump 12 minor and patch dependencies" "12|(deps): bump spago to 1.0.5" …
 ```
 
-`-c` lists the required checks. `-t` is the squash body: omit it for none. The
-script requests the rebases. It stops with exit 2 at a red PR, and with exit 3
+The script needs `bun` 1.4 or later. `-c` lists the required checks. `-t` is the
+squash body: omit it for none. The script requests the rebases. It stops with exit 2 at a red PR, and with exit 3
 at a PR that did not merge. Read its output, and do not poll GitHub. An
 `in_progress` run in `gh run list --event dynamic` means that Dependabot is
 rebasing.

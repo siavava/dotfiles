@@ -1,0 +1,164 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`merge-loop.ts a fault in the arguments ends with exit code 1 1`] = `
+{
+  "calls": "",
+  "code": 1,
+  "stderr": 
+"merge-loop.ts: option requires an argument -- c
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`merge-loop.ts two green pull requests 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","merge","1","--squash","--subject","a|b","--body","by x"]
+["pr","view","1","--json","state"]
+["pr","view","2","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","merge","2","--squash","--subject","2","--body","by x"]
+["pr","view","2","--json","state"]
+"
+,
+  "code": 0,
+  "stderr": "",
+  "stdout": 
+"<time> PR 1 green at 01234567; merging
+gh merged 1
+<time> merged 1
+<time> PR 2 green at 01234567; merging
+gh merged 2
+<time> merged 2
+<time> all merged
+"
+,
+}
+`;
+
+exports[`merge-loop.ts polls, and asks for one rebase for each head 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","comment","1","--body","@dependabot rebase"]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","comment","1","--body","@dependabot rebase"]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","merge","1","--squash","--subject","a","--body",""]
+["pr","view","1","--json","state"]
+"
+,
+  "code": 0,
+  "stderr": 
+"note
+note
+"
+,
+  "stdout": 
+"<time> PR 1 conflicting at 01234567; asking dependabot to rebase
+<time> PR 1 conflicting at fedcba98; asking dependabot to rebase
+<time> PR 1 green at 01234567; merging
+gh merged 1
+<time> merged 1
+<time> all merged
+"
+,
+}
+`;
+
+exports[`merge-loop.ts FAILURE of check is red 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+"
+,
+  "code": 2,
+  "stderr": "",
+  "stdout": 
+"<time> PR 1 red at 01234567: check=FAILURE; stopping
+"
+,
+}
+`;
+
+exports[`merge-loop.ts SUCCESS of error-pages is red 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+"
+,
+  "code": 2,
+  "stderr": "",
+  "stdout": 
+"<time> PR 1 red at 01234567: error-pages=SUCCESS; stopping
+"
+,
+}
+`;
+
+exports[`merge-loop.ts tries again after gh refuses a merge 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","merge","1","--squash","--subject","a","--body",""]
+["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","merge","1","--squash","--subject","a","--body",""]
+["pr","view","1","--json","state"]
+"
+,
+  "code": 0,
+  "stderr": 
+"no
+"
+,
+  "stdout": 
+"<time> PR 1 green at 01234567; merging
+<time> PR 1 green at 01234567; merging
+<time> merged 1
+<time> all merged
+"
+,
+}
+`;
+
+exports[`merge-loop.ts a merge that GitHub does not show 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]
+["pr","merge","1","--squash","--subject","a","--body",""]
+["pr","view","1","--json","state"]
+"
+,
+  "code": 3,
+  "stderr": "",
+  "stdout": 
+"<time> PR 1 green at 01234567; merging
+gh merged 1
+<time> merged 1
+<time> PR 1 not merged; stopping
+"
+,
+}
+`;
+
+exports[`merge-loop.ts two results for one check, up to the last of 180 tries 1`] = `
+{
+  "calls": 
+"["pr","view","1","--json","mergeable,headRefOid,statusCheckRollup"]<180 times>
+["pr","view","1","--json","state"]
+"
+,
+  "code": 0,
+  "stderr": "",
+  "stdout": 
+"<time> all merged
+"
+,
+}
+`;
