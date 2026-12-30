@@ -412,7 +412,7 @@
       "changes": {}
     }
   ],
-  "facts > characters in a UTF-8 locale": [
+  "facts > a title with accents counts characters": [
     {
       "code": 0,
       "stdout": [
@@ -690,7 +690,7 @@
         "commits:  3 G tester@example.org; 1 G tool@example.org; 1 N tester@example.org;",
         "!! authored commits with no good signature: <sha-6:7>=N ",
         "!! attribution in a commit",
-        "added lines over 100 columns: 2",
+        "added lines over 100 columns: 1",
         "stat: 5 files changed, 7 insertions(+)",
         "areas:  2 docs/a; 1 top file.md; 1 src/one; 1 src;",
         ""
@@ -783,6 +783,41 @@
         "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
         "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
       ],
+      "changes": {}
+    }
+  ],
+  "facts > a proof of a branch with a like name": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "!! the branch is not o.e",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > a number that is no number": [
+    {
+      "code": 2,
+      "stdout": ["STOP: 'one' is not the number of a pull request",""],
+      "stderr": [],
+      "calls": [],
       "changes": {}
     }
   ],

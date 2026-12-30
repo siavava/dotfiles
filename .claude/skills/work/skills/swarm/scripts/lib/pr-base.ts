@@ -82,12 +82,11 @@ async function reportProof(
   const { report, slug, base, head } = branch
   const lines = proofLines(`${scratch}/${name}`)
 
-  // A dot in the slug matches each character.
-  if (!lines.some(line => new RegExp(`^branch ${slug} `).test(line))) {
+  if (!lines.some(line => line.startsWith(`branch ${slug} `))) {
     return
   }
 
-  if (!lines.some(line => new RegExp(`^branch ${slug} ${head}$`).test(line))) {
+  if (!lines.includes(`branch ${slug} ${head}`)) {
     report.fault(`${name} proves another head of this branch`)
   }
 

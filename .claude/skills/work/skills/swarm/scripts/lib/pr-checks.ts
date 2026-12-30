@@ -84,7 +84,10 @@ export function isRed(check: CheckRun): boolean {
   return !PASSED.includes(check.conclusion ?? '')
 }
 
-/** Returns the proofs that an account wrote for a head, as one text. */
+/**
+ * Returns the newest proof that an account wrote for a head, or an empty text.
+ * GitHub gives the comments from old to new.
+ */
 export function proofText(
   comments: readonly Comment[],
   account: string,
@@ -94,7 +97,7 @@ export function proofText(
     .filter(comment => comment.user?.login === account)
     .map(comment => comment.body ?? '')
     .filter(body => body.startsWith(`LOCAL VERIFIED ${head}`))
-    .join('\n')
+    .at(-1) ?? ''
 }
 
 /** Tells if a proof has the line of a pass. */
@@ -104,7 +107,7 @@ export function provesPass(proof: string): boolean {
 
 /**
  * Each red check must be a job with no step, which GitHub did not start. A
- * comment of this account for the head must name it and end in a pass.
+ * newest proof of this account for the head must name it and have a pass.
  */
 async function reportLocalProof(
   report: Report,

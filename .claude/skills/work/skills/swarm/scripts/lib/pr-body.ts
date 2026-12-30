@@ -1,7 +1,7 @@
 /** The title, the labels and the body of a pull request. */
 import { readFileSync, statSync } from 'node:fs'
 
-import { wordsOf, type Config, type RepoInUse } from './config.ts'
+import { namesOf, type Config, type RepoInUse } from './config.ts'
 import { firstLineWith, matchAround, patternOf, toRegExp } from './pattern.ts'
 import type { PullRequest } from './pr-github.ts'
 import type { Report } from './pr-report.ts'
@@ -139,7 +139,7 @@ function reportText(report: Report, config: Config, body: string): void {
     report.fault(`the body tells who asked: ${asked}`)
   }
 
-  for (const section of wordsOf(config.sections)) {
+  for (const section of namesOf(config.sections)) {
     if (!hasSection(body, section)) {
       report.fault(`the body has no section ${section}`)
     }

@@ -16,7 +16,7 @@
         "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
         "api repos/example-org/api/commits/<sha-4>/check-runs?per_page=100 --paginate",
         "api repos/example-org/api/commits/<sha-5>/check-runs?per_page=100 --paginate",
-        "pr list --repo example-org/api --state open --json headRefName,headRefOid,mergeable,number"
+        "pr list --repo example-org/api --state open --limit 100 --json headRefName,headRefOid,mergeable,number"
       ],
       "changes": {}
     }
@@ -36,7 +36,7 @@
         "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
         "api repos/example-org/api/commits/<sha-4>/check-runs?per_page=100 --paginate",
         "api repos/example-org/api/commits/<sha-5>/check-runs?per_page=100 --paginate",
-        "pr list --repo example-org/api --state open --json headRefName,headRefOid,mergeable,number"
+        "pr list --repo example-org/api --state open --limit 100 --json headRefName,headRefOid,mergeable,number"
       ],
       "changes": {}
     }
@@ -55,7 +55,7 @@
         "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
         "api repos/example-org/api/commits/<sha-4>/check-runs?per_page=100 --paginate",
         "api repos/example-org/api/commits/<sha-5>/check-runs?per_page=100 --paginate",
-        "pr list --repo example-org/api --state open --json headRefName,headRefOid,mergeable,number"
+        "pr list --repo example-org/api --state open --limit 100 --json headRefName,headRefOid,mergeable,number"
       ],
       "changes": {}
     }
@@ -65,7 +65,9 @@
       "code": 1,
       "stdout": [],
       "stderr": ["HTTP 502: broken",""],
-      "calls": ["pr list --repo example-org/api --state open --json headRefName,headRefOid,mergeable,number"],
+      "calls": [
+        "pr list --repo example-org/api --state open --limit 100 --json headRefName,headRefOid,mergeable,number"
+      ],
       "changes": {}
     }
   ]

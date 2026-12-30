@@ -33,19 +33,21 @@ export function repoNames(items: readonly string[]): string[] {
 }
 
 /**
- * Tells if there is less free space than the floor. A number with a fraction or
- * an unknown free space gives a warning and no stop.
+ * Stops when the disk has less free space than the floor, in GiB, or when one
+ * of the two numbers is not known. The floor can have a fraction.
  */
-export function isBelowFloor(free: number, floor: number): boolean {
-  const odd = [free, floor].find(value => !Number.isInteger(value))
-
-  if (odd !== undefined) {
-    const text = Number.isNaN(odd) ? '' : String(odd)
-    terminal.warn(`[: ${text}: integer expression expected`)
-    return false
+export function requireSpace(free: number, floor: number, disk: string): void {
+  if (Number.isNaN(free)) {
+    throw new Stop(1, `STOP: the free space of ${disk} is not known`)
   }
 
-  return free < floor
+  if (!Number.isFinite(floor)) {
+    throw new Stop(1, `STOP: "min_free_gib" is not a number: ${floor}`)
+  }
+
+  if (free < floor) {
+    throw new Stop(1, `STOP: ${free} GiB free, and the floor is ${floor}`)
+  }
 }
 
 /**
@@ -125,14 +127,8 @@ export async function makeAll(
   config: Config,
   items: readonly string[],
 ): Promise<number> {
-  const free = freeGib(config.disk_path)
-
-  if (isBelowFloor(free, config.min_free_gib)) {
-    throw new Stop(
-      1,
-      `STOP: ${free} GiB free, and the floor is ${config.min_free_gib}`,
-    )
-  }
+  const { disk_path: disk, min_free_gib: floor } = config
+  requireSpace(freeGib(disk), floor, disk)
 
   const codes = await Promise.all(repoNames(items).map(
     name => inSubshell(() => makeInRepo(config, name, items)),

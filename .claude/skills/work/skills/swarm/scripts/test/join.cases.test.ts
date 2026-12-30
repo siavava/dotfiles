@@ -80,9 +80,11 @@ describeCases('join', (world, check) => {
     test('a limit of time that is no number proves nothing', () => {
       prove(['one', 'two'])
       const env = { PROVE_MINUTES: 'word' }
-      const { code, stdout } = prove(['one', 'two', '--', 'true'], { env })
-      expect(code).toBe(0)
+      const { code, stdout, stderr } = prove(['one', 'two', '--', 'true'], { env })
+      expect(code).toBe(1)
       expect(stdout).not.toContain('PROVEN')
+      expect(stderr).toBe('word: not a number of minutes\n')
+      expect(world.has('scratch/api-join-x.proof')).toBe(false)
     })
 
     test('a conflict, and the same line after its resolution', () => {

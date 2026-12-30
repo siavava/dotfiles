@@ -30,16 +30,7 @@ export function countLinesDown(texts: readonly string[]): string[] {
     .map(countedLine)
 }
 
-/** Tells if the locale of the environment is a UTF-8 locale. */
-function countsCharacters(): boolean {
-  const { LC_ALL, LC_CTYPE, LANG } = process.env
-  return /utf-?8/i.test(LC_ALL || LC_CTYPE || LANG || '')
-}
-
-/**
- * Returns the length of a text: characters in a UTF-8 locale, and bytes in all
- * others.
- */
+/** Returns the length of a text in Unicode characters, in each locale. */
 export function lengthOf(text: string): number {
-  return countsCharacters() ? [...text].length : Buffer.byteLength(text)
+  return [...text].length
 }

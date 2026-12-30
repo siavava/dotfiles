@@ -2,16 +2,18 @@
 
 Needs `git` 2.38 or later, `gh` and `bun` 1.4 or later.
 
-1. Ask the user for each repo: may workflow agents push and open PRs, and may
-   the operator merge each green PR? Write the answer in the ledger and in
-   `word`. With no answer, `push` and `merge` stay `ask`.
-2. Copy both files of `starter/` to the session's notes folder and fill them in.
+1. Copy both files of `starter/` to the session's notes folder and fill them in.
    Keep the scopes, the ledger and `state` there too: a reboot can clear the
    scratch folder.
-3. Cut the plan into packages and write their scope files (below).
-4. Run `config.ts check` and `plan.ts check` until each prints `0 faults`.
-5. Make one worktree and run `prepare` and `gates` in it.
-6. Write the ledger, with one row for each run.
+2. Make the ledger file and the `worktrees` folder, at their paths in
+   `swarm.json`. The checks of step 5 need both.
+3. Ask the user for each repo: may workflow agents push and open PRs, and may
+   the operator merge each green PR? Write the answer in the ledger and in
+   `word`. With no answer, `push` and `merge` stay `ask`.
+4. Cut the plan into packages and write their scope files (below).
+5. Run `config.ts check` and `plan.ts check` until each prints `0 faults`.
+6. Make one worktree and run `prepare` and `gates` in it.
+7. Add one row to the ledger for each run.
 
 ## Cut the plan
 
@@ -111,8 +113,8 @@ General fields:
 
 - `state`: the record of packages, runs, squash messages and briefs
 - `worktrees`: the parent of all package worktrees, for the swarm only
-- `transcripts`: `auto`. If `config.ts check` cannot find the folder, give
-  `~/.claude/projects/<folder>/<session>/subagents/workflows`
+- `transcripts`: `auto`. If `config.ts check` prints `auto found no session`,
+  give `~/.claude/projects/<folder>/<session>/subagents/workflows`
 - `disk_path`: the volume that `df` reads. On macOS: `/System/Volumes/Data`
 - `min_free_gib`: no worktree or run starts below this free space
 - `heavy_slots`: the number of slots (below)
@@ -121,13 +123,14 @@ General fields:
 - `title_form`, `title_re`: the PR title in words and as a pattern. First read
   the last 20 merged titles of each repo
 - `title_max`: the longest squash subject with its PR number, 72 at most
-- `sections`: the headings that each body must have
+- `sections`: the headings that each body must have. A heading can hold a space
 - `merge_prefix`: the first words of a merge commit that a script makes
 - `generated_commit`: the command that commits files a tool wrote, unsigned
 - `clean_ignored`: git-ignored build output. The cleanup keeps a worktree that
   holds any other ignored file
 - `hold_re`, `narration_re`, `attribution_re`: patterns of the merge check.
-  Change one when it matches a normal word of the project
+  Change one when it matches a normal word of the project. `config.ts check`
+  reports a pattern that is not valid
 - `context`, `standard`, `machine`, `never`: text in the workflow agents'
   briefs. Name a secret variable, never its value
 

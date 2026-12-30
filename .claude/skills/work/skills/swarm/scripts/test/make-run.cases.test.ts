@@ -162,13 +162,15 @@ describe('make-run.ts', () => {
     expect(makeRun([], { env: { SWARM_CONFIG: undefined } }).code).toBe(2)
   })
 
-  recorder.test('refuses a lost state', () => {
+  recorder.test('refuses a lost or broken state', () => {
+    session.put('notes/state/state.json', '{')
+    refused('state.json is broken', OUT, 'A1')
     rmSync(`${notes}/state/state.json`)
     expect(makeRun([OUT, 'A1']).code).toBe(0)
     session.put('notes/OPERATOR.md', '- 2026-01-01 10:00 merged api#1 abc: [A1]\n')
     refused('is lost, and the ledger holds merges', OUT, 'A1')
     rmSync(`${notes}/OPERATOR.md`)
-    refused('the ledger: ', OUT, 'A1')
+    refused('OPERATOR.md does not exist', OUT, 'A1')
     session.put('notes/OPERATOR.md', '# Operator ledger\n')
     build()
   })
@@ -177,11 +179,6 @@ describe('make-run.ts', () => {
     const free: CheckOptions = { stderr: 'free' }
     expect(makeRun([`${root}/none/run.js`, 'A1'], free).code).toBe(1)
     expect(makeRun([OUT, 'X1'], free).code).toBe(1)
-    session.put('notes/state/state.json', '{"launched": {}}')
-    expect(makeRun([OUT, 'A1'], free).code).toBe(1)
-    session.put('notes/state/state.json', '{')
-    expect(makeRun([OUT, 'A1'], free).code).toBe(1)
-    build()
     session.put('notes/swarm.json', { ...session.config, disk_path: '/no/such' })
     expect(makeRun([OUT, 'A1'], free).code).toBe(1)
     session.put('notes/swarm.json', { ...session.config, ledger: `${root}/none/x` })

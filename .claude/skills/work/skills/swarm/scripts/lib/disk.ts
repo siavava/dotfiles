@@ -8,8 +8,8 @@ const GIB = 2 ** 30
 /**
  * Returns the free space in full GiB, without the fraction. It counts the
  * blocks that a normal user can take. For a path that does not exist it prints
- * an error and returns NaN. No comparison with NaN is true, so a floor does not
- * stop the caller.
+ * an error and returns NaN. No comparison with NaN is true, so a caller with a
+ * floor must check for NaN first.
  */
 export function freeGib(path: string, output: Output = terminal): number {
   try {

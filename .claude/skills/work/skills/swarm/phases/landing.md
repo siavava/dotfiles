@@ -88,7 +88,8 @@ make-run.ts --stacked run.js <upper id>
    `join.ts squash <repo> <slug> <last lower head> <squash>`. The last head is
    at `refs/keep/<lower slug>`. On a conflict, resolve it, commit and run the
    same line again.
-3. Run `git diff --stat origin/<base> HEAD`. It must show no file of the lower
+3. Run `git diff --stat origin/<base>...HEAD`, with three dots. With two dots it
+   also shows the later commits of the base. It must show no file of the lower
    package.
 4. Start `<upper id>:close` without `--stacked`.
 

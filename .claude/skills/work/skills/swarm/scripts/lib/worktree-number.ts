@@ -17,16 +17,22 @@ export function shellInteger(text: string): number | null {
 }
 
 /**
- * Returns a number, or stops with a text on stderr. The exit code is 0 for a
- * word, as for an empty variable in shell arithmetic, and 1 for other texts.
+ * Returns a number that is 0 or more. Another text stops the script with exit
+ * code 1 and a line on stderr.
  */
 export function requireInteger(text: string, what: string): number {
   const value = shellInteger(text)
 
-  if (value === null) {
-    const code = /^\s*[A-Za-z_]\w*\s*$/.test(text) ? 0 : 1
-    throw new Stop(code, `${text}: not a number of ${what}`, 'stderr')
+  if (value === null || value < 0) {
+    throw new Stop(1, `${text}: not a number of ${what}`, 'stderr')
   }
 
   return value
+}
+
+/** Stops with exit code 2 when a text is not the number of a pull request. */
+export function checkPullNumber(text: string): void {
+  if (!/^[1-9][0-9]*$/.test(text)) {
+    throw new Stop(2, `STOP: '${text}' is not the number of a pull request`)
+  }
 }

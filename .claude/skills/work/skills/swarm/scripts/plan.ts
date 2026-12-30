@@ -14,6 +14,7 @@
  *        plan.ts restore                     build a lost state from the ledger
  *        plan.ts id <repo> <slug>            print the package of a branch
  *        plan.ts waits <repo> <slug>         print what a branch still waits for
+ *        plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs
  *        plan.ts check-done <repo#n> <id> ...   test a record and write nothing
  *
  * An agent runs only "open". The operator records each state.
@@ -23,7 +24,14 @@ import { terminal } from './lib/output.ts'
 import { audit } from './lib/plan-audit.ts'
 import { check, openWaits, showNext, showOpen, showPath } from './lib/plan-order.ts'
 import { onBranch } from './lib/plan-packages.ts'
-import { checkDone, recordAnswer, recordDone, recordStart, restore } from './lib/plan-record.ts'
+import {
+  checkDone,
+  recordAnswer,
+  recordDone,
+  recordLanded,
+  recordStart,
+  restore,
+} from './lib/plan-record.ts'
 import { openPlan, requireState, type Plan } from './lib/plan-state.ts'
 import { runMain, Stop, type Work } from './lib/stop.ts'
 import { headerText } from './lib/usage.ts'
@@ -67,6 +75,10 @@ const COMMANDS = new Map<string, Command>([
   ['done', {
     takes: twoOrMore,
     work: (plan, [source = '', ...names]) => recordDone(plan, source, names),
+  }],
+  ['landed', {
+    takes: twoOrMore,
+    work: (plan, [source = '', ...names]) => recordLanded(plan, source, names),
   }],
   ['check-done', {
     takes: twoOrMore,

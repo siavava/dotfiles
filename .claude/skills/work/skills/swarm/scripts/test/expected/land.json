@@ -1374,7 +1374,7 @@
         ""
       ],
       "stderr": [
-        "config: the ledger: [Errno 2] No such file or directory: '<root>/notes/OPERATOR.md'",
+        "config: the ledger <root>/notes/OPERATOR.md does not exist. phases/setup.md tells when to make it",
         "grep: <root>/notes/OPERATOR.md: No such file or directory",
         ""
       ],
@@ -1458,7 +1458,7 @@
     },
     {
       "code": 2,
-      "stdout": ["STOP: '#1' is not a slug",""],
+      "stdout": ["STOP: '#1' is not the number of a pull request",""],
       "stderr": [],
       "changes": {}
     },

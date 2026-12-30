@@ -1,6 +1,6 @@
 /** The cases of plan.ts: the arguments, the files and the exit code of each. */
 import { makeFolder } from './helpers.ts'
-import type { Entry, Files } from './plan-world.ts'
+import { LEDGER, type Entry, type Files } from './plan-world.ts'
 
 export const folder = makeFolder()
 export const root = `${folder}/swarm`
@@ -60,8 +60,9 @@ const LOADING: Case[] = [
   ['no package file', ['next'], { config: { packages: `${root}/none/x` } }, 2],
   ['a list of packages', ['check'], { packages: '[]' }, 1, 'crash'],
   ['a text as package', ['check'], { packages: { A1: 'x' } }, 1, 'crash'],
-  ['a broken state', ['open'], { state: '{' }, 1, 'crash'],
-  ['a state with no merged', ['open'], { state: { launched: {} } }, 1, 'crash'],
+  ['a broken state', ['open'], { state: '{' }, 2],
+  ['a state with no merged', ['open'], { state: { launched: {} } }, 2],
+  ['restore of a broken state', ['restore'], { state: '[]' }, 2],
   ['no state and no ledger', ['next'], { packages: PACKAGES, ledger: null }, 2],
   [
     'a state and no ledger',
@@ -69,6 +70,11 @@ const LOADING: Case[] = [
     { packages: PACKAGES, ledger: null, state: stateOf() },
     0,
   ],
+  ['check with no ledger', ['check'], { packages: PACKAGES, ledger: null }, 2],
+  ['a lost state with only an answer', ['next'], {
+    packages: PACKAGES,
+    ledger: `${LEDGER}- 2026-01-02 03:05 answer "USER:flip": "yes"\n`,
+  }, 2],
   ['no state folder', ['next'], { packages: PACKAGES, stateFolder: false }, 0],
   [
     'a ledger that is not UTF-8',
@@ -220,11 +226,25 @@ const RECORDS: Case[] = [
     packages: PACKAGES,
     more: { 'run.js': RUN },
     stateFolder: false,
-  }, 1, 'crash'],
+  }, 0],
   ['done', ['done', 'api#12', 'A2', 'A1'], {
     packages: PACKAGES,
     state: stateOf({ A3: 'api#1' }, { A2: 'wf_a' }),
   }, 0],
+  ['done that the ledger already has', ['done', 'api#12', 'A2', 'A1'], {
+    packages: PACKAGES,
+    state: stateOf(),
+    ledger: `${LEDGER}- 2026-01-02 03:05 merged api#12 abc: [A2 A1] adds two. é\n`,
+  }, 0],
+  ['done that the ledger has in part', ['done', 'api#12', 'A2', 'A1'], {
+    packages: PACKAGES,
+    state: stateOf(),
+    ledger: `${LEDGER}- 2026-01-02 03:05 merged api#12 abc: [A2] adds two.\n`
+      + '- 2026-01-02 03:06 delivered api#12: [A1]\n'
+      + '- 2026-01-02 03:07 delivered api#13: [A1]\n',
+  }, 0],
+  ['landed writes no ledger line', ['landed', 'api#12', 'A1'], { packages: PACKAGES }, 0],
+  ['landed of a wrong id', ['landed', 'api#12', 'A9'], { packages: PACKAGES }, 2],
   ['done makes the state folder', ['done', 'api#1', 'A1'], {
     packages: PACKAGES,
     stateFolder: false,
@@ -351,10 +371,10 @@ const AUDITS: Case[] = [
   ['audit with a broken answer', ['audit'], {
     packages: PACKAGES,
     more: { 'answers/api.json': 'no' },
-  }, 1, 'crash'],
+  }, 2],
   ['audit with an unknown repository', ['audit'], {
     packages: { A1: entry('one', { repo: 'none' }) },
-  }, 1, 'crash'],
+  }, 2],
   ['audit with no ledger', ['audit'], {
     packages: PACKAGES,
     state: stateOf(),

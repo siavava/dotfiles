@@ -33,6 +33,7 @@ import { sibling } from './lib/sibling.ts'
 import { checkSlug } from './lib/slug.ts'
 import { runMain } from './lib/stop.ts'
 import { usage } from './lib/usage.ts'
+import { checkPullNumber } from './lib/worktree-number.ts'
 
 /** Returns the packages of the branch, with a space after each one. */
 async function idsOfBranch({ repo, slug }: Landing): Promise<string> {
@@ -82,7 +83,7 @@ async function main(): Promise<number> {
   }
 
   checkSlug(slug)
-  checkSlug(id)
+  checkPullNumber(id)
   const config = openConfig()
   const repo = useRepo(config, name)
   return land({ ...options, config, repo, id, slug, head, note }, ids.join(' '))

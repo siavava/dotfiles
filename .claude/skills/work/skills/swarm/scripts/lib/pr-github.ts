@@ -61,6 +61,9 @@ const VIEW_FIELDS = 'headRefOid,headRefName,baseRefName,title,labels,body,'
 const WATCH_FIELDS = 'number,headRefName,headRefOid,isDraft,mergeable,body,'
   + 'statusCheckRollup'
 
+/** The most open pull requests in a list. With no limit gh gives only 30. */
+const LIST_LIMIT = '100'
+
 /** Returns the place after the JSON value that starts at a bracket. */
 function endOfDocument(text: string, start: number): number {
   const marks = /"(?:[^"\\]|\\[\s\S])*"|[[\]{}]/g
@@ -149,7 +152,7 @@ export function listForWatch(
   gh: string,
   errors: Output,
 ): Promise<OpenPullRequest[] | null> {
-  return listOpen(gh, ['--limit', '100', '--json', WATCH_FIELDS], errors)
+  return listOpen(gh, ['--json', WATCH_FIELDS], errors)
 }
 
 /** Returns the head of each open pull request, or null for no answer. */
@@ -157,10 +160,10 @@ export function openHeads(
   gh: string,
   errors: Output | 'drop',
 ): Promise<OpenHead[] | null> {
-  return listOpen(gh, ['--limit', '100', '--json', 'number,headRefOid'], errors)
+  return listOpen(gh, ['--json', 'number,headRefOid'], errors)
 }
 
-/** Returns the open pull requests for `ci`, 30 at most, or null. */
+/** Returns the open pull requests for `ci`, or null for no answer. */
 export function listForCi(
   gh: string,
   errors: Output,
@@ -173,7 +176,7 @@ function listOpen<Row>(
   options: readonly string[],
   errors: Output | 'drop',
 ): Promise<Row[] | null> {
-  return askOne(['pr', 'list', '--repo', gh, '--state', 'open', ...options], errors)
+  return askOne(['pr', 'list', '--repo', gh, '--state', 'open', '--limit', LIST_LIMIT, ...options], errors)
 }
 
 /** Returns all check runs of a commit, or null for no answer. */

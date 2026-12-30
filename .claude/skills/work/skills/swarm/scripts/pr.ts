@@ -16,7 +16,8 @@
  *        "??" starts a text that can be a request to wait. Ends with 0, with 1
  *        for a fault, or with 3 when only "??" lines are left. --local accepts
  *        a check that GitHub did not start when a comment proves it
- *        (phases/faults.md).
+ *        (phases/faults.md). Of the proofs for the head, only the newest one
+ *        counts.
  * ci     Prints for each open pull request the checks that passed, that run,
  *        that ended in another way, and that GitHub did not start. A job that
  *        did not start failed with no step.
@@ -30,6 +31,7 @@ import { ready } from './lib/pr-ready.ts'
 import { watch } from './lib/pr-watch.ts'
 import { runMain } from './lib/stop.ts'
 import { usage } from './lib/usage.ts'
+import { checkPullNumber } from './lib/worktree-number.ts'
 
 /** The minutes that `watch` waits when the caller gives none. */
 const MINUTES = '45'
@@ -40,7 +42,7 @@ const COMMANDS: Record<string, Command> = {
   watch(config, [minutes]) {
     const text = minutes || MINUTES
 
-    if (!/^-?\d+$/.test(text)) {
+    if (!/^\d+$/.test(text)) {
       usage()
     }
 
@@ -64,6 +66,7 @@ const COMMANDS: Record<string, Command> = {
     }
 
     const [repo, number, slug] = names as [string, string, string]
+    checkPullNumber(number)
     return facts(config, { repo, number, slug, localProof }, terminal)
   },
 

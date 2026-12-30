@@ -177,12 +177,12 @@ export function run(
   })
 }
 
-/** Returns a limit of time from the environment, or its default. */
-function secondsFrom(variable: string, normal: number): number {
+/** Returns a number of seconds from the environment, or its default. */
+export function secondsFrom(variable: string, normal: number): number {
   const text = process.env[variable] || String(normal)
   const seconds = Number(text)
 
-  if (!Number.isFinite(seconds) || seconds < 0) {
+  if (text.trim() === '' || !Number.isFinite(seconds) || seconds < 0) {
     fail(`${variable} is not a number of seconds: ${text}`)
   }
 

@@ -167,6 +167,26 @@
       "stderr": []
     }
   ],
+  "a pattern with an open bracket": [
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": [
+        "\"title_re\" is not a valid pattern: Invalid regular expression: missing )",
+        "1 repositories, 1 faults",
+        ""
+      ],
+      "stderr": []
+    }
+  ],
+  "a pattern that is a number": [
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": ["\"hold_re\" is not a text","1 repositories, 1 faults",""],
+      "stderr": []
+    }
+  ],
   "a password in the gates": [
     {
       "args": ["check"],
@@ -217,13 +237,21 @@
     {
       "args": ["check"],
       "code": 1,
-      "stdout": ["\"transcripts\" does not end with /subagents/workflows","1 repositories, 1 faults",""],
+      "stdout": [
+        "\"transcripts\": auto found no session. Give the path of the folder",
+        "1 repositories, 1 faults",
+        ""
+      ],
       "stderr": []
     },
     {
       "args": ["check"],
       "code": 1,
-      "stdout": ["\"transcripts\" does not end with /subagents/workflows","1 repositories, 1 faults",""],
+      "stdout": [
+        "\"transcripts\": auto found no session. Give the path of the folder",
+        "1 repositories, 1 faults",
+        ""
+      ],
       "stderr": []
     }
   ],

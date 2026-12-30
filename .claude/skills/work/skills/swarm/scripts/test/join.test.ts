@@ -35,5 +35,6 @@ test('proveSeconds', () => {
   expect(proveSeconds('2')).toBe(120)
   expect(proveSeconds('0')).toBe(0)
   expect(() => proveSeconds('-1')).toThrow('not a number of minutes')
+  expect(() => proveSeconds('word')).toThrow('not a number of minutes')
   expect(() => proveSeconds('1.5')).toThrow('not a number of minutes')
 })

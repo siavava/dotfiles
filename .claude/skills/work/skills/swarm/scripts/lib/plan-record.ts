@@ -9,6 +9,7 @@ import {
   addRun,
   ledgerEntry,
   ledgerLines,
+  loggedDeliveries,
   statePath,
   WF_ID,
   writeLedger,
@@ -77,8 +78,9 @@ export function recordStart(
   }
 
   state.slots = (state.slots ?? new Map()).set(run, block.heavySlots)
-  addRun(config, run)
+  // The state comes first, so a listed run always has its state.
   writeState(config, state)
+  addRun(config, run)
   output.say(`${run}: ${joinTexts(names, ' ')}, ${shown(block.heavySlots)} slots`)
 }
 
@@ -104,11 +106,8 @@ export function checkDone(
   }
 }
 
-/**
- * Records what delivered each package. The landing script writes the ledger
- * line of a pull request, so only a solo package gets its line here.
- */
-export function recordDone(plan: Plan, source: string, names: string[]): void {
+/** Records in the state what delivered each package. `land.ts` logs the merge. */
+export function recordLanded(plan: Plan, source: string, names: string[]): void {
   checkDone(plan, source, names)
 
   for (const name of names) {
@@ -116,9 +115,20 @@ export function recordDone(plan: Plan, source: string, names: string[]): void {
   }
 
   writeState(plan.config, plan.state)
+}
 
-  if (source.startsWith('solo:')) {
-    writeLedger(plan.config, `delivered ${source}: [${names.join(' ')}]`)
+/**
+ * Records what delivered each package, also in the ledger. A delivery that the
+ * ledger already has, for example from `land.ts`, gets no second line.
+ */
+export function recordDone(plan: Plan, source: string, names: string[]): void {
+  const logged = loggedDeliveries(plan.config)
+  const missing = names.filter(name => logged.get(name) !== source)
+
+  recordLanded(plan, source, names)
+
+  if (missing.length > 0) {
+    writeLedger(plan.config, `delivered ${source}: [${missing.join(' ')}]`)
   }
 }
 

@@ -67,6 +67,11 @@ describe('checks', () => {
     ]
     expect(proofText(comments, 'me', 'abc')).toBe(body)
     expect(proofText(comments, 'me', 'abd')).toBe('')
+    expect(proofText([
+      ...comments,
+      { user: { login: 'me' }, body: 'LOCAL VERIFIED abc\nRESULT: 1 FAILED' },
+      { user: { login: 'me' }, body: 'thanks' },
+    ], 'me', 'abc')).toBe('LOCAL VERIFIED abc\nRESULT: 1 FAILED')
     expect(provesPass(body)).toBe(true)
     expect(provesPass('x RESULT: ALL PASS')).toBe(false)
   })
@@ -124,8 +129,9 @@ describe('branch', () => {
     expect(unsignedOf(['G a me', 'N b me', 'N c tool', 'U d me'], 'me')).toEqual(['b=N', 'd=U'])
   })
 
-  test('long lines are counted in bytes, without the file names', () => {
-    expect(countLongLines(['+1234', '+12345', '+éé1', '-12345', '+++12345'], 4)).toBe(2)
+  test('long lines are counted in characters, without the file names', () => {
+    const lines = ['+1234', '+12345', '+éé─\u{1f600}', '+éé─\u{1f600}5', '-12345', '+++12345']
+    expect(countLongLines(lines, 4)).toBe(2)
   })
 })
 

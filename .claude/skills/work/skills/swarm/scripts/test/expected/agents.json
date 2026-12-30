@@ -15,6 +15,9 @@
         "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
         "       agents.ts ended <run id> --stopped           the whole run was stopped",
         "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
         "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
         "caller that removes a folder must accept only 1.",
         "",
@@ -36,6 +39,9 @@
         "       agents.ts ended <run id>         take a finished run off the list",
         "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
         "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
         "",
         "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
         "caller that removes a folder must accept only 1.",
@@ -59,6 +65,9 @@
         "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
         "       agents.ts ended <run id> --stopped           the whole run was stopped",
         "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
         "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
         "caller that removes a folder must accept only 1.",
         "",
@@ -80,6 +89,9 @@
         "       agents.ts ended <run id>         take a finished run off the list",
         "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
         "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
         "",
         "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
         "caller that removes a folder must accept only 1.",
@@ -103,6 +115,9 @@
         "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
         "       agents.ts ended <run id> --stopped           the whole run was stopped",
         "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
+        "",
         "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
         "caller that removes a folder must accept only 1.",
         "",
@@ -124,6 +139,9 @@
         "       agents.ts ended <run id>         take a finished run off the list",
         "       agents.ts ended <run id> --agent \"<label>\"   one agent of it is dead",
         "       agents.ts ended <run id> --stopped           the whole run was stopped",
+        "",
+        "With --agent or --stopped, \"ended\" refuses while such an agent wrote an event",
+        "in the last minute. Stop the agent, wait one minute, and run it again.",
         "",
         "\"on\" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A",
         "caller that removes a folder must accept only 1.",
@@ -418,7 +436,10 @@
       "args": ["ended","wf_one","--agent","build A3"],
       "code": 2,
       "stdout": [],
-      "stderr": ["agents: build A3 wrote an event in the last minute",""],
+      "stderr": [
+        "agents: build A3 wrote an event in the last minute. If it is dead, wait <n> seconds and try again",
+        ""
+      ],
       "files": {}
     },
     {
@@ -522,25 +543,52 @@
       "files": {}
     },
     {
-      "args": ["now"],
+      "args": ["prompt","A3","build"],
       "code": 2,
-      "stdout": ["close A12                wf_two    4 min | ",""],
-      "stderr": "<stack>",
+      "stdout": [],
+      "stderr": [
+        "agents: <root>/session/subagents/workflows/wf_one/agent-b.jsonl holds no message to the agent",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "a transcript with half of a character does not stop a command": [
+    {
+      "args": ["now"],
+      "code": 0,
+      "stdout": [
+        "close A12                wf_two    4 min | ",
+        "build A3                 wf_one    5 min | <time> a�",
+        "review (standard) A3     wf_one    5 min | ",
+        "?                        wf_one    4 min | ",
+        ""
+      ],
+      "stderr": [],
       "files": {}
     },
     {
-      "args": ["now"],
-      "code": 2,
-      "stdout": ["close A12                wf_two    4 min | ",""],
-      "stderr": "<stack>",
+      "args": ["said","A3"],
+      "code": 0,
+      "stdout": ["===== build A3","<time> RUN a�","===== review (standard) A3","",""],
+      "stderr": [],
+      "files": {}
+    },
+    {
+      "args": ["on","three"],
+      "code": 0,
+      "stdout": ["build A3 in wf_one, review (standard) A3 in wf_one",""],
+      "stderr": [],
       "files": {}
     },
     {
       "args": ["prompt","A3","build"],
-      "code": 2,
-      "stdout": [],
-      "stderr": ["agents:"],
-      "files": {}
+      "code": 0,
+      "stdout": ["<root>/notes/state/prompts/A3-build.txt",""],
+      "stderr": [],
+      "files": {
+        "state/prompts/A3-build.txt": ["Build � in <root>/wt/three/api/"]
+      }
     }
   ],
   "faults of a journal end with 2": [
@@ -592,7 +640,14 @@
       "args": ["ended","wf_x"],
       "code": 2,
       "stdout": [],
-      "stderr": ["agents: no run wf_x",""],
+      "stderr": ["agents: auto found no session. Give the path in \"transcripts\"",""],
+      "files": {}
+    },
+    {
+      "args": ["ended","wf_x","--stopped"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["agents: auto found no session. Give the path in \"transcripts\"",""],
       "files": {}
     },
     {

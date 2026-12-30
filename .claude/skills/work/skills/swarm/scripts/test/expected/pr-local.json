@@ -118,6 +118,37 @@
       "changes": {}
     }
   ],
+  "facts --local > a newer comment with no pass": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=1 total=2",
+        "!! no comment LOCAL VERIFIED for this head with RESULT: ALL PASS",
+        "!! the comment does not name unit",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/20",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
   "facts --local > ran": [
     {
       "code": 1,

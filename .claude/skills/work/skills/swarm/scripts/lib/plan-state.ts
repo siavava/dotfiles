@@ -1,8 +1,16 @@
 /** The state of a swarm: its files, the ledger lines that hold it, the plan. */
-import { appendFileSync, existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from 'node:fs'
 
 import type { Config } from './config.ts'
 import { osErrorText, readText } from './files.ts'
+import { JsonError } from './json.ts'
 import { logLine } from './ledger.ts'
 import { readOrdered, sortedJson, type Json, type JsonMap } from './ordered-json.ts'
 import { readPackages, type Packages } from './plan-packages.ts'
@@ -56,10 +64,29 @@ export function runsPath(config: Pick<Config, 'state'>): string {
   return `${config.state}/runs.txt`
 }
 
-/** Returns one part of the state file, or throws when it is no object. */
-function part(value: Json | undefined, field: string): JsonMap {
+/** Stops when the state file is there and its text is wrong. */
+function failBroken(path: string, why: string): never {
+  fail(`${path} is broken: ${why}. Move it to another place, run `
+    + 'plan.ts restore, then plan.ts audit')
+}
+
+/** Reads the value of the state file, or stops when it holds no JSON. */
+function readStateFile(path: string): Json {
+  try {
+    return readOrdered(path)
+  } catch (error) {
+    if (error instanceof JsonError) {
+      failBroken(path, error.message)
+    }
+
+    throw error
+  }
+}
+
+/** Returns one part of the state file, or stops when it is no object. */
+function part(path: string, value: Json | undefined, field: string): JsonMap {
   if (!(value instanceof Map)) {
-    throw new TypeError(`the state file has no object "${field}"`)
+    failBroken(path, `no object "${field}"`)
   }
 
   return value
@@ -79,14 +106,14 @@ export function readState(config: Pick<Config, 'state'>): State {
   }
 
   const { launched, merged, slots, ...others } = Object.fromEntries(
-    part(readOrdered(path), 'state'),
+    part(path, readStateFile(path), 'state'),
   )
 
   return {
-    launched: part(launched, 'launched') as Map<string, string>,
-    merged: part(merged, 'merged') as Map<string, string>,
+    launched: part(path, launched, 'launched') as Map<string, string>,
+    merged: part(path, merged, 'merged') as Map<string, string>,
     ...(slots !== undefined && {
-      slots: part(slots, 'slots') as Map<string, number>,
+      slots: part(path, slots, 'slots') as Map<string, number>,
     }),
     others: new Map(Object.entries(others)),
   }
@@ -109,7 +136,7 @@ export function writeState(config: Pick<Config, 'state'>, state: State): void {
   renameSync(temporary, statePath(config))
 }
 
-/** Adds a run to the list. The state folder must exist. */
+/** Adds a run to the list. `writeState` makes the folder. */
 export function addRun(config: Pick<Config, 'state'>, run: string): void {
   appendFileSync(runsPath(config), `${run}\n`)
 }
@@ -121,6 +148,11 @@ export function ledgerLines(config: Pick<Config, 'ledger'>): string[] {
   } catch (error) {
     if (error instanceof TypeError) {
       throw error
+    }
+
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      fail(`the ledger ${config.ledger} does not exist. phases/setup.md tells `
+        + 'when to make it')
     }
 
     fail(`the ledger: ${osErrorText(error, config.ledger)}`)
@@ -151,12 +183,41 @@ export function ledgerEntry(line: string): LedgerEntry | null {
   return null
 }
 
+/**
+ * Returns the last delivery of each package in the ledger. Only the delivery
+ * lines count, so a wrong byte or a broken answer in the file does not matter.
+ */
+export function loggedDeliveries(
+  config: Pick<Config, 'ledger'>,
+): Map<string, string> {
+  const found = new Map<string, string>()
+
+  if (!existsSync(config.ledger)) {
+    return found
+  }
+
+  for (const line of splitLines(readFileSync(config.ledger, 'utf8'))) {
+    const [, source = '', names = ''] = DELIVERED.exec(line) ?? []
+
+    for (const name of splitWords(names)) {
+      found.set(name, source)
+    }
+  }
+
+  return found
+}
+
+/** Tells if a ledger line holds a part of the state. */
+function holdsState(line: string): boolean {
+  return DELIVERED.test(line) || ANSWERED.test(line)
+}
+
 /** Stops when the state file is lost. Merged packages would look ready. */
 export function requireState(config: Pick<Config, 'ledger' | 'state'>): void {
   const path = statePath(config)
 
-  if (!existsSync(path) && ledgerLines(config).some(line => DELIVERED.test(line))) {
-    fail(`${path} is lost, and the ledger holds merges. Run `
+  if (!existsSync(path) && ledgerLines(config).some(holdsState)) {
+    fail(`${path} is lost, and the ledger holds merges or answers. Run `
       + 'plan.ts restore, then plan.ts audit')
   }
 }

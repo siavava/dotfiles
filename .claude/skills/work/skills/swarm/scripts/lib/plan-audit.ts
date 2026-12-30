@@ -6,8 +6,8 @@ import { required } from './plan-packages.ts'
 import { ledgerLines, leftOf, type Plan } from './plan-state.ts'
 import { shown, WORD } from './plan-values.ts'
 import { askGh, TIMED_OUT } from './run.ts'
-import { fail, inSubshell, Stop } from './stop.ts'
-import { firstPart, sortedSet, strip } from './text.ts'
+import { fail, Stop } from './stop.ts'
+import { firstPart, sortedSet, splitWords, strip } from './text.ts'
 
 /** The fields of a merged pull request that the audit reads. */
 export interface MergedPull {
@@ -54,39 +54,66 @@ async function mergedPulls(gh: string): Promise<MergedPull[]> {
   ], { seconds: GH_SECONDS, stderr: 'keep' })
 
   if (code === TIMED_OUT || code === KILLED) {
-    throw new Error(`gh gave no answer about ${gh} in ${GH_SECONDS} seconds`)
+    throw new Error(`gh gave no answer in ${GH_SECONDS} seconds`)
   }
 
   if (code !== 0) {
-    fail(`gh: ${firstPart(strip(stderr), 200)}`)
+    const reason = splitWords(firstPart(strip(stderr), 200)).join(' ')
+    throw new Error(`gh: ${reason || `exit code ${code}`}`)
   }
 
-  return JSON.parse(stdout)
+  return pullsIn(stdout)
+}
+
+/** Returns the pull requests in an answer of gh. */
+function pullsIn(answer: string): MergedPull[] {
+  let read: unknown
+
+  try {
+    read = JSON.parse(answer)
+  } catch {
+    read = null
+  }
+
+  if (!Array.isArray(read)) {
+    throw new Error('gh gave an answer that is not a list')
+  }
+
+  return read
 }
 
 /**
- * Asks for the merged pull requests of all repositories at the same time. The
- * fault of the first repository that has one gives the exit code.
+ * Asks for the merged pull requests of all repositories at the same time. Stops
+ * with one line that names each repository that gave no answer.
  */
 async function pullsByRepo(
   { config }: Plan,
   repos: string[],
 ): Promise<Map<string, MergedPull[]>> {
-  const pulls = new Map<string, MergedPull[]>(repos.map(repo => [repo, []]))
-
-  const codes = await Promise.all(repos.map(repo => inSubshell(async () => {
+  const answers = await Promise.allSettled(repos.map(async repo => {
     const entry = findRepo(config, repo)
 
     if (!entry) {
-      throw new Error(`no repository ${shown(repo)} in the configuration`)
+      throw new Error('not in the configuration')
     }
 
-    pulls.set(repo, await mergedPulls(entry.gh))
-  })))
-  const fault = codes.find(code => code !== 0)
+    return mergedPulls(entry.gh)
+  }))
+  const pulls = new Map<string, MergedPull[]>()
+  const faults: string[] = []
 
-  if (fault !== undefined) {
-    throw new Stop(fault)
+  for (const [index, answer] of answers.entries()) {
+    const repo = repos[index]!
+
+    if (answer.status === 'fulfilled') {
+      pulls.set(repo, answer.value)
+    } else {
+      faults.push(`${shown(repo)} (${(answer.reason as Error).message})`)
+    }
+  }
+
+  if (faults.length > 0) {
+    fail(`no list of merged pull requests for ${faults.join(', ')}`)
   }
 
   return pulls

@@ -54,9 +54,9 @@ describe('the values of an event', () => {
       .toEqual([null, null, null, null, null, null])
   })
 
-  test('half of a pair is not writable', () => {
+  test('a mark replaces half of a pair', () => {
     expect(writable('😀')).toBe('😀')
-    expect(() => writable('\ud83d')).toThrow('surrogates not allowed')
+    expect(writable('a\ud83d')).toBe('a\ufffd')
   })
 
   test('fields that are not there and empty values', () => {
@@ -79,14 +79,14 @@ describe('the files', () => {
     expect([...linesOfFile(file('empty', ''))]).toEqual([])
   })
 
-  test('a part that nobody takes is not read', () => {
+  test('a wrong byte is replaced in a transcript and refused in a record', () => {
     const path = file('late', Buffer.concat([
       Buffer.from('one\n'.repeat(4000)),
-      Buffer.from([0xff]),
+      Buffer.from('é').subarray(0, 1),
     ]))
 
-    expect(linesOfFile(path).next().value).toBe('one')
-    expect(() => [...linesOfFile(path)]).toThrow("can't decode")
+    expect([...linesOfFile(path)].slice(-2)).toEqual(['one', '\ufffd'])
+    expect(() => recordsOf(path)).toThrow("can't decode")
   })
 
   test('events leave out a broken line', () => {

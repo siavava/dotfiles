@@ -164,25 +164,49 @@ export function toRegExp(
 }
 
 /** The fields of the configuration that hold a pattern. */
-export type PatternField =
-  | 'attribution_re'
-  | 'hold_re'
-  | 'narration_re'
-  | 'title_re'
+const PATTERN_FIELDS = [
+  'title_re',
+  'hold_re',
+  'narration_re',
+  'attribution_re',
+] as const
+
+export type PatternField = typeof PATTERN_FIELDS[number]
+
+type Patterns = Record<PatternField, string>
+
+/** Returns the expression of a field, or the fault of its pattern. */
+function compiled(config: Patterns, field: PatternField): RegExp | string {
+  const pattern: unknown = config[field]
+
+  if (typeof pattern !== 'string') {
+    return `"${field}" is not a text`
+  }
+
+  try {
+    return toRegExp(pattern, { ignoreCase: field !== 'title_re' })
+  } catch (error) {
+    return `"${field}" is not a valid pattern: ${(error as Error).message}`
+  }
+}
+
+/** Returns the fault of each pattern that is not valid. */
+export function patternFaults(config: Patterns): string[] {
+  return PATTERN_FIELDS
+    .map(field => compiled(config, field))
+    .filter(result => typeof result === 'string')
+}
 
 /**
  * Returns the expression of a field. All fields but `title_re` ignore case.
  * Stops with exit code 2 when the pattern is not valid.
  */
 export function patternOf(
-  config: Record<PatternField, string>,
+  config: Patterns,
   field: PatternField,
 ): RegExp {
-  try {
-    return toRegExp(config[field], { ignoreCase: field !== 'title_re' })
-  } catch (error) {
-    fail(`"${field}" is not a valid pattern: ${(error as Error).message}`)
-  }
+  const result = compiled(config, field)
+  return typeof result === 'string' ? fail(result) : result
 }
 
 /**

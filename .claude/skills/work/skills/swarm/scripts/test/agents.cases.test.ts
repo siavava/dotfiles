@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect } from 'bun:test'
-import { rmSync } from 'node:fs'
+import { mkdirSync, rmSync } from 'node:fs'
 
 import {
   ended,
@@ -163,7 +163,8 @@ describe('agents.ts', () => {
 
   recorder.test('ended', () => {
     expect(agents(['ended', 'wf_one']).code).toBe(1)
-    expect(agents(['ended', 'wf_one', '--agent', 'build A3']).code).toBe(2)
+    expect(agents(['ended', 'wf_one', '--agent', 'build A3']).stderr)
+      .toMatch(/in the last minute\. If it is dead, wait \d+ seconds and try again/)
     expect(agents(['ended', 'wf_two', '--agent', 'build A7']).code).toBe(0)
     expect(agents(['ended', 'wf_none']).code).toBe(2)
     expect(agents(['ended', 'wf_none', '--stopped']).code).toBe(2)
@@ -184,20 +185,31 @@ describe('agents.ts', () => {
   })
 
   recorder.test('faults of a transcript end with 2', () => {
-    const cut = Buffer.from('{"type":"user"}\n{"text":"é').subarray(0, -1)
-
-    for (const text of [
-      cut,
-      '[]\n',
-      '{"timestamp":"today"}\n',
-      '{"message":{"content":[{"type":"tool_use","input":{"command":"\\ud83d"}}]}}\n',
-    ]) {
+    for (const text of ['[]\n', '{"timestamp":"today"}\n']) {
       session.put(`${ONE}/agent-b.jsonl`, text)
       expect(agents(['now'], { stderr: 'free' }).code).toBe(2)
     }
 
     session.put(`${ONE}/agent-b.jsonl`, '{"type":"assistant"}\n')
-    expect(agents(['prompt', 'A3', 'build'], LAST_LINE).code).toBe(2)
+    const { code, stderr } = agents(['prompt', 'A3', 'build'])
+    expect(code).toBe(2)
+    expect(stderr).toEndWith('agent-b.jsonl holds no message to the agent\n')
+    build()
+  })
+
+  recorder.test('a transcript with half of a character does not stop a command', () => {
+    const half = Buffer.from('{"text":"é').subarray(0, -1)
+    const pair = session.said([toolCall({ command: 'a\ud83d' })])
+
+    session.put(`${ONE}/agent-b.jsonl`, Buffer.concat([
+      Buffer.from(`${JSON.stringify(session.brief('Build \ud83d', 'three'))}\n`),
+      Buffer.from(`${JSON.stringify(pair)}\n`),
+      half,
+    ]))
+    expect(agents(['now']).stdout).toContain('a\ufffd\n')
+    expect(agents(['said', 'A3']).stdout).toContain('RUN a\ufffd\n')
+    expect(agents(['on', 'three']).code).toBe(0)
+    expect(agents(['prompt', 'A3', 'build']).code).toBe(0)
     build()
   })
 
@@ -219,7 +231,14 @@ describe('agents.ts', () => {
     session.put('notes/state/runs.txt', '')
     const env = { CLAUDE_CODE_SESSION_ID: undefined }
     expect(agents(['on', 'one'], { env }).stderr).toContain('of this session')
-    expect(agents(['ended', 'wf_x'], { env }).code).toBe(2)
+    // A folder with the name of the run in the current folder is not the run.
+    mkdirSync(`${root}/wf_x`)
+    for (const more of [[], ['--stopped']]) {
+      const { code, stderr } = agents(['ended', 'wf_x', ...more], { env })
+      expect(code).toBe(2)
+      expect(stderr).toContain('auto found no session')
+    }
+    rmSync(`${root}/wf_x`, { recursive: true })
     session.put('notes/state/runs.txt', 'wf_one\n')
 
     session.put('notes/swarm.json', { ...session.config, state: `${root}/none/state` })

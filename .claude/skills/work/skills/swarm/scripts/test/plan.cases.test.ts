@@ -51,7 +51,7 @@ describe('plan.ts', () => {
     )
   }
 
-  test('audit gives an error for each repository that has one', () => {
+  test('audit gives one error that names each repository with a fault', () => {
     const more = {
       'answers/api.err': 'same',
       'answers/api.code': '1',
@@ -59,12 +59,14 @@ describe('plan.ts', () => {
       'answers/web.code': '1',
     }
     const { code, stderr } = check(
-      'audit gives an error for each repository that has one',
+      'audit gives one error that names each repository with a fault',
       ['audit'],
       { ...TWO_REPOS, more },
     )
     expect(code).toBe(2)
-    expect(stderr).toBe('config: gh: same\nconfig: gh: same\n')
+    expect(stderr).toBe(
+      'config: no list of merged pull requests for api (gh: same), web (gh: same)\n',
+    )
   })
 
   test('audit with no gh', () => {
@@ -74,9 +76,22 @@ describe('plan.ts', () => {
 
     const { code } = check('audit with no gh', ['audit'], { packages: PACKAGES }, {
       env: { PATH: `${bun}:/usr/bin:/bin` },
-      crash: true,
     })
-    expect(code).toBe(1)
+    expect(code).toBe(2)
+  })
+
+  test('restore finds a delivery that a person recorded', () => {
+    const name = 'restore finds a delivery that a person recorded'
+    const ledger = 'notes/OPERATOR.md'
+    const run = (args: string[], text: string): Result['files'] =>
+      check(name, args, { packages: PACKAGES, ledger: text }).files
+
+    const written = run(['done', 'api#12', 'A2', 'A1'], LEDGER)[ledger]!
+    expect(written).toBe(`${LEDGER}- <time> delivered api#12: [A2 A1]\n`)
+
+    const lost = written.replace('<time>', '2026-01-02 03:05')
+    expect(JSON.parse(run(['restore'], lost)['notes/state/state.json']!).merged)
+      .toEqual({ A1: 'api#12', A2: 'api#12' })
   })
 
   test('the files after a start, a delivery and an answer', () => {

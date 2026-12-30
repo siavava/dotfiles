@@ -15,8 +15,8 @@ import { Stop } from '../lib/stop.ts'
 import { hasBranch, isBuild, readStatus } from '../lib/worktree-clear.ts'
 import { makeFolders, movePath, removeTree } from '../lib/worktree-files.ts'
 import { finishedOf, rowOf } from '../lib/worktree-later.ts'
-import { isBelowFloor, parseItem, repoNames } from '../lib/worktree-make.ts'
-import { requireInteger, shellInteger } from '../lib/worktree-number.ts'
+import { parseItem, repoNames, requireSpace } from '../lib/worktree-make.ts'
+import { checkPullNumber, requireInteger, shellInteger } from '../lib/worktree-number.ts'
 import { trashTime } from '../lib/worktree-trash.ts'
 import { makeFolder, removeFolder } from './helpers.ts'
 
@@ -37,18 +37,33 @@ test.each([
   expect(shellInteger(text)).toBe(value)
 })
 
-test('a word as a number ends with 0, and another text with 1', () => {
-  const codeOf = (text: string): number => {
-    try {
-      requireInteger(text, 'hours')
-    } catch (error) {
-      return (error as Stop).code
-    }
-
-    return -1
+/** Returns the stop of a call, or null when it does not stop. */
+function stopOf(work: () => unknown): Stop | null {
+  try {
+    work()
+  } catch (error) {
+    return error as Stop
   }
 
-  expect(['5', 'word', '1h', '1.5'].map(codeOf)).toEqual([-1, 0, 1, 1])
+  return null
+}
+
+test('a text that is not a number, and a negative number, stop with 1', () => {
+  expect(requireInteger('5', 'hours')).toBe(5)
+
+  for (const text of ['word', '1h', '1.5', '-1']) {
+    expect(stopOf(() => requireInteger(text, 'hours')))
+      .toMatchObject({ code: 1, text: `${text}: not a number of hours` })
+  }
+})
+
+test('the number of a pull request', () => {
+  expect(stopOf(() => checkPullNumber('12'))).toBeNull()
+
+  for (const text of ['one', '0', '012', '-1', '1.5', '']) {
+    expect(stopOf(() => checkPullNumber(text)))
+      .toMatchObject({ code: 2, text: `STOP: '${text}' is not the number of a pull request` })
+  }
 })
 
 describe('make', () => {
@@ -69,11 +84,18 @@ describe('make', () => {
     expect(repoNames(['web:a', 'api:b', 'web:c', '', ':x'])).toEqual(['api', 'web'])
   })
 
-  test('a floor with a fraction and an unknown disk do not stop', () => {
-    expect(isBelowFloor(1, 2)).toBe(true)
-    expect(isBelowFloor(2, 2)).toBe(false)
-    expect(isBelowFloor(1, 2.5)).toBe(false)
-    expect(isBelowFloor(NaN, 2)).toBe(false)
+  test.each([
+    [2, 2, null],
+    [3, 2.5, null],
+    [1, 2, 'STOP: 1 GiB free, and the floor is 2'],
+    [2, 2.5, 'STOP: 2 GiB free, and the floor is 2.5'],
+    [NaN, 2, 'STOP: the free space of /disk is not known'],
+    [9, NaN, 'STOP: "min_free_gib" is not a number: NaN'],
+    [9, '2' as unknown as number, 'STOP: "min_free_gib" is not a number: 2'],
+  ])('%p GiB free with the floor %p', (free, floor, text) => {
+    const stop = stopOf(() => requireSpace(free, floor, '/disk'))
+    expect(stop?.text ?? null).toBe(text)
+    expect(stop?.code ?? 1).toBe(1)
   })
 })
 
@@ -102,8 +124,7 @@ describe('clear', () => {
     const list = 'worktree /a\nHEAD 1\nbranch refs/heads/one-more\n'
     expect(hasBranch(list, 'refs/heads/one-more')).toBe(true)
     expect(hasBranch(list, 'refs/heads/one')).toBe(false)
-    // A dot matches each character. It can only keep a branch.
-    expect(hasBranch(list, 'refs/heads/one.more')).toBe(true)
+    expect(hasBranch(list, 'refs/heads/one.more')).toBe(false)
   })
 
   test('the row of a package', () => {

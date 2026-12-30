@@ -785,7 +785,7 @@
       }
     },
     {
-      "code": 0,
+      "code": 1,
       "stdout": ["holds one <sha-2:8>","holds two <sha-3:8>",""],
       "stderr": ["word: not a number of minutes",""],
       "changes": {

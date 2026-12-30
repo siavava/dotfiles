@@ -1,7 +1,7 @@
 import { afterAll, expect, test } from 'bun:test'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
-import { loadConfig, openConfig, useRepo, wordsOf } from '../lib/config.ts'
+import { loadConfig, namesOf, openConfig, useRepo, wordsOf } from '../lib/config.ts'
 import { freeGib } from '../lib/disk.ts'
 import { ledgerTime, logLine } from '../lib/ledger.ts'
 import { holdOutput } from '../lib/output.ts'
@@ -106,8 +106,9 @@ test('the usage text', () => {
   expect(headerText(file)).toEndWith('\nwatch  Waits.\n       more of it\n')
 })
 
-test('a space divides an item of a list', () => {
-  expect(wordsOf(['Test plan', ' Why '])).toEqual(['Test', 'plan', 'Why'])
+test('a space divides build output, but not the name of a section', () => {
+  expect(wordsOf(['dist build', ' target '])).toEqual(['dist', 'build', 'target'])
+  expect(namesOf(['Test plan', ' Why ', ''])).toEqual(['Test plan', 'Why'])
 })
 
 test('paths', () => {

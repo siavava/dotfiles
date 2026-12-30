@@ -6,10 +6,9 @@ import { patternOf } from './pattern.ts'
 import { hasText, textOfFile } from './pr-body.ts'
 import { countChecks } from './pr-checks.ts'
 import { listForWatch, type OpenPullRequest } from './pr-github.ts'
-import { chomp, run } from './run.ts'
+import { chomp, run, secondsFrom } from './run.ts'
 import { runsFault } from './runs.ts'
 import { sibling } from './sibling.ts'
-import { fail } from './stop.ts'
 import { firstLine, linesOf } from './text.ts'
 import { waitFirst } from './wait-text.ts'
 
@@ -155,17 +154,6 @@ function now(): number {
   return Math.floor(Date.now() / 1000)
 }
 
-function pauseSeconds(): number {
-  const text = process.env.POLL_SECONDS || String(PAUSE)
-  const seconds = Number(text)
-
-  if (!Number.isFinite(seconds)) {
-    fail(`POLL_SECONDS is not a number of seconds: ${text}`)
-  }
-
-  return seconds
-}
-
 function printSeen({ ready, skipped }: Seen): void {
   const lines = ready.length > 0
     ? ['READY', ...ready]
@@ -195,7 +183,7 @@ export async function watch(config: Config, minutes: number): Promise<number> {
       break
     }
 
-    await Bun.sleep(Math.max(0, Math.min(pauseSeconds(), left)) * 1000)
+    await Bun.sleep(Math.min(secondsFrom('POLL_SECONDS', PAUSE), left) * 1000)
     // The operator can change the configuration while this waits.
     seen = await lookAtAll(openConfig())
   }

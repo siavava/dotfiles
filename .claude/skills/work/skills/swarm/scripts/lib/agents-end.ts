@@ -19,6 +19,7 @@ import {
   type AgentsConfig,
 } from './agents-runs.ts'
 import { Expected, str, writable } from './agents-text.ts'
+import { NO_SESSION } from './config.ts'
 import { terminal, type Output } from './output.ts'
 
 /** A stop is refused while an agent wrote an event in this time. */
@@ -29,6 +30,10 @@ export type Ending = { stopped: boolean, label: string }
 
 /** Stops when a run is not known, or when it has no transcripts. */
 function checkRun(config: AgentsConfig, run: string, stopped: boolean): void {
+  if (config.transcripts === '') {
+    throw new Expected(`${NO_SESSION}. Give the path in "transcripts"`)
+  }
+
   const known = canSeeFolder(joinPath(config.transcripts, run))
 
   if (!recordsOf(runsFile(config)).includes(run) && !known) {
@@ -40,7 +45,7 @@ function checkRun(config: AgentsConfig, run: string, stopped: boolean): void {
   }
 }
 
-/** Stops when one of the agents wrote an event a short time ago. */
+/** Stops when one of the agents wrote an event in the last minute. */
 function refuseActive(folder: string, agents: readonly Agent[]): void {
   const limit = now() - STOP_SECONDS
 
@@ -48,7 +53,11 @@ function refuseActive(folder: string, agents: readonly Agent[]): void {
     const path = transcriptOf(folder, id)
 
     if (existsSync(path) && changeTime(path) > limit) {
-      throw new Expected(`${str(label)} wrote an event in the last minute`)
+      const wait = Math.ceil(changeTime(path) - limit)
+      throw new Expected(
+        `${str(label)} wrote an event in the last minute. `
+        + `If it is dead, wait ${wait} seconds and try again`,
+      )
     }
   }
 }

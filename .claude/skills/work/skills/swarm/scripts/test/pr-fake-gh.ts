@@ -63,7 +63,9 @@ function main(): void {
   if (call.startsWith('pr view ')) {
     answer(prs.find(pr => String(pr.number) === args[2]))
   } else if (call.startsWith('pr list ')) {
-    answer(prs.filter(pr => pr.state === 'OPEN'))
+    // gh lists 30 pull requests when the call has no limit.
+    const limit = Number(/--limit (\d+)/.exec(call)?.[1] ?? 30)
+    answer(prs.filter(pr => pr.state === 'OPEN').slice(0, limit))
   } else {
     answerApi(args[1]!, prs)
   }

@@ -75,10 +75,16 @@ export function pathsIn(
   }
 }
 
-/** Yields the text of a file in parts, with `\n` as the only line end. */
-function* partsOf(path: string): Generator<string> {
+/**
+ * Yields the text of a file in parts, with `\n` as the only line end. Bytes
+ * that are not UTF-8 throw for `'strict'` and become U+FFFD for `'replace'`.
+ */
+function* partsOf(path: string, wrong: 'strict' | 'replace'): Generator<string> {
   const file = onPath(path, () => openSync(path, 'r'))
-  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+  const decoder = new TextDecoder('utf-8', {
+    fatal: wrong === 'strict',
+    ignoreBOM: true,
+  })
   const bytes = Buffer.alloc(CHUNK)
   let held = ''
 
@@ -109,13 +115,13 @@ function decoded(decoder: TextDecoder, bytes: Uint8Array, stream: boolean): stri
 }
 
 /**
- * Yields the lines of a file without their ends. It reads no more of the file
- * than the caller takes.
+ * Yields the lines of a transcript without their ends. It reads no more of the
+ * file than the caller takes. An agent can stop in the middle of a character.
  */
 export function* linesOfFile(path: string): Generator<string> {
   let rest = ''
 
-  for (const part of partsOf(path)) {
+  for (const part of partsOf(path, 'replace')) {
     const lines = part.split('\n')
     lines[0] = rest + lines[0]
     rest = lines.pop()!
@@ -152,7 +158,7 @@ export function recordsOf(path: string): string[] {
     return []
   }
 
-  return [...new Set(splitLines([...partsOf(path)].join('')))]
+  return [...new Set(splitLines([...partsOf(path, 'strict')].join('')))]
 }
 
 /** Replaces a file. */

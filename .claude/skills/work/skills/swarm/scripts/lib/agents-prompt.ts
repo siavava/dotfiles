@@ -14,7 +14,7 @@ import {
   transcriptOf,
   type AgentsConfig,
 } from './agents-runs.ts'
-import { get, need, textOf } from './agents-text.ts'
+import { Expected, get, need, textOf } from './agents-text.ts'
 import { splitWords } from './text.ts'
 
 /** Returns the text of the first message to an agent. */
@@ -31,7 +31,7 @@ export function briefOf(transcript: string): string {
       : textOf(content)
   }
 
-  throw new TypeError()
+  throw new Expected(`${transcript} holds no message to the agent`)
 }
 
 /** Returns the transcripts of a stage of a package, the newest first. */

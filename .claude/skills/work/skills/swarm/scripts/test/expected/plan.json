@@ -19,6 +19,7 @@
         "       plan.ts restore                     build a lost state from the ledger",
         "       plan.ts id <repo> <slug>            print the package of a branch",
         "       plan.ts waits <repo> <slug>         print what a branch still waits for",
+        "       plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs",
         "       plan.ts check-done <repo#n> <id> ...   test a record and write nothing",
         "",
         "An agent runs only \"open\". The operator records each state.",
@@ -48,6 +49,7 @@
         "       plan.ts restore                     build a lost state from the ledger",
         "       plan.ts id <repo> <slug>            print the package of a branch",
         "       plan.ts waits <repo> <slug>         print what a branch still waits for",
+        "       plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs",
         "       plan.ts check-done <repo#n> <id> ...   test a record and write nothing",
         "",
         "An agent runs only \"open\". The operator records each state.",
@@ -77,6 +79,7 @@
         "       plan.ts restore                     build a lost state from the ledger",
         "       plan.ts id <repo> <slug>            print the package of a branch",
         "       plan.ts waits <repo> <slug>         print what a branch still waits for",
+        "       plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs",
         "       plan.ts check-done <repo#n> <id> ...   test a record and write nothing",
         "",
         "An agent runs only \"open\". The operator records each state.",
@@ -106,6 +109,7 @@
         "       plan.ts restore                     build a lost state from the ledger",
         "       plan.ts id <repo> <slug>            print the package of a branch",
         "       plan.ts waits <repo> <slug>         print what a branch still waits for",
+        "       plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs",
         "       plan.ts check-done <repo#n> <id> ...   test a record and write nothing",
         "",
         "An agent runs only \"open\". The operator records each state.",
@@ -135,6 +139,7 @@
         "       plan.ts restore                     build a lost state from the ledger",
         "       plan.ts id <repo> <slug>            print the package of a branch",
         "       plan.ts waits <repo> <slug>         print what a branch still waits for",
+        "       plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs",
         "       plan.ts check-done <repo#n> <id> ...   test a record and write nothing",
         "",
         "An agent runs only \"open\". The operator records each state.",
@@ -164,6 +169,7 @@
         "       plan.ts restore                     build a lost state from the ledger",
         "       plan.ts id <repo> <slug>            print the package of a branch",
         "       plan.ts waits <repo> <slug>         print what a branch still waits for",
+        "       plan.ts landed <repo#n> <id> ...    record a merge that land.ts logs",
         "       plan.ts check-done <repo#n> <id> ...   test a record and write nothing",
         "",
         "An agent runs only \"open\". The operator records each state.",
@@ -215,18 +221,36 @@
   "loading: a broken state": [
     {
       "args": ["open"],
-      "code": 1,
+      "code": 2,
       "stdout": [],
-      "stderr": "<stack>",
+      "stderr": [
+        "config: <root>/notes/state/state.json is broken: Expecting property name enclosed in double quotes: line 1 column 2 (char 1). Move it to another place, run plan.ts restore, then plan.ts audit",
+        ""
+      ],
       "files": {}
     }
   ],
   "loading: a state with no merged": [
     {
       "args": ["open"],
-      "code": 1,
+      "code": 2,
       "stdout": [],
-      "stderr": "<stack>",
+      "stderr": [
+        "config: <root>/notes/state/state.json is broken: no object \"merged\". Move it to another place, run plan.ts restore, then plan.ts audit",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "loading: restore of a broken state": [
+    {
+      "args": ["restore"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/state/state.json is broken: no object \"state\". Move it to another place, run plan.ts restore, then plan.ts audit",
+        ""
+      ],
       "files": {}
     }
   ],
@@ -235,7 +259,10 @@
       "args": ["next"],
       "code": 2,
       "stdout": [],
-      "stderr": ["config: the ledger: [Errno 2] No such file or directory: '<root>/notes/OPERATOR.md'",""],
+      "stderr": [
+        "config: the ledger <root>/notes/OPERATOR.md does not exist. phases/setup.md tells when to make it",
+        ""
+      ],
       "files": {}
     }
   ],
@@ -254,6 +281,30 @@
         ""
       ],
       "stderr": [],
+      "files": {}
+    }
+  ],
+  "loading: check with no ledger": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: the ledger <root>/notes/OPERATOR.md does not exist. phases/setup.md tells when to make it",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "loading: a lost state with only an answer": [
+    {
+      "args": ["next"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/state/state.json is lost, and the ledger holds merges or answers. Run plan.ts restore, then plan.ts audit",
+        ""
+      ],
       "files": {}
     }
   ],
@@ -672,10 +723,24 @@
   "records: launched with no state folder": [
     {
       "args": ["launched","wf_a","<root>/run.js"],
-      "code": 1,
-      "stdout": [],
-      "stderr": "<stack>",
-      "files": {}
+      "code": 0,
+      "stdout": ["wf_a: A3 A1, 2 slots",""],
+      "stderr": [],
+      "files": {
+        "notes/state/runs.txt": ["wf_a",""],
+        "notes/state/state.json": [
+          "{",
+          " \"launched\": {",
+          "  \"A1\": \"wf_a\",",
+          "  \"A3\": \"wf_a\"",
+          " },",
+          " \"merged\": {},",
+          " \"slots\": {",
+          "  \"wf_a\": 2",
+          " }",
+          "}"
+        ]
+      }
     }
   ],
   "records: done": [
@@ -685,6 +750,7 @@
       "stdout": [],
       "stderr": [],
       "files": {
+        "notes/OPERATOR.md": ["# Operator ledger","- 2026-01-02 03:04 started","- <time> delivered api#12: [A2 A1]",""],
         "notes/state/state.json": [
           "{",
           " \"launched\": {",
@@ -701,6 +767,83 @@
       }
     }
   ],
+  "records: done that the ledger already has": [
+    {
+      "args": ["done","api#12","A2","A1"],
+      "code": 0,
+      "stdout": [],
+      "stderr": [],
+      "files": {
+        "notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#12\",",
+          "  \"A2\": \"api#12\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ]
+      }
+    }
+  ],
+  "records: done that the ledger has in part": [
+    {
+      "args": ["done","api#12","A2","A1"],
+      "code": 0,
+      "stdout": [],
+      "stderr": [],
+      "files": {
+        "notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- 2026-01-02 03:04 started",
+          "- 2026-01-02 03:05 merged api#12 abc: [A2] adds two.",
+          "- 2026-01-02 03:06 delivered api#12: [A1]",
+          "- 2026-01-02 03:07 delivered api#13: [A1]",
+          "- <time> delivered api#12: [A1]",
+          ""
+        ],
+        "notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#12\",",
+          "  \"A2\": \"api#12\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ]
+      }
+    }
+  ],
+  "records: landed writes no ledger line": [
+    {
+      "args": ["landed","api#12","A1"],
+      "code": 0,
+      "stdout": [],
+      "stderr": [],
+      "files": {
+        "notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#12\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ]
+      }
+    }
+  ],
+  "records: landed of a wrong id": [
+    {
+      "args": ["landed","api#12","A9"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: not in the package file: A9",""],
+      "files": {}
+    }
+  ],
   "records: done makes the state folder": [
     {
       "args": ["done","api#1","A1"],
@@ -708,6 +851,7 @@
       "stdout": [],
       "stderr": [],
       "files": {
+        "notes/OPERATOR.md": ["# Operator ledger","- 2026-01-02 03:04 started","- <time> delivered api#1: [A1]",""],
         "notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"]
       }
     }
@@ -932,7 +1076,10 @@
       "args": ["restore"],
       "code": 2,
       "stdout": [],
-      "stderr": ["config: the ledger: [Errno 2] No such file or directory: '<root>/notes/OPERATOR.md'",""],
+      "stderr": [
+        "config: the ledger <root>/notes/OPERATOR.md does not exist. phases/setup.md tells when to make it",
+        ""
+      ],
       "files": {}
     }
   ],
@@ -1099,7 +1246,7 @@
       "code": 2,
       "stdout": [],
       "stderr": [
-        "config: gh: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "config: no list of merged pull requests for api (gh: éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)",
         ""
       ],
       "files": {
@@ -1122,9 +1269,9 @@
   "audits: audit with a broken answer": [
     {
       "args": ["audit"],
-      "code": 1,
+      "code": 2,
       "stdout": [],
-      "stderr": "<stack>",
+      "stderr": ["config: no list of merged pull requests for api (gh gave an answer that is not a list)",""],
       "files": {
         "answers/api.calls": [
           "pr",
@@ -1145,9 +1292,9 @@
   "audits: audit with an unknown repository": [
     {
       "args": ["audit"],
-      "code": 1,
+      "code": 2,
       "stdout": [],
-      "stderr": "<stack>",
+      "stderr": ["config: no list of merged pull requests for none (not in the configuration)",""],
       "files": {}
     }
   ],
@@ -1156,7 +1303,10 @@
       "args": ["audit"],
       "code": 2,
       "stdout": [],
-      "stderr": ["config: the ledger: [Errno 2] No such file or directory: '<root>/notes/OPERATOR.md'",""],
+      "stderr": [
+        "config: the ledger <root>/notes/OPERATOR.md does not exist. phases/setup.md tells when to make it",
+        ""
+      ],
       "files": {
         "answers/api.calls": [
           "pr",
@@ -1312,12 +1462,12 @@
       }
     }
   ],
-  "audit gives an error for each repository that has one": [
+  "audit gives one error that names each repository with a fault": [
     {
       "args": ["audit"],
       "code": 2,
       "stdout": [],
-      "stderr": ["config: gh: same","config: gh: same",""],
+      "stderr": ["config: no list of merged pull requests for api (gh: same), web (gh: same)",""],
       "files": {
         "answers/api.calls": [
           "pr",
@@ -1351,10 +1501,53 @@
   "audit with no gh": [
     {
       "args": ["audit"],
-      "code": 1,
+      "code": 2,
       "stdout": [],
-      "stderr": "<stack>",
+      "stderr": ["config: no list of merged pull requests for api (gh is not installed)",""],
       "files": {}
+    }
+  ],
+  "restore finds a delivery that a person recorded": [
+    {
+      "args": ["done","api#12","A2","A1"],
+      "code": 0,
+      "stdout": [],
+      "stderr": [],
+      "files": {
+        "notes/OPERATOR.md": ["# Operator ledger","- 2026-01-02 03:04 started","- <time> delivered api#12: [A2 A1]",""],
+        "notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#12\",",
+          "  \"A2\": \"api#12\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ]
+      }
+    },
+    {
+      "args": ["restore"],
+      "code": 0,
+      "stdout": [
+        "2 deliveries and answers from the ledger: A1 A2",
+        "Now run plan.ts audit. The starts are lost: read the worktrees, and give each open package its stage",
+        ""
+      ],
+      "stderr": [],
+      "files": {
+        "notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#12\",",
+          "  \"A2\": \"api#12\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ]
+      }
     }
   ],
   "the files after a start, a delivery and an answer": [

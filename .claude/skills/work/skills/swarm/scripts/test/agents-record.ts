@@ -115,6 +115,7 @@ export class Recorder {
 
     return asLines(markPaths(text, root)
       .replace(/\b\d+ GiB free/g, '<n> GiB free')
+      .replace(/\bwait \d+ seconds/g, 'wait <n> seconds')
       .replaceAll(`min | ${clock} `, 'min | <time> ')
       .replace(new RegExp(`^${clock} (?=RUN|SAY|GOT)`, 'gm'), '<time> '))
   }

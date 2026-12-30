@@ -134,11 +134,10 @@ const FACTS: Case[] = [
     set: cases.one({ title: `(feat): ${'a'.repeat(60)}` }),
   },
   {
-    name: 'characters in a UTF-8 locale',
+    name: 'a title with accents counts characters',
     args: ONE,
     code: 0,
     has: ['title(42)', 'subject: '],
-    env: { LC_ALL: 'en_US.UTF-8' },
     set: cases.one({ title: `(feat): a${'é'.repeat(32)}b` }),
   },
   {
@@ -220,7 +219,7 @@ const FACTS: Case[] = [
     has: [
       'authored commits with no good signature: ',
       'attribution in a commit',
-      'columns: 2',
+      'columns: 1',
       ' 2 docs/a;',
     ],
     set: () => {
@@ -270,6 +269,26 @@ const FACTS: Case[] = [
       swarm.write('scratch/api-join-good.proof', good)
       swarm.write('scratch/api-join-other.proof', 'base 1\nbranch two 2\n')
     },
+  },
+  {
+    name: 'a proof of a branch with a like name',
+    args: ['facts', 'api', '1', 'o.e'],
+    code: 1,
+    has: ['the branch is not o.e', 'commits:  1 G tester'],
+    set: () => {
+      swarm.write('wt/o.e/.keep', '')
+      swarm.do(
+        'git', '-C', `${swarm.live}/api`, 'worktree', 'move',
+        `${swarm.live}/wt/one/api`, `${swarm.live}/wt/o.e/api`,
+      )
+      swarm.write('scratch/api-join-x.proof', 'base 123\nbranch one 456\n')
+    },
+  },
+  {
+    name: 'a number that is no number',
+    args: ['facts', 'api', 'one', 'one'],
+    code: 2,
+    has: ["STOP: 'one' is not the number of a pull request"],
   },
   {
     name: 'agents not known',

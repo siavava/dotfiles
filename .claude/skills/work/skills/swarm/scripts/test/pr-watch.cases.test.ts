@@ -71,6 +71,19 @@ const CASES: Case[] = [
 
 cases.describe('the other commands', CASES)
 
+test('a pause that is no number of seconds stops watch', () => {
+  swarm.reset()
+  swarm.config(config => {
+    config.repos.api.min_checks = 9
+  })
+
+  for (const POLL_SECONDS of ['x', '-1', ' ']) {
+    const { code, stderr } = swarm.run('pr.ts', ['watch', '1'], { POLL_SECONDS })
+    expect(code).toBe(2)
+    expect(stderr).toBe(`config: POLL_SECONDS is not a number of seconds: ${POLL_SECONDS}\n`)
+  }
+}, 60_000)
+
 /** Waits until watch looked at GitHub this number of times. */
 async function looks(count: number): Promise<void> {
   const deadline = Date.now() + 30_000

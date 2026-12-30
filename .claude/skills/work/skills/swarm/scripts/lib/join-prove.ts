@@ -115,13 +115,7 @@ async function takeBranches(
 
 /** Returns the limit of time for the command, in seconds. 0 means no limit. */
 export function proveSeconds(text = process.env.PROVE_MINUTES): number {
-  const minutes = requireInteger(text || String(PROVE_MINUTES), 'minutes')
-
-  if (minutes < 0) {
-    throw new Stop(1, `${text}: not a number of minutes`, 'stderr')
-  }
-
-  return minutes * 60
+  return requireInteger(text || String(PROVE_MINUTES), 'minutes') * 60
 }
 
 /** Returns the line of the log for a command that did not start. */

@@ -10,6 +10,9 @@
  *        agents.ts ended <run id> --agent "<label>"   one agent of it is dead
  *        agents.ts ended <run id> --stopped           the whole run was stopped
  *
+ * With --agent or --stopped, "ended" refuses while such an agent wrote an event
+ * in the last minute. Stop the agent, wait one minute, and run it again.
+ *
  * "on" ends with 0 for yes, 1 for no, and 2 when the answer is not known. A
  * caller that removes a folder must accept only 1.
  */

@@ -27,6 +27,19 @@ const LOCAL_PROOF: Case[] = [
     set: cases.proof('LOCAL VERIFIED HEAD\n`unit`'),
   },
   {
+    name: 'a newer comment with no pass',
+    args: LOCAL,
+    code: 1,
+    has: ['no comment LOCAL VERIFIED', 'does not name unit'],
+    set: () => {
+      cases.proof(GOOD_PROOF)()
+      const body = `LOCAL VERIFIED ${cases.swarm.head('one')}\nRESULT: 1 FAILED`
+      cases.swarm.pulls(pulls => {
+        pulls['1']!.comments.push({ user: { login: 'tester' }, body })
+      })
+    },
+  },
+  {
     name: 'ran',
     args: LOCAL,
     code: 1,

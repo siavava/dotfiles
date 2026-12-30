@@ -44,10 +44,8 @@ export function faultOfRuns(runs: readonly WorkflowRun[]): string {
 
   const newest = newestIds(runs)
   const passed = ['success', 'skipped', 'neutral']
-  // A run with the word "true" in its name also counts when it is not the
-  // newest. It can only stop a merge.
   const red = runs
-    .filter(run => newest.has(run.id) || ` ${run.name}`.includes(' true '))
+    .filter(run => newest.has(run.id))
     .filter(run => !passed.includes(run.conclusion ?? ''))
 
   return red.length > 0 ? `a workflow run is red: ${namesOf(red)}` : ''

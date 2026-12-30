@@ -86,10 +86,17 @@ test('a count has four places, and 1000 has no space before it', () => {
   expect(countLines(Array(1000).fill('a  b'))).toEqual(['1000 a b'])
 })
 
-test.each([
-  ['C', 6],
-  ['en_US.UTF-8', 3],
-])('the length of a text in the locale %s', (locale, length) => {
+test.each(['C', 'en_US.UTF-8'])('the length of a text in the locale %s', locale => {
+  const { LC_ALL } = process.env
   process.env.LC_ALL = locale
-  expect(lengthOf('é—x')).toBe(length)
+
+  try {
+    expect(lengthOf('é—x\u{1f600}')).toBe(4)
+  } finally {
+    if (LC_ALL === undefined) {
+      delete process.env.LC_ALL
+    } else {
+      process.env.LC_ALL = LC_ALL
+    }
+  }
 })

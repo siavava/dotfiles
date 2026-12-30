@@ -10,7 +10,8 @@ arguments and calls these functions.
   `openConfig` also makes the scratch, state and worktrees folders. `useRepo`
   returns one repository and makes the folder of its squash messages.
 - `config-check.ts`: the faults that `config.ts check` prints: paths that do
-  not exist, and prompt texts that hold a password.
+  not exist, and prompt texts that hold a password. `patternFaults` of
+  `pattern.ts` gives the faults of the patterns.
 - `paths.ts`: `~`, symbolic links, and the test if a folder holds another one.
 - `files.ts`: reads a text file, asks if a path is a folder, and gives the text
   of a file error.
@@ -86,7 +87,8 @@ arguments and calls these functions.
 - `worktree-make.ts`, `worktree-clear.ts`, `worktree-later.ts`,
   `worktree-trash.ts`: one subcommand each.
 - `worktree-files.ts`: makes, moves and removes folders.
-- `worktree-number.ts`: a number that a person gives. `010` is octal.
+- `worktree-number.ts`: a number that a person gives. `010` is octal. `pr.ts`
+  and `land.ts` use its check of the number of a pull request.
 
 ## `join.ts` and `land.ts`
 

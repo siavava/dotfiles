@@ -975,7 +975,17 @@
       "files": {}
     }
   ],
-  "refuses a lost state": [
+  "refuses a lost or broken state": [
+    {
+      "args": ["<root>/notes/run.js","A1"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/state/state.json is broken: Expecting property name enclosed in double quotes: line 1 column 2 (char 1). Move it to another place, run plan.ts restore, then plan.ts audit",
+        ""
+      ],
+      "files": {}
+    },
     {
       "args": ["<root>/notes/run.js","A1"],
       "code": 0,
@@ -1044,7 +1054,7 @@
       "code": 2,
       "stdout": [],
       "stderr": [
-        "config: <root>/notes/state/state.json is lost, and the ledger holds merges. Run plan.ts restore, then plan.ts audit",
+        "config: <root>/notes/state/state.json is lost, and the ledger holds merges or answers. Run plan.ts restore, then plan.ts audit",
         ""
       ],
       "files": {}
@@ -1053,7 +1063,10 @@
       "args": ["<root>/notes/run.js","A1"],
       "code": 2,
       "stdout": [],
-      "stderr": ["config: the ledger: [Errno 2] No such file or directory: '<root>/notes/OPERATOR.md'",""],
+      "stderr": [
+        "config: the ledger <root>/notes/OPERATOR.md does not exist. phases/setup.md tells when to make it",
+        ""
+      ],
       "files": {}
     }
   ],
@@ -1067,20 +1080,6 @@
     },
     {
       "args": ["<root>/notes/run.js","X1"],
-      "code": 1,
-      "stdout": [],
-      "stderr": "<stack>",
-      "files": {}
-    },
-    {
-      "args": ["<root>/notes/run.js","A1"],
-      "code": 1,
-      "stdout": [],
-      "stderr": "<stack>",
-      "files": {}
-    },
-    {
-      "args": ["<root>/notes/run.js","A1"],
       "code": 1,
       "stdout": [],
       "stderr": "<stack>",

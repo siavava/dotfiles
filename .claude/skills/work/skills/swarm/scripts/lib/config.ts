@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { JsonError, readJson } from './json.ts'
 import { holds, homeFolder, safePath } from './paths.ts'
 import { fail } from './stop.ts'
-import { shellWords } from './text.ts'
+import { shellWords, strip } from './text.ts'
 
 /** One repository of the configuration. */
 export interface Repo {
@@ -67,6 +67,9 @@ export interface Config {
   never: string
   repos: Record<string, Repo>
 }
+
+/** Why `transcripts` is an empty text. */
+export const NO_SESSION = 'auto found no session'
 
 /** The prompt texts that the file can hold as a list of lines. */
 export const TEXTS = ['context', 'standard', 'machine', 'never'] as const
@@ -395,9 +398,14 @@ export function useRepo(config: Config, name: string): RepoInUse {
   return { ...repo, name, messages }
 }
 
+/** Returns the names of `sections`. A name can hold a space. */
+export function namesOf(list: readonly string[]): string[] {
+  return [...list].map(name => strip(String(name))).filter(Boolean)
+}
+
 /**
- * Returns the words of `sections` or `clean_ignored`. A space divides an item,
- * so "Test plan" is two words.
+ * Returns the words of `clean_ignored`. A space divides an item, so
+ * "dist build" is two words.
  */
 export function wordsOf(list: readonly string[]): string[] {
   return shellWords([...list].join(' '))

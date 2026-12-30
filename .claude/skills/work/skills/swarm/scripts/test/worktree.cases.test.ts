@@ -44,6 +44,23 @@ describeCases('worktree', (world, check) => {
       expect(check(['make', 'api:one']).stdout).toContain('and the floor is 99999999')
     })
 
+    test('a floor with a fraction', () => {
+      world.configure(config => {
+        config.min_free_gib = 99_999_999.5
+      })
+      expect(check(['make', 'api:one']).stdout).toContain('and the floor is 99999999.5')
+      expect(world.has('wt/one')).toBe(false)
+    })
+
+    test('a disk that is not known', () => {
+      world.configure(config => {
+        config.disk_path = '/no/such/disk'
+      })
+      expect(check(['make', 'api:one']).stdout)
+        .toBe('STOP: the free space of /no/such/disk is not known\n')
+      expect(world.has('wt/one')).toBe(false)
+    })
+
     test('an origin that does not answer', () => {
       world.move('gh/origin.git', 'gh/away.git')
       expect(check(['make', 'api:one']).code).toBe(1)
@@ -81,6 +98,14 @@ describeCases('worktree', (world, check) => {
       world.git(`${world.root}/api`, 'branch', 'loose')
       expect(check(['clear', 'api', 'loose', 'x', 'main']).stdout)
         .toBe('removed the branch loose\n')
+    })
+
+    test('a branch with a dot beside a worktree of a like name', () => {
+      world.branch('a-b')
+      world.git(`${world.root}/api`, 'branch', 'a.b')
+      expect(check(['clear', 'api', 'a.b', 'x', 'main']).stdout)
+        .toBe('removed the branch a.b\n')
+      expect(world.has('wt/a-b/api/.git')).toBe(true)
     })
 
     test('an agent that works there, and agents that are not known', () => {
@@ -214,14 +239,14 @@ describeCases('worktree', (world, check) => {
       expect(world.has('wt/.trash/foreign/build')).toBe(true)
     })
 
-    for (const [hours, code] of [['1h', 1], ['none', 0]] as const) {
+    for (const hours of ['1h', 'none', '-1']) {
       test(`refuses the hours "${hours}"`, () => {
         // The first call makes the scratch and the state folder.
         world.call('worktree.ts', ['trash'])
         fill()
         const before = world.entries()
         const now = check(['trash', hours])
-        expect(now.code).toBe(code)
+        expect(now.code).toBe(1)
         expect(now.stdout).toBe('')
         expect(now.stderr).toBe(`${hours}: not a number of hours\n`)
         expect(world.entries()).toEqual(before)

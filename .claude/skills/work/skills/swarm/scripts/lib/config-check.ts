@@ -1,7 +1,7 @@
 /** The faults of a configuration that `config.ts check` reports. */
 import { existsSync } from 'node:fs'
 
-import { REPO_TEXTS, TEXTS, type Config } from './config.ts'
+import { NO_SESSION, REPO_TEXTS, TEXTS, type Config } from './config.ts'
 import { isFolder } from './files.ts'
 import { holds } from './paths.ts'
 
@@ -10,6 +10,10 @@ const RUNS = '/subagents/workflows'
 
 /** Returns the fault of the transcript folder in a list, or an empty list. */
 function transcriptFaults(folder: string): string[] {
+  if (folder === '') {
+    return [`"transcripts": ${NO_SESSION}. Give the path of the folder`]
+  }
+
   if (!folder.endsWith(RUNS)) {
     return [`"transcripts" does not end with ${RUNS}`]
   }

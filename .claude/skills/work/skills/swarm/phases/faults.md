@@ -10,7 +10,8 @@
 
 1. Look at the branch, the worktree and the PR.
 2. If `agents.ts on <slug>` still names the dead agent, run
-   `agents.ts ended <wf_ id> --agent "<label>"`.
+   `agents.ts ended <wf_ id> --agent "<label>"`. The command refuses while the
+   agent wrote an event in the last minute. Wait one minute and run it again.
 3. Run `make-run.ts run.js <id>:<stage>`, start it, and record it with
    `plan.ts launched`:
 
@@ -30,7 +31,8 @@ Instead of a new run, you can continue the same script with the Workflow tool's
 
 1. Start nothing new, and stop the runs. Then find their processes in `ps` by
    the worktree and scratch paths, and stop each one by its id.
-2. Run `agents.ts ended <wf_ id> --stopped` for each stopped run.
+2. Run `agents.ts ended <wf_ id> --stopped` for each stopped run. Wait one
+   minute after the stop: before that, the command refuses.
 3. Write into the ledger, for each worktree: the branch, the last commit, the
    number of uncommitted files and the stage.
 4. On restart, put the packages at the close stage first.
@@ -46,7 +48,8 @@ Do not guess when a limit ends.
 4. Read each open worktree and start its package again with a stage.
 
 If `plan.ts` says that the state is lost, run `plan.ts restore`, then
-`plan.ts audit`.
+`plan.ts audit`. If it says that the state file is broken, first move that file
+to another place.
 
 ## CI does not start a job
 
@@ -66,6 +69,8 @@ usually for a billing or spending limit that only the user can correct.
    - `<job name>`: <command>, exit 0, <counts>
    RESULT: ALL PASS
    ```
+
+   Put all jobs in one comment. Only the newest comment for the head counts.
 
    Then merge with `land.ts --local --word "<the user's words>" ...`.
 5. When jobs start again, rerun them only on heads that will merge as they are.

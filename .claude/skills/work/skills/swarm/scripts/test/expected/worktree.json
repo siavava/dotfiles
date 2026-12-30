@@ -367,6 +367,28 @@
       }
     }
   ],
+  "make > a floor with a fraction": [
+    {
+      "code": 1,
+      "stdout": ["STOP: <n> GiB free, and the floor is 99999999.5",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "make > a disk that is not known": [
+    {
+      "code": 1,
+      "stdout": ["STOP: the free space of /no/such/disk is not known",""],
+      "stderr": ["df: /no/such/disk: No such file or directory",""],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
   "make > an origin that does not answer": [
     {
       "code": 1,
@@ -531,6 +553,27 @@
           "<sha-1> commit\trefs/heads/main",
           "<sha-1> commit\trefs/keep/loose",
           "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "clear > a branch with a dot beside a worktree of a like name": [
+    {
+      "code": 0,
+      "stdout": ["removed the branch a.b",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/a-b",
+          "<sha-2> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/a.b",
+          "<sha-1> commit\trefs/remotes/origin/a-b",
+          "<sha-2> commit\trefs/remotes/origin/main",
           ""
         ]
       }
@@ -874,9 +917,17 @@
   ],
   "trash > refuses the hours \"none\"": [
     {
-      "code": 0,
+      "code": 1,
       "stdout": [],
       "stderr": ["none: not a number of hours",""],
+      "changes": {}
+    }
+  ],
+  "trash > refuses the hours \"-1\"": [
+    {
+      "code": 1,
+      "stdout": [],
+      "stderr": ["-1: not a number of hours",""],
       "changes": {}
     }
   ],

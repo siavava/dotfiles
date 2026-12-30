@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test'
+
 import { Cases, check, GOOD_PROOF, type Case } from './pr-cases.ts'
 
 const cases = new Cases('ci')
@@ -49,3 +51,17 @@ const CI: Case[] = [
 ]
 
 cases.describe('the other commands', CI)
+
+test('ci lists more than 30 pull requests of one repository', () => {
+  const { swarm } = cases
+  swarm.reset()
+  swarm.pulls(pulls => {
+    for (let number = 100; number < 130; number++) {
+      pulls[number] = { ...pulls['1']!, number }
+    }
+  })
+
+  const { code, stdout } = swarm.run('pr.ts', ['ci'])
+  expect(code).toBe(0)
+  expect(stdout.trimEnd().split('\n')).toHaveLength(33)
+}, 60_000)

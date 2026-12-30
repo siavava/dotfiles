@@ -23,9 +23,9 @@ const CASES: [string, Partial<WorkflowRun>[], string][] = [
   ['runs that wait', [waits, { id: 2, ...waits, name: 'b' }], 'a workflow run did not end: CI b '],
   ['a run that waits with a newer one', [waits, { id: 2 }], 'a workflow run did not end: CI '],
   [
-    'a name with true counts always',
-    [{ id: 2 }, { ...red, name: 'if true then' }],
-    'a workflow run is red: if true then ',
+    'an old red run with the word true in its name',
+    [{ id: 2, name: 'if true then' }, { ...red, name: 'if true then' }],
+    '',
   ],
 ]
 

@@ -164,13 +164,9 @@ export function textOf(value: Value): string {
 }
 
 /**
- * Returns a text that UTF-8 can hold, or throws. Half of a pair of UTF-16
- * units is no character, and no file can hold it.
+ * Returns a text that UTF-8 can hold. Half of a pair of UTF-16 units is no
+ * character, so U+FFFD replaces it.
  */
 export function writable(text: string): string {
-  if (!text.isWellFormed()) {
-    throw new TypeError("'utf-8' codec can't encode the text: surrogates not allowed")
-  }
-
-  return text
+  return text.toWellFormed()
 }

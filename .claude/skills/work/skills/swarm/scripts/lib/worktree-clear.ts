@@ -146,9 +146,7 @@ function moveToTrash(place: Place, build: readonly string[]): void {
 
 /** Tells if a list of worktrees has the branch in one of them. */
 export function hasBranch(list: string, branch: string): boolean {
-  // A dot in the name matches each character, so it can only keep a branch.
-  const row = new RegExp(`^branch ${branch}$`)
-  return list.split('\n').some(line => row.test(line))
+  return list.split('\n').includes(`branch ${branch}`)
 }
 
 /** Removes the local branch when no other worktree has it. */

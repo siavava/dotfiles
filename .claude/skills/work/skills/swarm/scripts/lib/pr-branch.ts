@@ -1,7 +1,7 @@
 /** The commits and the changes of a branch in its worktree. */
 import type { Config } from './config.ts'
 import { firstLineWith, patternOf } from './pattern.ts'
-import { countLines, countLinesDown } from './pr-text.ts'
+import { countLines, countLinesDown, lengthOf } from './pr-text.ts'
 import { linesHere, textHere, type Branch } from './pr-tree.ts'
 import { eachWith } from './text.ts'
 
@@ -25,14 +25,11 @@ export function unsignedOf(rows: readonly string[], author: string): string[] {
     .map(([mark, hash]) => `${hash}=${mark}`)
 }
 
-/**
- * Counts the added lines of a diff that are longer than a limit. The length is
- * in bytes, so a letter with an accent counts as two.
- */
+/** Counts the added lines of a diff that have more characters than a limit. */
 export function countLongLines(diff: readonly string[], limit: number): number {
   return diff
     .filter(line => line.startsWith('+') && !line.startsWith('+++'))
-    .filter(line => Buffer.byteLength(line) > limit + 1)
+    .filter(line => lengthOf(line) > limit + 1)
     .length
 }
 

@@ -54,7 +54,7 @@ export function hasIds(ids: string): boolean {
 
 /** Runs a command of the plan with the packages, and returns its exit code. */
 export async function planWith(
-  command: 'check-done' | 'done',
+  command: 'check-done' | 'landed',
   landing: Landing,
   ids: string,
 ): Promise<number> {
@@ -73,7 +73,7 @@ export async function recordPackages(landing: Landing, ids: string): Promise<voi
     return
   }
 
-  if (await planWith('done', landing, ids) !== 0) {
+  if (await planWith('landed', landing, ids) !== 0) {
     terminal.say('!! the packages were not recorded')
   }
 }

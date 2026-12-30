@@ -77,7 +77,7 @@ SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/work/skills/swarm/scripts/plan.ts 
 | Change a script or the template | `bun run test` in `scripts/` | `scripts/README.md` |
 
 Only scripts and workflow agents call `plan.ts open`, `id`,
-`waits`, `check-done` and `agents.ts prompt`.
+`waits`, `landed`, `check-done` and `agents.ts prompt`.
 
 ## The loop
 

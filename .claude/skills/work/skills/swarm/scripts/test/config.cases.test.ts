@@ -85,6 +85,8 @@ const CASES: Case[] = [
   ['merge word', 'repos.api.merge', 'yes', 2],
   ['checks as text', 'repos.api.min_checks', '2', 2],
   ['no ci', 'repos.api', { ...fixture.repos.api, min_checks: 0, no_ci: true }, 0],
+  ['a pattern with an open bracket', 'title_re', '^(feat', 1],
+  ['a pattern that is a number', 'hold_re', 5, 1],
   ['a password in the gates', 'repos.api.gates', ['a', 'x://u:p@h'], 1],
 ]
 
@@ -133,7 +135,10 @@ describe('config.ts', () => {
       CLAUDE_CONFIG_DIR: claude,
       CLAUDE_CODE_SESSION_ID: 'session-2',
     }).code).toBe(1)
-    expect(checkFile(name, text, { CLAUDE_CODE_SESSION_ID: undefined }).code).toBe(1)
+
+    const none = checkFile(name, text, { CLAUDE_CODE_SESSION_ID: undefined })
+    expect(none.code).toBe(1)
+    expect(none.stdout).toContain('"transcripts": auto found no session')
   })
 
   test('no file, a folder and another command', () => {

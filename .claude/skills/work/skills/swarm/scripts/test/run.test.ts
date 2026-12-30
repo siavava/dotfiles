@@ -74,6 +74,8 @@ test('GH_SECONDS sets the limit', async () => {
   try {
     expect(() => askGh(['--version'])).toThrow('GH_SECONDS is not a number of seconds')
     expect((await askGh(['--version'], { seconds: 9 })).code).toBe(0)
+    process.env.GH_SECONDS = ' '
+    expect(() => askGh(['--version'])).toThrow('GH_SECONDS is not a number of seconds')
   } finally {
     delete process.env.GH_SECONDS
   }
