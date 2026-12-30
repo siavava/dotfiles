@@ -1,0 +1,202 @@
+/**
+ * The start of other programs. No call can wait for an answer of a person:
+ * stdin is empty, and git and gh do not prompt.
+ */
+import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { constants } from 'node:os'
+import type { Readable } from 'node:stream'
+
+import { terminal, type Output } from '../output/index.ts'
+
+/** Exit code of a program that ended after the limit of time. */
+export const TIMED_OUT = 124
+
+/** Exit code of a program that had to be killed after that limit. */
+const KILLED = 128 + constants.signals.SIGKILL
+
+/** Exit code of a program that does not exist. */
+export const NOT_FOUND = 127
+
+/** Seconds between the request to end and the kill. */
+const KILL_AFTER = 5
+
+const NO_PROMPT = { GIT_TERMINAL_PROMPT: '0', GH_PROMPT_DISABLED: '1' }
+
+/**
+ * Where a stream of a program goes: `'keep'` into the result, `'inherit'` to
+ * the terminal, `'drop'` to no place, a number to an open file, or to an
+ * `Output` when the program ended. `'merge'` is for stderr only and puts it
+ * into stdout of the result, in the order in which the text arrives.
+ */
+export type Sink = 'keep' | 'inherit' | 'drop' | number | Output
+
+/** The options of `run`. */
+export interface RunOptions {
+  /** The folder where the program starts. */
+  cwd?: string
+  /** Variables on top of the environment of this process. */
+  env?: Record<string, string>
+  /** The limit of time. No value and 0 mean no limit. */
+  seconds?: number
+  /** Seconds between the request to end and the kill. The default is 5. */
+  killAfter?: number
+  /** The default is `'keep'`. */
+  stdout?: Sink
+  /** The default is `'inherit'`. */
+  stderr?: Sink | 'merge'
+  /**
+   * The form of the text in the result. `'latin1'` keeps each byte as one
+   * character. The default is `'utf8'`.
+   */
+  encoding?: 'utf8' | 'latin1'
+}
+
+/** The result of a program. */
+export interface RunResult {
+  /**
+   * The exit code, as a shell gives it: 128 and the number of a signal that
+   * ended the program, 124 when the limit of time ended it, 137 when it had to
+   * be killed after that, and 127 when the program does not exist.
+   */
+  code: number
+  /** The text of stdout for `'keep'`, and an empty text for all others. */
+  stdout: string
+  /** The same for stderr. */
+  stderr: string
+}
+
+/** Tells if an exit code means that the limit of time ended the program. */
+export function ranTooLong(code: number): boolean {
+  return code === TIMED_OUT || code === KILLED
+}
+
+function stdioOf(sink: Sink | 'merge'): 'pipe' | 'inherit' | 'ignore' | number {
+  if (sink === 'inherit' || typeof sink === 'number') {
+    return sink
+  }
+
+  return sink === 'drop' ? 'ignore' : 'pipe'
+}
+
+/** Sends a signal to a program and to all that it started. */
+function signalGroup(pid: number, signal: NodeJS.Signals): void {
+  try {
+    process.kill(-pid, signal)
+  } catch {
+    // The group ended before the signal.
+  }
+}
+
+/** Ends a program after a limit of time. */
+class Limit {
+  /** The exit code that the limit gives, or null while the time runs. */
+  code: number | null = null
+  private timer: ReturnType<typeof setTimeout> | undefined
+
+  constructor(pid: number, seconds: number, killAfter: number) {
+    if (seconds <= 0) {
+      return
+    }
+
+    this.timer = setTimeout(() => {
+      this.code = TIMED_OUT
+      signalGroup(pid, 'SIGTERM')
+
+      this.timer = setTimeout(() => {
+        this.code = KILLED
+        signalGroup(pid, 'SIGKILL')
+      }, killAfter * 1000)
+    }, seconds * 1000)
+  }
+
+  stop(): void {
+    clearTimeout(this.timer)
+  }
+}
+
+function collect(stream: Readable | null, chunks: Buffer[]): void {
+  stream?.on('data', (chunk: Buffer) => chunks.push(chunk))
+}
+
+/** Gives the text to an `Output`, and returns what the result keeps. */
+function deliver(
+  text: string,
+  sink: Sink | 'merge',
+  write: (output: Output) => (text: string) => void,
+): string {
+  if (typeof sink === 'object') {
+    if (text !== '') {
+      write(sink)(text)
+    }
+
+    return ''
+  }
+
+  return text
+}
+
+function exitCode(code: number | null, signal: NodeJS.Signals | null): number {
+  return code ?? 128 + (signal ? constants.signals[signal] : 0)
+}
+
+/** Says why a program did not start. */
+function startFault(program: string, cwd: string | undefined, error: Error): string {
+  const { code } = error as NodeJS.ErrnoException
+  const isAbsent = code === 'ENOENT' && (cwd === undefined || existsSync(cwd))
+  return `${program}: ${isAbsent ? 'command not found' : error.message}\n`
+}
+
+/**
+ * Runs a program and waits for its end. It does not throw for an exit code. A
+ * program with a limit of time gets its own process group, so the signal at
+ * the limit also ends what the program started.
+ */
+export function run(
+  command: readonly string[],
+  options: RunOptions = {},
+): Promise<RunResult> {
+  const { seconds = 0, killAfter = KILL_AFTER } = options
+  const { stdout = 'keep', stderr = 'inherit', encoding = 'utf8' } = options
+  const [program = '', ...args] = command
+  const out: Buffer[] = []
+  const err: Buffer[] = stderr === 'merge' ? out : []
+
+  return new Promise(resolve => {
+    const child = spawn(program, args, {
+      cwd: options.cwd,
+      env: { ...process.env, ...NO_PROMPT, ...options.env },
+      stdio: ['ignore', stdioOf(stdout), stdioOf(stderr)],
+      detached: seconds > 0,
+    })
+    const limit = child.pid === undefined
+      ? undefined
+      : new Limit(child.pid, seconds, killAfter)
+
+    const finish = (code: number): void => {
+      limit?.stop()
+      const text = Buffer.concat(out).toString(encoding)
+      const errors = stderr === 'merge' ? '' : Buffer.concat(err).toString(encoding)
+
+      resolve({
+        code: limit?.code ?? code,
+        stdout: deliver(text, stdout, output => output.write),
+        stderr: deliver(errors, stderr, output => output.writeError),
+      })
+    }
+
+    collect(child.stdout, out)
+    collect(child.stderr, err)
+    child.on('close', (code, signal) => finish(exitCode(code, signal)))
+    child.on('error', error => {
+      const text = startFault(program, options.cwd, error)
+      err.push(Buffer.from(text))
+
+      if (stderr === 'inherit') {
+        terminal.writeError(text)
+      }
+
+      finish(127)
+    })
+  })
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@skills/common",
+  "private": true,
+  "type": "module",
+  "description": "The code that the scripts of more than one skill use.",
+  "exports": {
+    "./checks": "./src/checks/index.ts",
+    "./diff": "./src/diff/index.ts",
+    "./files": "./src/files/index.ts",
+    "./json": "./src/json/index.ts",
+    "./numbers": "./src/numbers/index.ts",
+    "./output": "./src/output/index.ts",
+    "./process": "./src/process/index.ts",
+    "./squash": "./src/squash/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./text": "./src/text/index.ts",
+    "./usage": "./src/usage/index.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  }
+}
