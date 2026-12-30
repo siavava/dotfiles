@@ -1,0 +1,25 @@
+# Shared code of the operator scripts
+
+- `arguments.ts`: required arguments, settings and the working folder.
+- `branch-checks.ts`: branch name, base, signatures, subjects and messages.
+- `files-block.ts`: the text of the Files block.
+- `github.ts`: one value from a JSON answer of `gh`.
+- `ledger.ts`: the ledger file and its rows.
+- `ledger-commands.ts`: `init`, `set` and `stalls`.
+- `ledger-text.ts`: whitespace, line ends and paths of a ledger.
+- `line-width.ts`: the width of added lines.
+- `lines.ts`: division and indent of lines.
+- `locale.ts`: length and order of text in the locale of the caller.
+- `markdown-links.ts`: references to markdown files.
+- `merge-train.ts`: the steps of one merge.
+- `paths.ts`: short, joined and relative paths.
+- `processes.ts`: processes that name a worktree.
+- `pull-request-checks.ts`: title, head and body of a pull request.
+- `pull-request-state.ts`: merge state and check results from GitHub.
+- `report.ts`: the `ok`, `WARN` and `FAIL` lines.
+- `spawn.ts`: child processes, `git` and `gh`.
+- `squash-message.ts`: the subject and body of a squash commit.
+- `stop.ts`: the exit code and the last message of a script.
+- `system-error.ts`: names, texts and numbers of system errors.
+- `transcript.ts`: the activity in a session transcript.
+- `unpushed.ts`: the state of a checkout.

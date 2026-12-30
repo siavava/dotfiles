@@ -1,0 +1,70 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`cloc-refresh.ts no name is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"cloc-refresh.ts: 2: repo name, as the header prints it
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`cloc-refresh.ts an absent checkout is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"cloc-refresh.ts: cd: none: No such file or directory
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`cloc-refresh.ts the arguments and the output of cloc 1`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/.cloc": 
+"# a b — source inventory
+# Regenerate with: make cloc   (never edit by hand)
+
+<root>/case/repo
+--vcs=git
+--quiet
+--hide-rate
+--not-match-f=^(bun\\.lock|package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml|Cargo\\.lock)$
+.
+"
+,
+  },
+  "stderr": 
+"warn
+"
+,
+  "stdout": 
+"wrote a b/.cloc
+"
+,
+}
+`;
+
+exports[`cloc-refresh.ts the exit code of cloc 1`] = `
+{
+  "code": 7,
+  "files": {
+    "repo/.cloc": 
+"# name — source inventory
+# Regenerate with: make cloc   (never edit by hand)
+
+half
+"
+,
+  },
+  "stderr": "",
+  "stdout": "",
+}
+`;

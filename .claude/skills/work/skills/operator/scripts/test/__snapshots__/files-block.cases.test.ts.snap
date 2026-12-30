@@ -1,0 +1,73 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`files-block.ts no input 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"<details><summary>Files</summary>
+
+</details>
+"
+,
+}
+`;
+
+exports[`files-block.ts each status 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"<details><summary>Files</summary>
+
+New:
+
+- \`new.ts\`
+- \`both.ts\`
+- \`A\`
+
+Changed:
+
+- \`src/a b.ts\`
+- \`"q\\303\\251.ts"\`
+
+Renamed:
+
+- \`moved.ts\`
+- \`c\`
+
+Deleted:
+
+- \`gone.ts\`
+- \`\`
+
+</details>
+"
+,
+}
+`;
+
+exports[`files-block.ts bytes that are not UTF-8, CR and NUL 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"<not UTF-8><details><summary>Files</summary>
+
+New:
+
+- \`café.ts\`
+- \`nul\`
+
+Changed:
+
+- \`cr.ts<U+000D>\`
+
+</details>
+"
+,
+}
+`;

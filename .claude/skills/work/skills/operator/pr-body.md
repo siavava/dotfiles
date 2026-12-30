@@ -17,7 +17,7 @@ and wording. In addition:
 
 - **Files**: the output of this command, run in the branch's worktree:
   `git diff --name-status origin/main...HEAD |
-  ~/.claude/skills/work/skills/operator/scripts/files-block.sh`.
+  ~/.claude/skills/work/skills/operator/scripts/files-block.ts`.
 
 An inventory-only PR has the same shape in six lines. Its Verification section
 says that CI should find the code unchanged and skip the code legs.

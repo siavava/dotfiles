@@ -1,6 +1,6 @@
 # Check in a sub-session's work
 
-1. Run `scripts/check-branch.sh <worktree>`. If the PR is open, add
+1. Run `scripts/check-branch.ts <worktree>`. If the PR is open, add
    `--pr <n> --repo <owner/name>`. The script checks the branch name,
    ancestry, signatures, subjects, attribution, the width of added lines, stray
    processes, and the PR's title, head and body wording. Send each `FAIL` back
@@ -10,7 +10,7 @@
 3. Write the squash body to `<n>.body` in `MSG_DIR`: one short paragraph, no
    list. `<n>.subject` replaces a title too long for 72 characters with its
    ` (#N)`.
-4. Run `scripts/merge-train.sh <n>…` in the background with `REPO`, `MSG_DIR` and
+4. Run `scripts/merge-train.ts <n>…` in the background with `REPO`, `MSG_DIR` and
    `MIN_CHECKS` (the number of CI checks a full run shows on that repo). Its
    output ends in `train done`, or in a `STOP` line with the reason.
 5. On a red CI check, read the log. Fix a few lines yourself, in a signed
@@ -26,5 +26,5 @@ when `mergeStateStatus` is `BEHIND` or `DIRTY`.
 
 Keep inventories (`.cloc`, any tracked count) out of feature PRs. After a
 batch's last merge on a repo, refresh its inventory once
-(`scripts/cloc-refresh.sh <checkout> <name>`) with `git alt commit`, as its own
+(`scripts/cloc-refresh.ts <checkout> <name>`) with `git alt commit`, as its own
 PR on a product repo.

@@ -12,7 +12,7 @@ Keep build output that a running service uses (the stacks binary under
 Remove a worktree only when all of these hold:
 
 - Every checkout in it is clean, with its branch on the remote:
-  `scripts/unpushed.sh <worktrees-dir>` prints nothing for it.
+  `scripts/unpushed.ts <worktrees-dir>` prints nothing for it.
 - `ps` shows no process that names it, except the memory-mining hook.
 
 1. Remove each nested checkout:

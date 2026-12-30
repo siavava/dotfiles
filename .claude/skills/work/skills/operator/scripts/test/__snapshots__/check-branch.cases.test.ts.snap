@@ -1,0 +1,354 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`check-branch.ts no worktree is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"check-branch.ts: 1: worktree path
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`check-branch.ts an absent worktree is refused 1`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": 
+"check-branch.ts: cd: none: No such file or directory
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`check-branch.ts another option is refused 1`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": 
+"unknown option --what
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`check-branch.ts an option without a value is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"check-branch.ts: $2: unbound variable
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`check-branch.ts a good branch 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    2 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts no commits 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+FAIL  no commits over origin/main
+ok    0 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts a claude/ branch that is behind its base 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"FAIL  branch 'claude/x' has the claude/ prefix
+FAIL  main is not an ancestor of HEAD
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts commits without a signature 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+FAIL  authored commits without a good signature:
+        <sha> N Tester (x): three
+        <sha> N Tester (x): one
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts signed evilalt commits 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+FAIL  evilalt commits that are signed:
+        <sha> G evilalt (x): one
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts a subject and a message that are not correct 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+FAIL  subjects not in the form '(type): lowercase clause':
+        <sha> (x): Upper
+FAIL  attribution in a commit message
+ok    width of added lines
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts the limits of the width 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+WARN  2 added lines over 100 columns:
+        101	a.ts
+        130	a.ts
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts the limits of the width 2`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    2 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+FAIL  1 added lines over 130 columns:
+        131	b.ts
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts the first files with wide lines, without generated ones 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+FAIL  11 added lines over 130 columns:
+        150	a.ts
+        150	B.ts
+        150	café.ts
+        150	my__snapshots__/z
+        150	with space.ts	
+ok    no process names the worktree
+"
+,
+}
+`;
+
+exports[`check-branch.ts a process that names the worktree 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+FAIL  processes that name the worktree:
+        <pid> /bin/sh -c read x <root>/case/wt/task2/<cut>
+        <pid> /bin/sh -c read x <root>/case/wt/task3/<cut>
+        <pid> /bin/sh -c read x <root>/case/wt/task4/<cut>
+        <pid> /bin/sh -c read x <root>/case/wt/task5/<cut>
+        <pid> /bin/sh -c read x <root>/case/wt/task6/<cut>
+"
+,
+}
+`;
+
+exports[`check-branch --pr a good pull request 1`] = `
+{
+  "code": 0,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--json","title,headRefName,body"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+ok    PR title, 60 characters
+ok    PR head add-thing
+ok    PR body wording
+"
+,
+}
+`;
+
+exports[`check-branch --pr a good pull request 2`] = `
+{
+  "code": 0,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--json","title,headRefName,body"]
+["pr","view","5","--repo","a/b","--json","title,headRefName,body"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+ok    PR title, 60 characters
+ok    PR head add-thing
+ok    PR body wording
+"
+,
+}
+`;
+
+exports[`check-branch --pr no answer 1`] = `
+{
+  "code": 1,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--json","title,headRefName,body"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+FAIL  cannot read PR 5
+"
+,
+}
+`;
+
+exports[`check-branch --pr a title, a head and a body that are not correct 1`] = `
+{
+  "code": 1,
+  "files": {
+    "gh/calls": 
+"["pr","view","5","--json","title,headRefName,body"]
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"ok    branch task
+ok    origin/main is an ancestor
+ok    1 commits, authored ones signed
+ok    commit subjects
+ok    commit messages
+ok    width of added lines
+ok    no process names the worktree
+FAIL  PR title has 61 characters (60 at most)
+FAIL  PR head 'claude/x' has the claude/ prefix
+FAIL  PR body has: Approved,Co-Authored-By,THE USER WANTED,The brief,Turned it down,a follow-up from,approved,generated with,per the brief,the owner asked
+FAIL  PR body lacks ## Why
+FAIL  PR body lacks ## What
+FAIL  PR body lacks ## Verification
+FAIL  PR body lacks <summary>Files</summary>
+"
+,
+}
+`;

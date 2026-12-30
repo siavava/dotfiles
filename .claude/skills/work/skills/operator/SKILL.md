@@ -20,7 +20,7 @@ In this file and the files below, `scripts/` and `references/` are in
 | `references/clean-up.md` | remove a worktree or archive a session |
 | `references/literal-repos.md` | merge in, or place a worktree for, a `literal-software` repo |
 
-In the design repo, `scripts/link-refs.pl <repo root> <file>…` turns backticked
+In the design repo, `scripts/link-refs.ts <repo root> <file>…` turns backticked
 markdown file names into links.
 
 ## Start
@@ -44,7 +44,7 @@ markdown file names into links.
 The ledger is `OPERATOR.md` in
 `~/Library/Application Support/Claude/side-session-notes/<this session id>/`.
 The `operator-dashboard` mod reads it. Change it only with
-`scripts/ledger.py <file>`:
+`scripts/ledger.ts <file>`:
 
 | Command | When |
 |---|---|
@@ -78,7 +78,7 @@ it cuts a fresh branch from the new `origin/main`. Any other task gets a new
 session with a short handle (`fonts-menu`). Omit `model` and `effort` on
 `start_session`, so the session runs on yours.
 
-Write the brief as `brief.md` says. Record the session with `ledger.py set`,
+Write the brief as `brief.md` says. Record the session with `ledger.ts set`,
 `wt` included.
 
 ### 2. Track
@@ -91,11 +91,11 @@ On each report:
    text with the marker from the transcript JSONL under
    `~/.claude/projects/<escaped worktree path>/`.
 2. Check the report on the branch (`references/check-in.md`).
-3. `ledger.py set` the row, and tell the user in two lines, with the
+3. `ledger.ts set` the row, and tell the user in two lines, with the
    screenshots of visual work.
 
 Every 30 minutes (`ScheduleWakeup`, `noop` when nothing changed), run
-`ledger.py stalls`. It prints `no stall`, or each `starting` or `working`
+`ledger.ts stalls`. It prints `no stall`, or each `starting` or `working`
 session whose last tool call has waited over 10 minutes or that has been idle
 that long. Look for a tool result or new commits before you call a session
 `stalled`, then tell the user what it waits on.
