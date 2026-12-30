@@ -25,7 +25,7 @@ Written on 2026-12-24. Update this file after each step.
    them with `/pr:merge` once the user approves.
 2. **Open points:** answer them from the trial, and correct
    `pr:stack` and `pr:merge`.
-3. **Other skills:** teach `work:operator` (its brief and `merge-train.sh`) and
+3. **Other skills:** teach `work:operator` (its brief and `merge-train.ts`) and
    `work:swarm` to use a stack for tasks that depend on each other.
 4. **Product repos:** use a stack for the next feature that needs two or more
    dependent PRs.
