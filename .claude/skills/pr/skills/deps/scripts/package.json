@@ -2,6 +2,14 @@
   "name": "deps-scripts",
   "private": true,
   "type": "module",
+  "exports": {
+    "./merge": "./src/merge/index.ts",
+    "./options": "./src/options/index.ts"
+  },
+  "imports": {
+    "#merge": "./src/merge/index.ts",
+    "#options": "./src/options/index.ts"
+  },
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit -p ."

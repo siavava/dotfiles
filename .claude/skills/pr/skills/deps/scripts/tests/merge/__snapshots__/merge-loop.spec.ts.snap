@@ -5,7 +5,7 @@ exports[`merge-loop.ts a fault in the arguments ends with exit code 1 1`] = `
   "calls": "",
   "code": 1,
   "stderr": 
-"merge-loop.ts: option requires an argument -- c
+"option requires an argument -- c
 "
 ,
   "stdout": "",
@@ -188,7 +188,7 @@ exports[`merge-loop.ts a fault of gh pr view 1 stops: {"code":4,"stderr":"sign i
 "
 ,
   "stdout": 
-"<time> gh pr view 1 failed (exit code 4); stopping
+"<time> gh pr view 1 failed with exit code 4; stopping
 "
 ,
 }
@@ -220,7 +220,19 @@ exports[`merge-loop.ts a fault of gh pr comment 1 stops: {"code":1} 1`] = `
   "stderr": "",
   "stdout": 
 "<time> PR 1 conflicting at 01234567; asking dependabot to rebase
-<time> gh pr comment 1 failed (exit code 1); stopping
+<time> gh pr comment 1 failed with exit code 1; stopping
+"
+,
+}
+`;
+
+exports[`merge-loop.ts no pull request ends with the usage and exit code 1 1`] = `
+{
+  "calls": "",
+  "code": 1,
+  "stderr": "",
+  "stdout": 
+"# usage: merge-loop.ts [-c check1,check2] [-t "trailer line"] "N|subject" ...
 "
 ,
 }

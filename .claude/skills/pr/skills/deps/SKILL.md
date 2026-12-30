@@ -72,15 +72,16 @@ two bumps that pass alone can fail together. From the repo root, in the
 background (about five minutes per PR):
 
 ```bash
-~/.claude/skills/pr/skills/deps/merge-loop.ts -c "check,Vercel" \
+~/.claude/skills/pr/skills/deps/scripts/merge-loop.ts -c "check,Vercel" \
   -t "Co-authored-by: <bot> <email>" \
   "13|(deps): bump 12 minor and patch dependencies" "12|(deps): bump spago to 1.0.5" …
 ```
 
-The script needs `bun` 1.4 or later. `-c` lists the required checks: copy each
-name exactly. `-t` is the squash body: omit it for none. The script requests the
-rebases and skips a PR that is merged already. It stops at the first PR that it
-cannot merge:
+The script needs `bun` 1.4 or later and no install, but `packages/common` must
+be beside the skills. `-c` lists the required checks: copy each name exactly.
+`-t` is the squash body: omit it for none. The script requests the rebases and
+skips a PR that is merged already. It stops at the first PR that it cannot
+merge:
 
 | Exit code | Meaning |
 | :--- | :--- |
