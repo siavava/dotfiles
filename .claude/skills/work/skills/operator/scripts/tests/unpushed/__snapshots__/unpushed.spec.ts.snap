@@ -1,0 +1,167 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`unpushed.ts needs a folder 1`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"# usage: unpushed.ts <folder> [<checkout name> ...]
+"
+,
+}
+`;
+
+exports[`unpushed.ts an absent and an empty folder 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+". FAULT No such file or directory
+"
+,
+}
+`;
+
+exports[`unpushed.ts an absent and an empty folder 2`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": "",
+}
+`;
+
+exports[`unpushed.ts each state, in the order of the locale 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"ahead/platform task ahead-of-main=1 unpushed=- dirty=0
+dirty/docs main ahead-of-main=0 unpushed=- dirty=2
+Tree/mac mac ahead-of-main=1 unpushed=- dirty=1
+unpushed/core main ahead-of-main=2 unpushed=2 dirty=0
+"
+,
+}
+`;
+
+exports[`unpushed.ts a relative root finds each checkout 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"a/core main ahead-of-main=0 unpushed=- dirty=1
+b/core main ahead-of-main=0 unpushed=- dirty=1
+"
+,
+}
+`;
+
+exports[`unpushed.ts the root, a checkout below it, and nested ones with any name 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+". main ahead-of-main=0 unpushed=- dirty=1
+direct main ahead-of-main=0 unpushed=- dirty=2
+direct/.hidden/3/4/5/six main ahead-of-main=0 unpushed=- dirty=1
+"
+,
+}
+`;
+
+exports[`unpushed.ts a linked worktree in a clean checkout 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"session/any any ahead-of-main=0 unpushed=- dirty=1
+"
+,
+}
+`;
+
+exports[`unpushed.ts a folder and a checkout that cannot be read are faults 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"closed FAULT Permission denied
+offline FAULT origin gave no answer to a fetch
+session/empty FAULT git cannot read this checkout
+status FAULT git status failed with exit code 128
+"
+,
+}
+`;
+
+exports[`unpushed.ts a folder and a checkout that cannot be read are faults 2`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"closed FAULT Permission denied
+"
+,
+}
+`;
+
+exports[`unpushed.ts an upstream that is a local branch does not count 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"a task ahead-of-main=1 unpushed=- dirty=0
+"
+,
+}
+`;
+
+exports[`unpushed.ts with names, only checkouts with these names count 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"a/other main ahead-of-main=0 unpushed=- dirty=1
+"
+,
+}
+`;
+
+exports[`unpushed.ts other default branch, lost upstream, no origin, no commit 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"a/core main ahead-of-main=1 unpushed=- dirty=0
+c/core gone ahead-of-main=0 unpushed= dirty=0
+d/core HEAD ahead-of-main= unpushed=- dirty=1
+e/core FAULT git cannot read this checkout
+f/core HEAD ahead-of-main=1 unpushed=- dirty=0
+"
+,
+}
+`;
+
+exports[`unpushed.ts a folder of worktrees with a link and a hidden folder 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+".hidden/core main ahead-of-main=0 unpushed=- dirty=1
+"
+,
+}
+`;

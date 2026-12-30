@@ -1,0 +1,592 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`ledger.ts a file without a command prints the usage 1`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": 
+"Keep the operator's ledger, one row at a time.
+
+usage: ledger.ts <file> init [label]
+       ledger.ts <file> set <handle> [key=value ...]
+       ledger.ts <file> log <text>
+       ledger.ts <file> show
+       ledger.ts <file> stalls
+
+set adds the row if the handle is new, and prints only that row. Keys: id
+(the local_... session id), task, repo, branch, state, pr, at, next, wt (the
+session's worktree path, kept beside the ledger for stalls), log (one log
+line to add). A new state sets at to now (UTC) unless at is given.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
+
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts init with a label 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+
+## Log
+
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"OPERATOR.md
+"
+,
+}
+`;
+
+exports[`ledger.ts init in a new folder prints the short path 1`] = `
+{
+  "code": 0,
+  "files": {
+    "notes/deep/L.md": 
+"# Operator ledger
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+
+## Log
+
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"notes/deep/L.md
+"
+,
+}
+`;
+
+exports[`ledger.ts init refuses a file that exists 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"OPERATOR.md exists
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts a command without a ledger 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"no ledger at OPERATOR.md: run init first
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts a new row, with text that is safe for a cell 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| new | a / b | x y | — | starting | — | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| new | a / b | x y | — | starting | — | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts a new row with a session id 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| new (local_9) | — | — | — | PR open | 12 | <time> | user |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| new (local_9) | — | — | — | PR open | 12 | <time> | user |
+"
+,
+}
+`;
+
+exports[`ledger.ts a new state sets the time 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | DONE | — | <time> | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| fonts (local_1) | the fonts | web/a | fonts | DONE | — | <time> | user |
+"
+,
+}
+`;
+
+exports[`ledger.ts the same state keeps the time 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+"
+,
+}
+`;
+
+exports[`ledger.ts a given time stays 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | DONE | — | noon | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| fonts (local_1) | the fonts | web/a | fonts | DONE | — | noon | user |
+"
+,
+}
+`;
+
+exports[`ledger.ts the last value of a key counts 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_2) | last one | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| fonts (local_2) | last one | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+"
+,
+}
+`;
+
+exports[`ledger.ts a log line and a worktree 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+- <time> menu: two words | bar
+"
+,
+    "worktrees.tsv": 
+"z	/z
+10	/ten
+2	/two	more
+menu	/a/b c
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| menu | short row | — | — | — | — | — | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts log joins its words 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+- <time> one two three
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"- <time> one two three
+"
+,
+}
+`;
+
+exports[`ledger.ts show prints the table 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+"
+,
+}
+`;
+
+exports[`ledger.ts set without a handle is refused 1`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": 
+"Keep the operator's ledger, one row at a time.
+
+usage: ledger.ts <file> init [label]
+       ledger.ts <file> set <handle> [key=value ...]
+       ledger.ts <file> log <text>
+       ledger.ts <file> show
+       ledger.ts <file> stalls
+
+set adds the row if the handle is new, and prints only that row. Keys: id
+(the local_... session id), task, repo, branch, state, pr, at, next, wt (the
+session's worktree path, kept beside the ledger for stalls), log (one log
+line to add). A new state sets at to now (UTC) unless at is given.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
+
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts another command is refused 1`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": 
+"Keep the operator's ledger, one row at a time.
+
+usage: ledger.ts <file> init [label]
+       ledger.ts <file> set <handle> [key=value ...]
+       ledger.ts <file> log <text>
+       ledger.ts <file> show
+       ledger.ts <file> stalls
+
+set adds the row if the handle is new, and prints only that row. Keys: id
+(the local_... session id), task, repo, branch, state, pr, at, next, wt (the
+session's worktree path, kept beside the ledger for stalls), log (one log
+line to add). A new state sets at to now (UTC) unless at is given.
+stalls runs stall.ts on each starting or working session, for 60 seconds at
+most, and prints only the sessions to look at: a last call that waits or a
+session that is idle for over 10 minutes, no worktree path (give wt), no
+transcript, or a check that failed or took too long.
+
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts the key of the handle is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"unknown key in 'session=y'
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts a word without a key is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"unknown key in 'plain'
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts another key is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"unknown key in 'color=red'
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts another state is refused 1`] = `
+{
+  "code": 1,
+  "files": {},
+  "stderr": 
+"unknown state 'lost'. Use one of: starting, working, NEEDS USER, BLOCKED, READY FOR PR, PR open, merged, pushed, DONE, stalled
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`ledger.ts a ledger with other line ends 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# T
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | x | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+- a
+- b
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| menu | x | — | — | — | — | — | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts a handle with a pipe and brackets keeps one row 1`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| a\\|b (new) (—) | one | — | — | starting | — | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| a\\|b (new) (—) | one | — | — | starting | — | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts a handle with a pipe and brackets keeps one row 2`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| a\\|b (new) (local_7\\|8) | one | — | — | starting | — | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+    "worktrees.tsv": 
+"a|b (new)	/w
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| a\\|b (new) (local_7\\|8) | one | — | — | starting | — | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts a handle with a pipe and brackets keeps one row 3`] = `
+{
+  "code": 0,
+  "files": {
+    "OPERATOR.md": 
+"# Operator ledger #22
+
+| Session | Task | Repo | Branch | State | PR | Last report (UTC) | Next |
+|---|---|---|---|---|---|---|---|
+| fonts (local_1) | the fonts | web/a | fonts | working | — | 2026-01-01 10:00 | user |
+| menu | short row | — | — | — | — | — | — |
+| pipes at the ends | r | b | DONE | 4 | x | y | one too many |
+| a\\|b (new) (local_7\\|8) | two | — | — | starting | 3 | <time> | — |
+
+## Log
+
+- 2026-01-01 10:00 fonts: started
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"| a\\|b (new) (local_7\\|8) | two | — | — | starting | 3 | <time> | — |
+"
+,
+}
+`;
+
+exports[`ledger.ts stalls without an active session 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"no stall
+"
+,
+}
+`;
+
+exports[`ledger.ts stalls names only the sessions to look at 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"idle: idle <age>
+waits: PENDING Bash <age>
+broken: the transcript is not readable
+none: no transcript
+nowt: no worktree path
+nopath: no worktree path
+"
+,
+}
+`;

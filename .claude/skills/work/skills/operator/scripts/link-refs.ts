@@ -7,56 +7,21 @@
  *
  * usage: link-refs.ts <repo root> <file>...
  */
-import { readFileSync, writeFileSync } from "node:fs";
-import { linkReferences } from "./lib/markdown-links.ts";
-import { runScript, Stop } from "./lib/stop.ts";
-import { errorName, errorNumber, errorText } from "./lib/system-error.ts";
+import { runMain } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
 
-const USAGE = "usage: link-refs.ts <repo root> <file>...";
+import { linkFile } from '#link-refs'
 
-runScript((args) => {
-  const [root, ...files] = args;
+function main(): void {
+  const [root, ...files] = process.argv.slice(2)
 
-  if (!root || root === "0") {
-    throw new Stop(255, USAGE);
+  if (!root) {
+    usage()
   }
 
-  for (const file of files) {
-    linkFile(file, root);
-  }
-
-  return 0;
-});
-
-function linkFile(file: string, root: string): void {
-  const { text, count } = linkReferences(readBytes(file), file, root);
-
-  if (count === 0) {
-    return;
-  }
-
-  try {
-    writeFileSync(file, text, "latin1");
-  } catch (error) {
-    throw fileFault(file, error);
-  }
-
-  console.log(`${file}: ${count}`);
+  files.forEach(file => linkFile(file, root))
 }
 
-/** Reads a file with one character for each byte. A folder has no text. */
-function readBytes(file: string): string {
-  try {
-    return readFileSync(file, "latin1");
-  } catch (error) {
-    if (errorName(error) === "EISDIR") {
-      return "";
-    }
-
-    throw fileFault(file, error);
-  }
-}
-
-function fileFault(file: string, error: unknown): Stop {
-  return new Stop(errorNumber(error), `${file}: ${errorText(error)}`);
+if (import.meta.main) {
+  await runMain(main)
 }

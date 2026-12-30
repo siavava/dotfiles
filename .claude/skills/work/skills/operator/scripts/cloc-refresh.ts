@@ -6,49 +6,29 @@
  *
  * usage: cloc-refresh.ts <checkout> <name>
  */
-import { closeSync, openSync, writeSync } from "node:fs";
-import { enterFolder, required } from "./lib/arguments.ts";
-import { run } from "./lib/spawn.ts";
-import { runScript } from "./lib/stop.ts";
+import { runMain, terminal } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
 
-const GENERATED = "^(bun\\.lock|package-lock\\.json|yarn\\.lock"
-  + "|pnpm-lock\\.yaml|Cargo\\.lock)$";
+import { writeInventory } from '#cloc'
+import { enterFolder } from '#folder'
 
-runScript((args) => {
-  const checkout = required(args[0], "1", "checkout path");
-  const name = required(args[1], "2", "repo name, as the header prints it");
-  enterFolder(checkout, 1);
+async function main(): Promise<number> {
+  const [checkout, name] = process.argv.slice(2)
 
-  const code = writeInventory(name);
-
-  if (code === 0) {
-    console.log(`wrote ${name}/.cloc`);
+  if (!checkout || !name) {
+    usage()
   }
 
-  return code;
-});
+  enterFolder(checkout)
+  const code = await writeInventory(name)
 
-/** Writes .cloc and returns the exit code of cloc. */
-function writeInventory(name: string): number {
-  const file = openSync(".cloc", "w");
-  writeSync(
-    file,
-    `# ${name} — source inventory\n`
-      + "# Regenerate with: make cloc   (never edit by hand)\n\n",
-  );
+  if (code === 0) {
+    terminal.say(`wrote ${name}/.cloc`)
+  }
 
-  const { code } = run(
-    "cloc",
-    [
-      "--vcs=git",
-      "--quiet",
-      "--hide-rate",
-      `--not-match-f=${GENERATED}`,
-      ".",
-    ],
-    { stdoutTo: file },
-  );
-  closeSync(file);
+  return code
+}
 
-  return code;
+if (import.meta.main) {
+  await runMain(main)
 }

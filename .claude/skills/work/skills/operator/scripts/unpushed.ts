@@ -12,64 +12,33 @@
  * gives a line "<path> FAULT <reason>" and the exit code 1. The search does not
  * enter node_modules or .git. It follows a link only directly below the folder.
  */
-import { basename, relative, resolve } from "node:path";
-import { required } from "./lib/arguments.ts";
-import { runScript } from "./lib/stop.ts";
-import { findCheckouts, isLanded, readCheckout } from "./lib/unpushed.ts";
-import type { Place } from "./lib/unpushed.ts";
+import { relative, resolve } from 'node:path'
 
-runScript((args) => {
-  const root = resolve(required(args[0], "1", "worktrees dir"));
-  const names = args.slice(1);
-  let code = 0;
+import { runMain, terminal } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
 
-  for (const place of findCheckouts(root)) {
-    if (!isWanted(place, names)) {
-      continue;
+import { findCheckouts, isWanted, lineOf } from '#unpushed'
+
+async function main(): Promise<number> {
+  const [folder, ...names] = process.argv.slice(2)
+  const root = resolve(folder || usage())
+  let code = 0
+
+  for (const place of findCheckouts(root).filter(item => isWanted(item, names))) {
+    const line = await lineOf(place)
+
+    if (line !== '') {
+      terminal.say(`${relative(root, place.path) || '.'} ${line}`)
     }
 
-    const line = lineOf(place);
-
-    if (line !== "") {
-      console.log(`${relative(root, place.path) || "."} ${line}`);
-    }
-
-    if (line.startsWith("FAULT")) {
-      code = 1;
+    if (line.startsWith('FAULT')) {
+      code = 1
     }
   }
 
-  return code;
-});
-
-/** A folder that cannot be read can hold a checkout with any name. */
-function isWanted({ path, fault }: Place, names: string[]): boolean {
-  return fault !== undefined
-    || names.length === 0
-    || names.includes(basename(path));
+  return code
 }
 
-/** Says what a checkout has to land or why it is not known, or nothing. */
-function lineOf({ path, fault }: Place): string {
-  if (fault !== undefined) {
-    return `FAULT ${fault}`;
-  }
-
-  try {
-    return landingText(path);
-  } catch (error) {
-    return `FAULT ${error instanceof Error ? error.message : String(error)}`;
-  }
-}
-
-function landingText(path: string): string {
-  const checkout = readCheckout(path);
-
-  if (isLanded(checkout)) {
-    return checkout.fetched ? "" : "FAULT origin gave no answer to a fetch";
-  }
-
-  const { branch, ahead, unpushed, dirty } = checkout;
-
-  return `${branch} ahead-of-main=${ahead} unpushed=${unpushed} dirty=${dirty}`;
+if (import.meta.main) {
+  await runMain(main)
 }

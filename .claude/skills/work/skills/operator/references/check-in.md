@@ -10,14 +10,14 @@
 3. Write the squash body to `<n>.body` in `MSG_DIR`: one short paragraph, no
    list. `<n>.subject` replaces a title too long for 72 characters with its
    ` (#N)`.
-4. Run `scripts/merge-train.ts <n>…` in the background with `REPO`, `MSG_DIR` and
-   `MIN_CHECKS` (the number of CI checks a full run shows on that repo). Write
-   each number as a plain whole number (`WAIT_SECONDS=2700`, not `45*60`). The
-   last line of stdout is `train done`, or has `STOP:` with the reason. A `STOP`
-   has an exit code that is not 0. An absent variable, no PR number, a closed
-   PR and a failed `gh` call also give a `STOP`. If a `gh` call failed, read its
-   error on stderr, correct the cause and run the train again. A PR that is
-   already merged does not stop it.
+4. Run `scripts/merge-train.ts <n>…` in the background with `REPO`, `MSG_DIR`
+   and `MIN_CHECKS` (the number of CI checks a full run shows on that repo;
+   checks with the same name count once). Write each number as a plain number
+   (`WAIT_SECONDS=2700`, not `45*60`). The last line of stdout is `train done`,
+   or has `STOP:` with the reason. A `STOP` has an exit code that is not 0. An
+   absent variable, no PR number, a closed PR and a failed `gh` call also give a
+   `STOP`. If a `gh` call failed, read its error on stderr, correct the cause
+   and run the train again. A PR that is already merged does not stop it.
 5. On a red CI check, read the log. Fix a few lines yourself, in a signed
    commit, or send the PR back to the sub-session with the log. Rerun a flake
    once, and say so.

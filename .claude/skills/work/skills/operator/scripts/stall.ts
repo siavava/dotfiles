@@ -6,13 +6,16 @@
  *
  * usage: stall.ts <session worktree path>
  */
-import { required } from "./lib/arguments.ts";
-import { runScript } from "./lib/stop.ts";
-import { stallReport } from "./lib/transcript.ts";
+import { runMain, terminal } from '@skills/common/output'
+import { usage } from '@skills/common/usage'
 
-runScript((args) => {
-  const worktree = required(args[0], "1", "session worktree path");
-  console.log(stallReport(worktree));
+import { stallReport } from '#stall'
 
-  return 0;
-});
+function main(): void {
+  const [worktree] = process.argv.slice(2)
+  terminal.say(stallReport(worktree || usage()))
+}
+
+if (import.meta.main) {
+  await runMain(main)
+}

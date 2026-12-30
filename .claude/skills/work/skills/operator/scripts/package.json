@@ -2,6 +2,30 @@
   "name": "operator-scripts",
   "private": true,
   "type": "module",
+  "exports": {
+    "./check-branch": "./src/check-branch/index.ts",
+    "./cloc": "./src/cloc/index.ts",
+    "./files-block": "./src/files-block/index.ts",
+    "./folder": "./src/folder/index.ts",
+    "./ledger": "./src/ledger/index.ts",
+    "./link-refs": "./src/link-refs/index.ts",
+    "./merge-train": "./src/merge-train/index.ts",
+    "./paths": "./src/paths/index.ts",
+    "./stall": "./src/stall/index.ts",
+    "./unpushed": "./src/unpushed/index.ts"
+  },
+  "imports": {
+    "#check-branch": "./src/check-branch/index.ts",
+    "#cloc": "./src/cloc/index.ts",
+    "#files-block": "./src/files-block/index.ts",
+    "#folder": "./src/folder/index.ts",
+    "#ledger": "./src/ledger/index.ts",
+    "#link-refs": "./src/link-refs/index.ts",
+    "#merge-train": "./src/merge-train/index.ts",
+    "#paths": "./src/paths/index.ts",
+    "#stall": "./src/stall/index.ts",
+    "#unpushed": "./src/unpushed/index.ts"
+  },
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit -p ."

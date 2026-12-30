@@ -4,14 +4,18 @@
  *
  * usage: git diff --name-status origin/main...HEAD | files-block.ts
  */
-import { readFileSync } from "node:fs";
-import { filesBlock } from "./lib/files-block.ts";
-import { runScript } from "./lib/stop.ts";
+import { readFileSync } from 'node:fs'
 
-runScript(() => {
+import { runMain, writeBytes } from '@skills/common/output'
+
+import { filesBlock } from '#files-block'
+
+function main(): void {
   // latin1 keeps each byte of a file name.
-  const status = readFileSync(0, "latin1");
-  process.stdout.write(Buffer.from(filesBlock(status), "latin1"));
+  const status = readFileSync(0, 'latin1')
+  writeBytes(Buffer.from(filesBlock(status), 'latin1'))
+}
 
-  return 0;
-});
+if (import.meta.main) {
+  await runMain(main)
+}

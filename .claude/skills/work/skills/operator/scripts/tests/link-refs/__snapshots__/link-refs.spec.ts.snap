@@ -1,0 +1,274 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`link-refs.ts two files, from the folder above the root 1`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/ref.md": 
+"Read [\`evals.md\`](evals.md) and [\`evals.md\`](evals.md), not [\`evals.md\`](x) or
+\`evals.md\`](x), \`none.md\`, [\`design/cli/README.md\`](cli/README.md), \`design/none.md\`,
+[\`cli/README.md\`](cli/README.md), \`./evals.md\`, \`../up.md\`, [\`cli/../evals.md\`](cli/../evals.md),
+\`folder.md\`, [\`cli//README.md\`](cli/README.md), [\`cli/./README.md\`](cli/README.md), [\`design/evals.md\`](evals.md),
+\`[\`evals.md\`](evals.md)\`, [\`evals.md\`](evals.md)[\`evals.md\`](evals.md), [\`evals.md\`], ([\`evals.md\`](evals.md))[x].
+  \`\`\`ts
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md) is outside: any fence mark changes the state
+\`\`\`
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md)
+"
+,
+    "repo/sub/deep/ref.md": 
+"Read [\`evals.md\`](evals.md) and [\`evals.md\`](evals.md), not [\`evals.md\`](x) or
+\`evals.md\`](x), \`none.md\`, [\`design/cli/README.md\`](../../cli/README.md), \`design/none.md\`,
+\`cli/README.md\`, \`./evals.md\`, \`../up.md\`, \`cli/../evals.md\`,
+\`folder.md\`, \`cli//README.md\`, \`cli/./README.md\`, [\`design/evals.md\`](../../evals.md),
+\`[\`evals.md\`](evals.md)\`, [\`evals.md\`](evals.md)[\`evals.md\`](evals.md), [\`evals.md\`], ([\`evals.md\`](evals.md))[x].
+  \`\`\`ts
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md) is outside: any fence mark changes the state
+\`\`\`
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md)
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"repo/ref.md: 14
+repo/sub/deep/ref.md: 10
+"
+,
+}
+`;
+
+exports[`link-refs.ts a root above the working folder 1`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/sub/deep/ref.md": 
+"Read [\`evals.md\`](evals.md) and [\`evals.md\`](evals.md), not [\`evals.md\`](x) or
+\`evals.md\`](x), \`none.md\`, [\`design/cli/README.md\`](../../cli/README.md), \`design/none.md\`,
+\`cli/README.md\`, \`./evals.md\`, \`../up.md\`, \`cli/../evals.md\`,
+\`folder.md\`, \`cli//README.md\`, \`cli/./README.md\`, [\`design/evals.md\`](../../evals.md),
+\`[\`evals.md\`](evals.md)\`, [\`evals.md\`](evals.md)[\`evals.md\`](evals.md), [\`evals.md\`], ([\`evals.md\`](evals.md))[x].
+  \`\`\`ts
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md) is outside: any fence mark changes the state
+\`\`\`
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md)
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"../deep/ref.md: 10
+"
+,
+}
+`;
+
+exports[`link-refs.ts absolute paths 1`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/ref.md": 
+"Read [\`evals.md\`](evals.md) and [\`evals.md\`](evals.md), not [\`evals.md\`](x) or
+\`evals.md\`](x), \`none.md\`, [\`design/cli/README.md\`](cli/README.md), \`design/none.md\`,
+[\`cli/README.md\`](cli/README.md), \`./evals.md\`, \`../up.md\`, [\`cli/../evals.md\`](cli/../evals.md),
+\`folder.md\`, [\`cli//README.md\`](cli/README.md), [\`cli/./README.md\`](cli/README.md), [\`design/evals.md\`](evals.md),
+\`[\`evals.md\`](evals.md)\`, [\`evals.md\`](evals.md)[\`evals.md\`](evals.md), [\`evals.md\`], ([\`evals.md\`](evals.md))[x].
+  \`\`\`ts
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md) is outside: any fence mark changes the state
+\`\`\`
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md)
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"<root>/case/repo/sub/../ref.md: 14
+"
+,
+}
+`;
+
+exports[`link-refs.ts file names and text that are not ASCII 1`] = `
+{
+  "code": 0,
+  "files": {
+    "sub/ref.md": 
+"Read \`evals.md\` and \`evals.md\`, not [\`evals.md\`](x) or
+\`evals.md\`](x), \`none.md\`, [\`design/cli/README.md\`](../café/cli/README.md), \`design/none.md\`,
+\`cli/README.md\`, \`./evals.md\`, \`../up.md\`, \`cli/../evals.md\`,
+\`folder.md\`, \`cli//README.md\`, \`cli/./README.md\`, [\`design/evals.md\`](../café/evals.md),
+\`\`evals.md\`\`, \`evals.md\`\`evals.md\`, [\`evals.md\`], (\`evals.md\`)[x].
+  \`\`\`ts
+\`evals.md\`
+~~~
+\`evals.md\` is outside: any fence mark changes the state
+\`\`\`
+\`evals.md\`
+~~~
+\`evals.md\`
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"sub/ref.md: 2
+"
+,
+}
+`;
+
+exports[`link-refs.ts file names and text that are not ASCII 2`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/ref.md": 
+"<not UTF-8>é [\`evals.md\`](evals.md) ÿ
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"repo/ref.md: 1
+"
+,
+}
+`;
+
+exports[`link-refs.ts CRLF, no newline at the end 1`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/ref.md": 
+"\`\`\`<U+000D>
+\`evals.md\`<U+000D>
+\`\`\`<U+000D>
+[\`evals.md\`](evals.md)"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"repo/ref.md: 1
+"
+,
+}
+`;
+
+exports[`link-refs.ts no reference 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": "",
+}
+`;
+
+exports[`link-refs.ts a no-break space before a fence 1`] = `
+{
+  "code": 0,
+  "files": {
+    "repo/ref.md": 
+"<U+00A0>\`\`\`
+[\`evals.md\`](evals.md)
+"
+,
+  },
+  "stderr": "",
+  "stdout": 
+"repo/ref.md: 1
+"
+,
+}
+`;
+
+exports[`link-refs.ts a folder, and no arguments 1`] = `
+{
+  "code": 0,
+  "files": {},
+  "stderr": "",
+  "stdout": "",
+}
+`;
+
+exports[`link-refs.ts a folder, and no arguments 2`] = `
+{
+  "code": 2,
+  "files": {},
+  "stderr": "",
+  "stdout": 
+"# usage: link-refs.ts <repo root> <file>...
+"
+,
+}
+`;
+
+exports[`link-refs.ts an absent file stops after the files before it 1`] = `
+{
+  "code": 2,
+  "files": {
+    "repo/ref.md": 
+"Read [\`evals.md\`](evals.md) and [\`evals.md\`](evals.md), not [\`evals.md\`](x) or
+\`evals.md\`](x), \`none.md\`, [\`design/cli/README.md\`](cli/README.md), \`design/none.md\`,
+[\`cli/README.md\`](cli/README.md), \`./evals.md\`, \`../up.md\`, [\`cli/../evals.md\`](cli/../evals.md),
+\`folder.md\`, [\`cli//README.md\`](cli/README.md), [\`cli/./README.md\`](cli/README.md), [\`design/evals.md\`](evals.md),
+\`[\`evals.md\`](evals.md)\`, [\`evals.md\`](evals.md)[\`evals.md\`](evals.md), [\`evals.md\`], ([\`evals.md\`](evals.md))[x].
+  \`\`\`ts
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md) is outside: any fence mark changes the state
+\`\`\`
+\`evals.md\`
+~~~
+[\`evals.md\`](evals.md)
+"
+,
+  },
+  "stderr": 
+"none.md: No such file or directory
+"
+,
+  "stdout": 
+"repo/ref.md: 14
+"
+,
+}
+`;
+
+exports[`link-refs.ts a file without write permission 1`] = `
+{
+  "code": 13,
+  "files": {},
+  "stderr": 
+"repo/ref.md: Permission denied
+"
+,
+  "stdout": "",
+}
+`;
+
+exports[`link-refs.ts a file without read permission 1`] = `
+{
+  "code": 13,
+  "files": {},
+  "stderr": 
+"repo/ref.md: Permission denied
+"
+,
+  "stdout": "",
+}
+`;
