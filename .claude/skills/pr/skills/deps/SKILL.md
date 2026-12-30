@@ -61,8 +61,9 @@ gh pr list --author app/dependabot --json number,title,headRefName,mergeable,sta
   --jq '.[] | "\(.number)\t\(.headRefName)\t\(.mergeable)\n  \(.title)\n  checks: \([.statusCheckRollup[] | "\(.name // .context)=\(.conclusion // .state)"] | join(", "))"'
 ```
 
-Green means that every required check (section 1) is `SUCCESS`. Order: grouped
-PRs, then single-package PRs, then red PRs.
+Green means that the newest result of every required check (section 1) is
+`SUCCESS`, `SKIPPED` or `NEUTRAL`. Order: grouped PRs, then single-package PRs,
+then red PRs.
 
 ## 3. Merge the green PRs
 
@@ -76,11 +77,32 @@ background (about five minutes per PR):
   "13|(deps): bump 12 minor and patch dependencies" "12|(deps): bump spago to 1.0.5" …
 ```
 
-The script needs `bun` 1.4 or later. `-c` lists the required checks. `-t` is the
-squash body: omit it for none. The script requests the rebases. It stops with exit 2 at a red PR, and with exit 3
-at a PR that did not merge. Read its output, and do not poll GitHub. An
+The script needs `bun` 1.4 or later. `-c` lists the required checks: copy each
+name exactly. `-t` is the squash body: omit it for none. The script requests the
+rebases and skips a PR that is merged already. It stops at the first PR that it
+cannot merge:
+
+| Exit code | Meaning |
+| :--- | :--- |
+| 0 | All PRs are merged. |
+| 1 | The arguments or `POLL_SECONDS` are wrong. No PR was changed. |
+| 2 | A required check is red. |
+| 3 | Any other stop. The last line gives the reason. |
+
+Exit 3 comes after a closed PR, a conflict that stays, three refused merges, a
+failed `gh` call, or the last try.
+
+The script asks GitHub every 20 seconds (`POLL_SECONDS`), at most 180 times for
+each PR. So exit 3 can come after one hour for one PR. A conflict that stays
+after a rebase request stops the script after 45 tries (15 minutes).
+
+Read the script's output, and do not poll GitHub. During a wait, a line each
+minute gives the state of the required checks. `NOT FOUND` for more than a few
+minutes means that the name in `-c` is wrong or the check did not start. An
 `in_progress` run in `gh run list --event dynamic` means that Dependabot is
 rebasing.
+
+After a stop, correct the cause and run the same command again.
 
 To merge by hand, comment `@dependabot rebase` on a `CONFLICTING` PR, and merge
 with `gh pr merge N --squash --subject "…" --body "…"`. Without `--body`, GitHub

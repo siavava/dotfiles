@@ -37,7 +37,7 @@ interface Outcome {
   calls: string;
 }
 
-function run(args: string[], answers: Answers): Outcome {
+function run(args: string[], answers: Answers, poll = "0"): Outcome {
   rmSync(gh, { recursive: true, force: true });
   mkdirSync(gh);
   writeFileSync(join(gh, "calls"), "");
@@ -49,7 +49,7 @@ function run(args: string[], answers: Answers): Outcome {
       ...process.env,
       PATH: `${bin}:${process.env.PATH}`,
       FAKE_GH: gh,
-      POLL_SECONDS: "0",
+      POLL_SECONDS: poll,
     },
     encoding: "utf8",
     input: "",
@@ -86,7 +86,16 @@ function pull(
   checks: object[],
   headRefOid = HEAD,
 ): Answer {
-  return { json: { mergeable, headRefOid, statusCheckRollup: checks } };
+  const json = { state: "OPEN", mergeable, headRefOid };
+
+  return { json: { ...json, statusCheckRollup: checks } };
+}
+
+/** A pull request that is not open any more. */
+function ended(state: string, mergeable = "UNKNOWN"): Answer {
+  const json = { state, mergeable, headRefOid: HEAD };
+
+  return { json: { ...json, statusCheckRollup: [] } };
 }
 
 const GREEN = pull("MERGEABLE", [
@@ -97,7 +106,7 @@ const GREEN = pull("MERGEABLE", [
 const WAITS = pull("MERGEABLE", [{ name: "check", conclusion: null }]);
 const CONFLICT = pull("CONFLICTING", []);
 const UNKNOWN = pull("UNKNOWN", []);
-const VIEW = "--json mergeable,headRefOid,statusCheckRollup";
+const VIEW = "--json state,mergeable,headRefOid,statusCheckRollup";
 
 /** The answers for one pull request, which merges in the end. */
 function merges(number: string, ...states: Answer[]): Answers {
@@ -129,7 +138,7 @@ describe("merge-loop.ts", () => {
 
   test("polls, and asks for one rebase for each head", () => {
     const moved = pull("CONFLICTING", [], "fedcba9876543210");
-    const states = [UNKNOWN, CONFLICT, CONFLICT, moved, { code: 1 }, WAITS];
+    const states = [UNKNOWN, CONFLICT, CONFLICT, moved, WAITS];
     const now = check(["-ccheck", "1|a"], merges("1", ...states, GREEN));
     expect(now.code).toBe(0);
     expect(now.stdout.match(/asking dependabot/g)?.length).toBe(2);
@@ -137,12 +146,56 @@ describe("merge-loop.ts", () => {
   });
 
   test.each([
-    ["FAILURE", "check"],
-    ["SUCCESS", "error-pages"],
-  ])("%s of %s is red", (conclusion, name) => {
-    const red = pull("MERGEABLE", [{ name, conclusion }]);
-    const now = check(["-c", name, "1|a", "2|b"], merges("1", red));
+    ["FAILURE", "MERGEABLE"],
+    ["TIMED_OUT", "UNKNOWN"],
+    ["FAILURE", "CONFLICTING"],
+  ])("a check with %s stops a %s pull request", (conclusion, mergeable) => {
+    const red = pull(mergeable, [{ name: "check", conclusion }]);
+    const now = check(["1|a", "2|b"], merges("1", red));
     expect(now.code).toBe(2);
+  });
+
+  test("the name of a check does not make it red", () => {
+    const passed = pull("MERGEABLE", [
+      { name: "error-pages", conclusion: "SUCCESS" },
+    ]);
+    const now = check(["-c", "error-pages", "1|a"], merges("1", passed));
+    expect(now.code).toBe(0);
+  });
+
+  test("a merged pull request is skipped, and a closed one stops", () => {
+    const answers = {
+      ...merges("1", ended("MERGED", "MERGEABLE")),
+      ...merges("2", ended("CLOSED")),
+    };
+    const now = check(["1|a", "2|b", "3|c"], answers);
+    expect(now.code).toBe(3);
+    expect(now.calls).not.toContain('"merge"');
+  });
+
+  test("a conflict that stays after the time for a rebase", () => {
+    const now = check(["1|a"], merges("1", CONFLICT));
+    expect(now.code).toBe(3);
+    expect(now.calls.split("\n").length - 1).toBe(47);
+  }, 60_000);
+
+  test.each([
+    ["pr view 1", { code: 4, stderr: "sign in\n" }],
+    ["pr view 1", { text: "<html>" }],
+    ["pr comment 1", { code: 1 }],
+  ])("a fault of gh %s stops: %j", (command, answer) => {
+    const answers: Answers = { [command]: [answer] };
+    const view = { [`pr view 1 ${VIEW}`]: [CONFLICT] };
+    const now = check(
+      ["1|a"],
+      command === "pr view 1" ? answers : { ...answers, ...view },
+    );
+    expect(now.code).toBe(3);
+  });
+
+  test("a wrong POLL_SECONDS ends with exit code 1", () => {
+    const now = run(["1|a"], merges("1", GREEN), "x");
+    expect([now.code, now.calls]).toEqual([1, ""]);
   });
 
   test("tries again after gh refuses a merge", () => {
@@ -150,6 +203,13 @@ describe("merge-loop.ts", () => {
     answers["pr merge 1"] = [{ code: 1, stderr: "no\n" }, {}];
     const now = check(["1|a"], answers);
     expect([now.code, now.stderr]).toEqual([0, "no\n"]);
+  });
+
+  test("stops after gh refuses three merges", () => {
+    const answers = merges("1", GREEN);
+    answers["pr merge 1"] = [{ code: 1, stderr: "no\n" }];
+    const now = check(["1|a"], answers);
+    expect([now.code, now.stderr]).toEqual([3, "no\nno\nno\n"]);
   });
 
   test("a merge that GitHub does not show", () => {
@@ -160,11 +220,20 @@ describe("merge-loop.ts", () => {
     expect(now.stdout).toEndWith("PR 1 not merged; stopping\n");
   });
 
-  test("two results for one check, up to the last of 180 tries", () => {
+  test("two green results for one check are green", () => {
     const passed = { name: "check", conclusion: "SUCCESS" };
-    const answers = merges("1", pull("MERGEABLE", [passed, passed]));
-    const now = check(["1|a"], answers);
-    expect(now.calls.split("\n").length - 1).toBe(181);
-    expect([now.code, now.stdout]).toEqual([0, "<time> all merged\n"]);
+    const now = check(
+      ["1|a"],
+      merges("1", pull("MERGEABLE", [passed, passed])),
+    );
+    expect(now.code).toBe(0);
+    expect(now.calls).toContain('"merge"');
+  });
+
+  test("a check that never appears, up to the last of 180 tries", () => {
+    const now = check(["-c", "chekc", "1|a"], merges("1", GREEN));
+    expect(now.calls.split("\n").length - 1).toBe(180);
+    expect(now.code).toBe(3);
+    expect(now.stdout).toContain("chekc=NOT FOUND");
   }, 120_000);
 });
