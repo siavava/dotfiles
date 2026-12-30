@@ -1,0 +1,253 @@
+{
+  "no project": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: <root>/notes/swarm.json: no field \"project\"",""]
+    }
+  ],
+  "no repos": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: <root>/notes/swarm.json: no repository in \"repos\"",""]
+    }
+  ],
+  "empty repos": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: <root>/notes/swarm.json: no repository in \"repos\"",""]
+    }
+  ],
+  "title 0": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"title_max\" is over 72",""]
+    }
+  ],
+  "a relative path": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"scopes\" is not an absolute path below a folder",""]
+    }
+  ],
+  "a folder of the root": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"scratch\" is not an absolute path below a folder",""]
+    }
+  ],
+  "an end slash": [
+    {
+      "args": ["check"],
+      "code": 0,
+      "stdout": ["1 repositories, 0 faults",""],
+      "stderr": []
+    }
+  ],
+  "a home path": [
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": ["\"packages\": <root>/home/no-such-file.json does not exist","1 repositories, 1 faults",""],
+      "stderr": []
+    }
+  ],
+  "an unknown user": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"packages\" is not an absolute path below a folder",""]
+    }
+  ],
+  "a link above the clone": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"scratch\" holds <root>/home",""]
+    }
+  ],
+  "another case above the clone": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"scratch\" holds <root>/home",""]
+    }
+  ],
+  "a circle of links": [
+    {
+      "args": ["check"],
+      "code": 0,
+      "stdout": ["1 repositories, 0 faults",""],
+      "stderr": []
+    }
+  ],
+  "other transcripts": [
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": ["\"transcripts\" does not end with /subagents/workflows","1 repositories, 1 faults",""],
+      "stderr": []
+    }
+  ],
+  "the root as session": [
+    {
+      "args": ["check"],
+      "code": 0,
+      "stdout": ["1 repositories, 0 faults",""],
+      "stderr": []
+    }
+  ],
+  "no clone": [
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": ["\"api\": <root>/none is not a git checkout","1 repositories, 1 faults",""],
+      "stderr": []
+    }
+  ],
+  "repo fields": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: repository \"api\" has no ci_wait_minutes, gates",""]
+    }
+  ],
+  "repo name": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: the repository name \"a b\" has a character that is not safe",""]
+    }
+  ],
+  "push word": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"api\": push is \"ask\" or \"yes\", and merge is \"ask\" or \"green\"",""]
+    }
+  ],
+  "merge word": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"api\": push is \"ask\" or \"yes\", and merge is \"ask\" or \"green\"",""]
+    }
+  ],
+  "checks as text": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: \"api\": min_checks is not 1 or more, and no_ci is not true",""]
+    }
+  ],
+  "no ci": [
+    {
+      "args": ["check"],
+      "code": 0,
+      "stdout": ["1 repositories, 0 faults",""],
+      "stderr": []
+    }
+  ],
+  "a password in the gates": [
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": [
+        "\"api.gates\" holds an address with a password. Name the variable",
+        "1 repositories, 1 faults",
+        ""
+      ],
+      "stderr": []
+    }
+  ],
+  "a file with a comma at the end": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/swarm.json: Expecting property name enclosed in double quotes: line 3 column 1 (char 12)",
+        ""
+      ]
+    }
+  ],
+  "a file with a byte order mark": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/swarm.json: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+        ""
+      ]
+    }
+  ],
+  "the transcripts of a session": [
+    {
+      "args": ["check"],
+      "code": 0,
+      "stdout": ["1 repositories, 0 faults",""],
+      "stderr": []
+    },
+    {
+      "args": ["check"],
+      "code": 0,
+      "stdout": ["1 repositories, 0 faults",""],
+      "stderr": []
+    },
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": ["\"transcripts\" does not end with /subagents/workflows","1 repositories, 1 faults",""],
+      "stderr": []
+    },
+    {
+      "args": ["check"],
+      "code": 1,
+      "stdout": ["\"transcripts\" does not end with /subagents/workflows","1 repositories, 1 faults",""],
+      "stderr": []
+    }
+  ],
+  "no file, a folder and another command": [
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/it's no file: [Errno 2] No such file or directory: \"<root>/it's no file\"",
+        ""
+      ]
+    },
+    {
+      "args": ["check"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: <root>: [Errno 21] Is a directory: '<root>'",""]
+    },
+    {
+      "args": ["other"],
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: usage: config.ts check",""]
+    }
+  ]
+}

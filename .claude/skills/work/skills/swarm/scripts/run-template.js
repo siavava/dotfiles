@@ -9,7 +9,7 @@ export const meta = {
   ],
 }
 
-// make-run.py writes this block from swarm.json and packages.json. A run keeps
+// make-run.ts writes this block from swarm.json and packages.json. A run keeps
 // a copy, so a later change reaches only the next run.
 // CONFIG:BEGIN
 const CONFIG = {
@@ -196,7 +196,7 @@ function scratch(p) {
   return `${CONFIG.scratch}/work/${p.slug}`
 }
 
-// The first line of a brief. agents.py reads a first word "Continue" as a brief
+// The first line of a brief. agents.ts reads a first word "Continue" as a brief
 // that holds no findings.
 function opening(task, p) {
   return `${task} package ${p.id} of the ${CONFIG.project} build-out.`
@@ -267,8 +267,8 @@ Scratch files go to ${scratch(p)} (mkdir -p). Never run a script from the scratc
 folder of another package. ${prepare}
 
 Other work. This command prints the other packages in work with their files:
-SWARM_CONFIG='${CONFIG.configFile}' python3 -B '${CONFIG.tools}/plan.py' open
-Of plan.py, run only 'open', and never record a state. Run it when you start and
+SWARM_CONFIG='${CONFIG.configFile}' '${CONFIG.tools}/plan.ts' open
+Of plan.ts, run only 'open', and never record a state. Run it when you start and
 before you edit a file outside your owned files. When a step needs a file of
 another package, make the smallest edit and name it in the report.
 
@@ -509,7 +509,7 @@ Report the cause, the fix and the new head.`
 }
 
 // The slots limit the builds that load the machine. The limit is for this run:
-// make-run.py divides the slots between runs.
+// make-run.ts divides the slots between runs.
 function makeLimiter(slots) {
   let active = 0
   const queue = []

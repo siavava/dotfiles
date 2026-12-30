@@ -4,15 +4,15 @@
 | --- | --- |
 | A builder stopped (`stopped: scope`) | answer in the scope file, then start `<id>:build` |
 | A closer ended, and its PR is red or in conflict | start `<id>:close` |
-| A package waits and nothing moves | run `plan.py audit`: a delivery may have no record |
+| A package waits and nothing moves | run `plan.ts audit`: a delivery may have no record |
 
 ## A workflow agent ended with no result
 
 1. Look at the branch, the worktree and the PR.
-2. If `agents.py on <slug>` still names the dead agent, run
-   `agents.py ended <wf_ id> --agent "<label>"`.
-3. Run `make-run.py run.js <id>:<stage>`, start it, and record it with
-   `plan.py launched`:
+2. If `agents.ts on <slug>` still names the dead agent, run
+   `agents.ts ended <wf_ id> --agent "<label>"`.
+3. Run `make-run.ts run.js <id>:<stage>`, start it, and record it with
+   `plan.ts launched`:
 
 | The work that is done | Stage |
 | --- | --- |
@@ -20,7 +20,7 @@
 | the scope, with no review or a lost review | `review` |
 | the two reviews | `close` |
 
-If `make-run.py` finds no brief for `close`, use `review`, or `--no-brief` to
+If `make-run.ts` finds no brief for `close`, use `review`, or `--no-brief` to
 let the closer do both reviews.
 
 Instead of a new run, you can continue the same script with the Workflow tool's
@@ -30,7 +30,7 @@ Instead of a new run, you can continue the same script with the Workflow tool's
 
 1. Start nothing new, and stop the runs. Then find their processes in `ps` by
    the worktree and scratch paths, and stop each one by its id.
-2. Run `agents.py ended <wf_ id> --stopped` for each stopped run.
+2. Run `agents.ts ended <wf_ id> --stopped` for each stopped run.
 3. Write into the ledger, for each worktree: the branch, the last commit, the
    number of uncommitted files and the stage.
 4. On restart, put the packages at the close stage first.
@@ -40,17 +40,17 @@ Do not guess when a limit ends.
 ## Continue in a new session
 
 1. Check in `ps` that no process of the old session works in a worktree.
-2. Run `agents.py ended <wf_ id> --stopped` for each line of `<state>/runs.txt`.
+2. Run `agents.ts ended <wf_ id> --stopped` for each line of `<state>/runs.txt`.
    Until then nothing can merge.
-3. If `transcripts` is not `auto`, set the new path. Run `config.py check`.
+3. If `transcripts` is not `auto`, set the new path. Run `config.ts check`.
 4. Read each open worktree and start its package again with a stage.
 
-If `plan.py` says that the state is lost, run `plan.py restore`, then
-`plan.py audit`.
+If `plan.ts` says that the state is lost, run `plan.ts restore`, then
+`plan.ts audit`.
 
 ## CI does not start a job
 
-`pr.sh ci` shows a job that failed with no step: GitHub did not start it,
+`pr.ts ci` shows a job that failed with no step: GitHub did not start it,
 usually for a billing or spending limit that only the user can correct.
 
 1. Tell the user in the first minutes, with the time of the first such job and
@@ -67,7 +67,7 @@ usually for a billing or spending limit that only the user can correct.
    RESULT: ALL PASS
    ```
 
-   Then merge with `land.sh --local --word "<the user's words>" ...`.
+   Then merge with `land.ts --local --word "<the user's words>" ...`.
 5. When jobs start again, rerun them only on heads that will merge as they are.
    Read one full run on the base branch before you trust the local merges.
 
@@ -82,7 +82,7 @@ usually for a billing or spending limit that only the user can correct.
 
 ## A closer that does not end
 
-Read its last command in `agents.py now`.
+Read its last command in `agents.ts now`.
 
 - A long local suite: wait for the end of that command.
 - The same gate again after each merge: its brief is old. The branch can be
@@ -94,10 +94,10 @@ Read its last command in `agents.py now`.
 
 Keep the build output in the worktree, never in a shared folder. To free space:
 
-1. Run `worktree.sh later`, then `du -sh <worktrees>/* | sort -h`.
-2. Remove the build folder of a worktree where `agents.py on <slug>` ends with 1
+1. Run `worktree.ts later`, then `du -sh <worktrees>/* | sort -h`.
+2. Remove the build folder of a worktree where `agents.ts on <slug>` ends with 1
    (no agent).
-3. Run `worktree.sh trash 0`. It empties the trash now, not after one day.
+3. Run `worktree.ts trash 0`. It empties the trash now, not after one day.
 4. Leave a container volume of unknown origin. Report its size and the command
    to the user.
 

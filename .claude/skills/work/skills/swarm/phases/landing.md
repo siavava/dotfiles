@@ -2,24 +2,24 @@
 
 ## Merge
 
-1. Run `pr.sh watch` in the background.
-2. Give the output file of `pr.sh watch` to `pr.sh ready`, or one PR to
-   `pr.sh facts`. Then do the merge check.
-3. Run `land.sh <repo> <n> <slug> <head> "<note>" <id> ...` with the full hash
+1. Run `pr.ts watch` in the background.
+2. Give the output file of `pr.ts watch` to `pr.ts ready`, or one PR to
+   `pr.ts facts`. Then do the merge check.
+3. Run `land.ts <repo> <n> <slug> <head> "<note>" <id> ...` with the full hash
    that you read and each package that the PR delivers. Give the call 10
    minutes. With `"merge": "ask"`, add `--word "<the user's words>"`.
 4. A branch behind its base may merge. Then read the run on the base branch
    before the next group of merges.
-5. Run `worktree.sh later` after each group.
+5. Run `worktree.ts later` after each group.
 
-If `land.sh` stops after the merge, call it again as `land.sh --after` with the
+If `land.ts` stops after the merge, call it again as `land.ts --after` with the
 same arguments.
 
 ## The merge check
 
 `!!` starts a fault that blocks the merge. `??` starts a text that can be a
 request to wait. If you read the text and it is not such a request, give
-`land.sh` the option `--not-a-wait "<why>"`. Check the title, body and pictures
+`land.ts` the option `--not-a-wait "<why>"`. Check the title, body and pictures
 against the `pr:rules` skill, then read:
 
 1. **Title:** true for the diff, with a concrete verb. Correct it with
@@ -55,7 +55,7 @@ interface and its callers, or in a list that a test compares. A merge with no
 conflict is not a proof.
 
 1. Order: the critical path first, then the smaller change.
-2. Run `join.sh prove <repo> join-<name> <branch> ...`. On a conflict, resolve
+2. Run `join.ts prove <repo> join-<name> <branch> ...`. On a conflict, resolve
    it in the join worktree, keep the intent of both sides, commit, and run the
    same line again.
 3. Run it again with `-- <command>`: the compiler, the linter and the tests of
@@ -63,9 +63,9 @@ conflict is not a proof.
 4. Merge the first branch.
 5. Merge the base into the second branch, and make its files the same as in the
    join worktree.
-6. After the last merge, run `join.sh same <repo> join-<name>`. If the base also
+6. After the last merge, run `join.ts same <repo> join-<name>`. If the base also
    took other commits, compare only the files of the branches.
-7. Run `worktree.sh clear <repo> join-<name> join <last commit of the join>`.
+7. Run `worktree.ts clear <repo> join-<name> join <last commit of the join>`.
 
 When a branch leaves the group, take a new join name.
 
@@ -78,14 +78,14 @@ Stack a package only when it waits for one open PR and nothing else. A stack has
 two levels at most.
 
 ```bash
-worktree.sh make <repo>:<upper slug>:<lower slug>
-make-run.py --stacked run.js <upper id>
+worktree.ts make <repo>:<upper slug>:<lower slug>
+make-run.ts --stacked run.js <upper id>
 ```
 
 1. Name the lower branch and its PR in the scope file of the upper package. The
    closer stops before the push.
 2. After the squash merge of the lower branch, run
-   `join.sh squash <repo> <slug> <last lower head> <squash>`. The last head is
+   `join.ts squash <repo> <slug> <last lower head> <squash>`. The last head is
    at `refs/keep/<lower slug>`. On a conflict, resolve it, commit and run the
    same line again.
 3. Run `git diff --stat origin/<base> HEAD`. It must show no file of the lower
@@ -107,25 +107,25 @@ you merge the change that sets the order. The order also binds the deploy.
 
 ## Records
 
-`land.sh` logs each merge. Add by hand only decisions, follow-ups and deploy
+`land.ts` logs each merge. Add by hand only decisions, follow-ups and deploy
 orders, with the time from `date -u`.
 
-After you check a delivery that `plan.py audit` names, run
-`plan.py done <repo#n> <id> ...`.
+After you check a delivery that `plan.ts audit` names, run
+`plan.ts done <repo#n> <id> ...`.
 
 In zsh, write `"${C}:refs/heads/x"`: `"$C:refs"` applies the modifier `:r`, and
 the push fails like a network fault.
 
 ## The end
 
-A swarm is done when `plan.py next` prints only packages that wait for the user,
+A swarm is done when `plan.ts next` prints only packages that wait for the user,
 and:
 
-- `plan.py audit` finds no delivery without a record. Read each line: a body can
+- `plan.ts audit` finds no delivery without a record. Read each line: a body can
   name a package that it did not deliver.
 - The last run on each base branch is green on its newest commit.
-- `agents.py now` prints nothing, and `ps` shows no process of the swarm.
+- `agents.ts now` prints nothing, and `ps` shows no process of the swarm.
 - The scratch databases, RAM disks and worktrees do not exist, and
-  `worktree.sh trash 0` ran.
+  `worktree.ts trash 0` ran.
 - Each follow-up in the ledger has an owner, and the user has the list of what
   waits for them.

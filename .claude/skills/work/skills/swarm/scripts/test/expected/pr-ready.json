@@ -1,0 +1,152 @@
+{
+  "the other commands > ready: the order of the file": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#5 five CLEAN head=<sha-5>",
+        "title(16): (feat): add five",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add five (#5)",
+        "message(25): One paragraph about five.",
+        "!! the package waits for: A1 ",
+        "!! the branch holds commits of the open api#1",
+        "commits:  2 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 2 files changed, 2 insertions(+)",
+        "areas:  1 src/one; 1 src/five;",
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        "== api#2 two CLEAN head=<sha-4>",
+        "title(15): (feat): add two",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add two (#2)",
+        "message(24): One paragraph about two.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/two;",
+        "agents at work here: build A2 in wf_one",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "api repos/example-org/api/actions/runs?head_sha=<sha-4>&per_page=100",
+        "api repos/example-org/api/actions/runs?head_sha=<sha-5>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title",
+        "pr view 2 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title",
+        "pr view 5 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "the other commands > ready: an unknown repository and no slug": [
+    {
+      "code": 0,
+      "stdout": [
+        "config: no repository \"web\" in the configuration",
+        "STOP: '' is not a slug",
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": ["config: no repository \"web\" in the configuration",""],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "the other commands > ready: nothing shared": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "HTTP 502: broken",
+        "!! the open pull requests are not known",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        "== api#2 two CLEAN head=<sha-4>",
+        "title(15): (feat): add two",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add two (#2)",
+        "message(24): One paragraph about two.",
+        "HTTP 502: broken",
+        "!! the open pull requests are not known",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/two;",
+        "agents at work here: build A2 in wf_one",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "api repos/example-org/api/actions/runs?head_sha=<sha-4>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title",
+        "pr view 2 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "the other commands > ready: no row": [
+    {
+      "code": 0,
+      "stdout": ["free: <n> GiB",""],
+      "stderr": [],
+      "calls": [],
+      "changes": {}
+    }
+  ],
+  "the other commands > ready: no file": [
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: pr.ts watch [minutes]",
+        "#        pr.ts ready <output file of pr.ts watch>",
+        "#        pr.ts facts [--local] <repo> <pr> <slug>",
+        "#        pr.ts ci [repo ...]",
+        ""
+      ],
+      "stderr": [],
+      "calls": [],
+      "changes": {}
+    }
+  ]
+}

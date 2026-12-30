@@ -1,0 +1,1474 @@
+{
+  "the merge > merges, levels, records, clears and logs": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-4:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-2> commit\trefs/heads/one",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > several packages, and a branch with no package": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-4:8>: [A1 A3] adds one. Worktree removed ",
+          ""
+        ],
+        "<root>/notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#1\",",
+          "  \"A3\": \"api#1\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-2> commit\trefs/heads/one",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#2 merged as <sha-6:8>, branch head <sha-5:8>",
+        "no package recorded",
+        "removed the branch other",
+        "READY A2 (api, chain 5 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/other/": null,
+        "git -C <root>/wt/other/api status": null,
+        "git -C <root>/wt/other/api log": null,
+        "git -C <root>/wt/other/api config": null,
+        "<root>/api/src/other/": [],
+        "<root>/api/src/other/a.txt": ["other",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          "pr view 2",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-5>&per_page=100",
+          "pr list --repo",
+          "pr merge 2",
+          "pr view 2",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"},\"2\":{\"headRefName\":\"other\",\"title\":\"(feat): add other\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-6>\"},\"number\":2,\"headRefOid\":\"<sha-5>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-4:8>: [A1 A3] adds one. Worktree removed ",
+          "- <time> merged api#2 <sha-6:8>: more. Worktree removed ",
+          ""
+        ],
+        "<root>/wt/.trash/other-2-<time>/": [],
+        "<root>/wt/.trash/other-2-<time>/build/": [],
+        "<root>/wt/.trash/other-2-<time>/worktree/": [],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/": [],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/src/other/": [],
+        "<root>/wt/.trash/other-2-<time>/worktree/api/src/other/a.txt": ["other",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-5> commit\trefs/keep/other",
+          "<sha-6> commit\trefs/remotes/origin/HEAD",
+          "<sha-6> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-5> commit\trefs/remotes/origin/other",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-6>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": [
+          "<sha-6> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-5> commit\trefs/heads/other",
+          ""
+        ],
+        "git -C <root>/api log": [
+          "<sha-6> <sha-4> N (feat): add other (#2)",
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > the word of the user": [
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: this merge needs the word of the user: --word \"<the user's words>\"",""],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: this merge needs the word of the user: --word \"<the user's words>\"",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-4:8>: [A1] adds one. Worktree removed The user: \"merge \"it\"\"",
+          ""
+        ],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-2> commit\trefs/heads/one",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > a text that can be a request to wait": [
+    {
+      "code": 1,
+      "stdout": [
+        "?? can be a request to wait: Conflicting rows cannot be merged by the old code.",
+        "api#1 STOP: the merge check did not pass",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          ""
+        ],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\\n\\nConflicting rows cannot be merged by the old code.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-4:8>: [A1] adds one. Worktree removed The user: \"go\" Read as no wait: about rows",
+          ""
+        ],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-2> commit\trefs/heads/one",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > a request to wait has no option": [
+    {
+      "code": 1,
+      "stdout": [
+        "!! the body asks to wait: Do not merge this yet.",
+        "api#1 STOP: the merge check did not pass",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          ""
+        ],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > a head that moved, and a short hash": [
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: the live head is not the one that you read",""],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          ""
+        ],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: give the full hash of the head that you read",""],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "the merge > a wrong package and a source that is not solo": [
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: a package id is wrong",""],
+      "stderr": ["config: not in the package file: A9",""],
+      "changes": {
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: a package id is wrong",""],
+      "stderr": ["config: P1: only a solo package takes solo:<wf_ id>",""],
+      "changes": {}
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-4:8>: [A1 A3] adds one. Worktree removed ",
+          ""
+        ],
+        "<root>/notes/state/state.json": [
+          "{",
+          " \"launched\": {},",
+          " \"merged\": {",
+          "  \"A1\": \"api#1\",",
+          "  \"A3\": \"api#1\"",
+          " },",
+          " \"slots\": {}",
+          "}"
+        ],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-2> commit\trefs/heads/one",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > a local proof": [
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: this merge needs the word of the user: --word \"<the user's words>\"",""],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["!! a check is red","api#1 STOP: the merge check did not pass",""],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-1>&per_page=100",
+          "pr list --repo",
+          ""
+        ],
+        "git -C <root>/api for-each-ref": [
+          "<sha-2> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/heads/one",
+          "<sha-2> commit\trefs/remotes/origin/HEAD",
+          "<sha-2> commit\trefs/remotes/origin/main",
+          "<sha-1> commit\trefs/remotes/origin/one",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-1:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-1>&per_page=100",
+          "pr list --repo",
+          "pr view 1",
+          "api repos/example-org/api/commits/<sha-1>/check-runs?per_page=100 --paginate",
+          "api user",
+          "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+          "api repos/example-org/api/actions/jobs/20",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"FAILURE\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[{\"status\":\"completed\",\"conclusion\":\"failure\",\"id\":20,\"name\":\"unit\"}],\"comments\":[{\"user\":{\"login\":\"tester\"},\"body\":\"LOCAL VERIFIED <sha-1>\\n- `unit`: exit 0\\nRESULT: ALL PASS\"}],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-1>\"}}"
+        ],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-4:8>: [A1] adds one. Worktree removed The user: \"yes\"",
+          ""
+        ],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-1> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-1> commit\trefs/heads/one",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-2> N (feat): add one (#1)",
+          "<sha-2> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > GitHub refuses the merge": [
+    {
+      "code": 1,
+      "stdout": [
+        "b",
+        "c",
+        "the merge is not permittedapi#1 STOP: state OPEN. When it is merged, use --after",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr view 1",
+          ""
+        ],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ]
+      }
+    }
+  ],
+  "the merge > GitHub does not answer after the merge": [
+    {
+      "code": 1,
+      "stdout": ["api#1 STOP: state not known. When it is merged, use --after",""],
+      "stderr": ["no answer",""],
+      "changes": {
+        "<root>/done": [],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          ""
+        ],
+        "<root>/gh/prs.json": [
+          "{\"1\":{\"headRefName\":\"one\",\"title\":\"(feat): add one\",\"body\":\"Adds it.\\n\\n## Why\\n\\nA gap.\\n\\n## What\\n\\nA file.\\n\\n## Verification\\n\\nRead.\",\"state\":\"MERGED\",\"statusCheckRollup\":[{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"},{\"conclusion\":\"SUCCESS\",\"status\":\"COMPLETED\"}],\"runs\":[{\"id\":1,\"workflow_id\":1,\"event\":\"pull_request\",\"name\":\"CI\",\"status\":\"completed\",\"conclusion\":\"success\"}],\"check_runs\":[],\"mergeable\":\"MERGEABLE\",\"mergeStateStatus\":\"CLEAN\",\"baseRefName\":\"main\",\"labels\":[],\"isDraft\":false,\"mergeCommit\":{\"oid\":\"<sha-4>\"},\"number\":1,\"headRefOid\":\"<sha-2>\"}}"
+        ],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/gh/origin.git for-each-ref": ["<sha-4> commit\trefs/heads/main","<sha-2> commit\trefs/heads/one",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-4:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr merge 1",
+          "pr view 1",
+          ""
+        ],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-4:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-4> commit\trefs/remotes/origin/HEAD",
+          "<sha-4> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-4>","branch refs/heads/main","",""],
+        "git -C <root>/api log": [
+          "<sha-4> <sha-1> N (feat): add one (#1)",
+          "<sha-1> <sha-3> G (feat): add the list",
+          "<sha-3>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "after the merge > does the other steps, and a second call logs nothing more": [
+    {
+      "code": 1,
+      "stdout": ["!! state MERGED","api#1 STOP: the merge check did not pass",""],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr merge 1",
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          ""
+        ],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api status": ["## main...origin/main [behind 1]",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": [
+          "pr merge 1",
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr view 1",
+          ""
+        ],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-1:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-1>","branch refs/heads/main","",""],
+        "git -C <root>/api status": ["## main...origin/main",""],
+        "git -C <root>/api log": [
+          "<sha-1> <sha-3> N (feat): add one (#1)",
+          "<sha-3> <sha-4> G (feat): add the list",
+          "<sha-4>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "the ledger already has the merge",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": [
+          "pr merge 1",
+          "pr view 1",
+          "api repos/example-org/api/actions/runs?head_sha=<sha-2>&per_page=100",
+          "pr list --repo",
+          "pr view 1",
+          "pr view 1",
+          ""
+        ]
+      }
+    }
+  ],
+  "after the merge > an agent still works there": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "KEPT one: an agent works there, or the agents are not known",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": ["pr merge 1","pr view 1",""],
+        "<root>/notes/OPERATOR.md": [
+          "# Operator ledger",
+          "- <time> merged api#1 <sha-1:8>: [A1] adds one. The worktree stays for now ",
+          ""
+        ],
+        "<root>/notes/state/later.txt": ["api one 1 <sha-2>",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          ""
+        ],
+        "git -C <root>/api log": [
+          "<sha-1> <sha-3> N (feat): add one (#1)",
+          "<sha-3> <sha-4> G (feat): add the list",
+          "<sha-4>  G (feat): start",
+          ""
+        ]
+      }
+    }
+  ],
+  "after the merge > a clone on another branch, with no branch or with changes": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "!! the clone is on mine or has changes, and it was not levelled",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/gh/calls": ["pr merge 1","pr view 1",""],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-1:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/main",
+          "<sha-3> commit\trefs/heads/mine",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-3>","branch refs/heads/mine","",""],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "!! the clone is on no branch or has changes, and it was not levelled",
+        "the ledger already has the merge",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": ["pr merge 1","pr view 1","pr view 1",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "!! the clone is on main or has changes, and it was not levelled",
+        "the ledger already has the merge",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/gh/calls": ["pr merge 1","pr view 1","pr view 1","pr view 1",""]
+      }
+    }
+  ],
+  "after the merge > a clone with a commit of its own": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "!! the clone was not levelled",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [
+        "hint: Diverging branches can't be fast-forwarded, you need to either:",
+        "hint:",
+        "hint: \tgit merge --no-ff",
+        "hint:",
+        "hint: or:",
+        "hint:",
+        "hint: \tgit rebase",
+        "hint:",
+        "hint: Disable this message with \"git config set advice.diverging false\"",
+        "fatal: Not possible to fast-forward, aborting.",
+        ""
+      ],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/gh/calls": ["pr merge 1","pr view 1",""],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-1:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-3>","branch refs/heads/main","",""],
+        "git -C <root>/api status": ["## main...origin/main [ahead 1, behind 1]",""],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "after the merge > a clone that the script must not move": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/gh/calls": ["pr merge 1","pr view 1",""],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-1:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-3>","branch refs/heads/main","",""],
+        "git -C <root>/api status": ["## main...origin/main [behind 1]",""],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "after the merge > an origin that does not answer": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "!! git fetch failed",
+        "removed the branch one",
+        "READY A2 (api, chain 5 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY A5 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [
+        "fatal: '/no/such/origin' does not appear to be a git repository",
+        "fatal: Could not read from remote repository.",
+        "",
+        "Please make sure you have the correct access rights",
+        "and the repository exists.",
+        ""
+      ],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/gh/calls": ["pr merge 1","pr view 1",""],
+        "<root>/notes/OPERATOR.md": ["# Operator ledger","- <time> merged api#1 <sha-1:8>: [A1] adds one. Worktree removed ",""],
+        "<root>/notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {","  \"A1\": \"api#1\""," },"," \"slots\": {}","}"],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-3> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-3>","branch refs/heads/main","",""],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=/no/such/origin",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "after the merge > a ledger that does not exist": [
+    {
+      "code": 0,
+      "stdout": [
+        "api#1 merged as <sha-1:8>, branch head <sha-2:8>",
+        "no package recorded",
+        "removed the branch one",
+        "READY A1 (api, chain 7 h)",
+        "READY A3 (api, chain 1 h)",
+        "READY P1 (api, chain 1 h)",
+        "free: <n> GiB",
+        ""
+      ],
+      "stderr": [
+        "config: the ledger: [Errno 2] No such file or directory: '<root>/notes/OPERATOR.md'",
+        "grep: <root>/notes/OPERATOR.md: No such file or directory",
+        ""
+      ],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/api/src/one/": [],
+        "<root>/api/src/one/a.txt": ["one",""],
+        "<root>/gh/calls": ["pr merge 1","pr view 1",""],
+        "<root>/notes/OPERATOR.md": ["- <time> merged api#1 <sha-1:8>: adds one. Worktree removed ",""],
+        "<root>/scratch/": [],
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-1-<time>/": [],
+        "<root>/wt/.trash/one-1-<time>/build/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-1-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-1>","branch refs/heads/main","",""],
+        "git -C <root>/api log": [
+          "<sha-1> <sha-3> N (feat): add one (#1)",
+          "<sha-3> <sha-4> G (feat): add the list",
+          "<sha-4>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
+  "the usage and wrong arguments": [
+    {
+      "code": 2,
+      "stdout": ["# usage: land.ts [option ...] <repo> <pr> <slug> <head> \"<note>\" [id ...]",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": ["STOP: '../one' is not a slug",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": ["STOP: '#1' is not a slug",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["config: no repository \"nope\" in the configuration",""],
+      "changes": {
+        "<root>/scratch/": []
+      }
+    }
+  ]
+}

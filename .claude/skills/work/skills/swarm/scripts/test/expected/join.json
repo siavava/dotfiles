@@ -1,0 +1,1454 @@
+{
+  "prove > the text of two branches, and then the proof of the same join": [
+    {
+      "code": 0,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "the text merges. This is not a proof: give the command after --",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "PROVEN tree 7d00296f on main <sha-1:8>, record <root>/scratch/api-join-x.proof",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>","one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": [],
+        "<root>/scratch/api-join-x.proof": [
+          "tree 7d00296f150c509e95a2567dd616c0c815be0559",
+          "base <sha-1>",
+          "branch one <sha-2>",
+          "branch two <sha-3>",
+          "command test -e src/main.txt",
+          ""
+        ]
+      }
+    }
+  ],
+  "prove > two branches that pass alone and fail together": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "FAILED on the combined tree: bash -c seq 20; echo end >&2; ! { [ -e src/one ] && [ -e src/two ]; }",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "end",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "end",
+          ""
+        ],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    }
+  ],
+  "prove > a failure removes the proof of an earlier call": [
+    {
+      "code": 0,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "PROVEN tree 7d00296f on main <sha-1:8>, record <root>/scratch/api-join-x.proof",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": [],
+        "<root>/scratch/api-join-x.proof": [
+          "tree 7d00296f150c509e95a2567dd616c0c815be0559",
+          "base <sha-1>",
+          "branch one <sha-2>",
+          "branch two <sha-3>",
+          "command true",
+          ""
+        ],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["holds one <sha-2:8>","holds two <sha-3:8>","FAILED on the combined tree: false",""],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/api-join-x.proof": null,
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>","one <sha-2>","two <sha-3>",""]
+      }
+    }
+  ],
+  "prove > the folder, the input and the variables of the command": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "FAILED on the combined tree: bash -c cat; echo \"$PWD|$OLDPWD|$HOLD_RE|$GIT_TERMINAL_PROMPT|$GH_PROMPT_DISABLED\"; exit 3",
+        "<root>/wt/join-x/api||(do not|don't|must not|should not|not to|cannot|can't) (yet )?(be )?merged?\\b|not ready to (merge|be merged)|merge (it |this )?(only )?(after|with|together)\\b|(must|should|has to|needs to|to) wait\\b|\\bwaits? (for|until)\\b|\\bhold (this|the|it|until|off)\\b|\\bblocked (by|on)\\b|0|1",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": [
+          "<root>/wt/join-x/api||(do not|don't|must not|should not|not to|cannot|can't) (yet )?(be )?merged?\\b|not ready to (merge|be merged)|merge (it |this )?(only )?(after|with|together)\\b|(must|should|has to|needs to|to) wait\\b|\\bwaits? (for|until)\\b|\\bhold (this|the|it|until|off)\\b|\\bblocked (by|on)\\b|0|1",
+          ""
+        ],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "PROVEN tree 7d00296f on main <sha-1:8>, record <root>/scratch/api-join-x.proof",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>","one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": ["<root>",""],
+        "<root>/scratch/api-join-x.proof": [
+          "tree 7d00296f150c509e95a2567dd616c0c815be0559",
+          "base <sha-1>",
+          "branch one <sha-2>",
+          "branch two <sha-3>",
+          "command printenv OLDPWD PWD",
+          ""
+        ]
+      }
+    }
+  ],
+  "prove > a program that does not start: no-such-program": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "FAILED on the combined tree: no-such-program",
+        "timeout: exec(no-such-program): No such file or directory",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": ["timeout: exec(no-such-program): No such file or directory",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    }
+  ],
+  "prove > a program that does not start: /etc/hosts": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "FAILED on the combined tree: /etc/hosts",
+        "timeout: exec(/etc/hosts): Permission denied",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": ["timeout: exec(/etc/hosts): Permission denied",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    }
+  ],
+  "prove > a script with no first line for a program": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "FAILED on the combined tree: plain",
+        "text",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": ["text",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    }
+  ],
+  "prove > a command that changes files": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "STOP: the command changed files",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/scratch/api-join-x.log": [],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/new": [],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x","?? new",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["STOP: files are not committed in <root>/wt/join-x/api",""],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "prove > a limit of time that is no number proves nothing": [
+    {
+      "code": 0,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "the text merges. This is not a proof: give the command after --",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": ["holds one <sha-2:8>","holds two <sha-3:8>",""],
+      "stderr": ["word: not a number of minutes",""],
+      "changes": {
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>","one <sha-2>","two <sha-3>",""]
+      }
+    }
+  ],
+  "prove > a conflict, and the same line after its resolution": [
+    {
+      "code": 1,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "Auto-merging src/one/a.txt",
+        "CONFLICT (add/add): Merge conflict in src/one/a.txt",
+        "Automatic merge failed; fix conflicts and then commit the result.",
+        "CONFLICT with three in: src/one/a.txt ",
+        "Resolve and commit, then run the same line again.",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","three <sha-3>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api3",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["<<<<<<< HEAD","one","=======","three",">>>>>>> <sha-3>",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-7> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/three",
+          "<sha-4> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/three",
+          "<sha-4> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-7>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/three/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/three",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-4>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x","AA src/one/a.txt",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-1> <sha-5> G (feat): add a file on main",
+          "<sha-2> <sha-5> G (feat): add one",
+          "<sha-5> <sha-6> G (feat): add the list",
+          "<sha-6>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["STOP: files are not committed in <root>/wt/join-x/api",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "holds one <sha-2:8>",
+        "holds three <sha-3:8>",
+        "PROVEN tree eda6b881 on main <sha-1:8>, record <root>/scratch/api-join-x.proof",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","three <sha-3>","one <sha-2>","three <sha-3>",""],
+        "<root>/scratch/api-join-x.log": [],
+        "<root>/scratch/api-join-x.proof": [
+          "tree eda6b881716c434b6686d6d79cf81ed79f3bb8f6",
+          "base <sha-1>",
+          "branch one <sha-2>",
+          "branch three <sha-3>",
+          "command true",
+          ""
+        ]
+      }
+    }
+  ],
+  "prove > a join that holds another branch, or a branch that moved back": [
+    {
+      "code": 0,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-4:8>",
+        "the text merges. This is not a proof: give the command after --",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-4>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api3",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-7> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/three",
+          "<sha-4> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/three",
+          "<sha-4> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-7>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/three/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/three",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-4>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-7> <sha-8> <sha-4> G merge two into join-x",
+          "<sha-8> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-4> <sha-5> G (feat): add two",
+          "<sha-1> <sha-5> G (feat): add a file on main",
+          "<sha-2> <sha-5> G (feat): add one",
+          "<sha-5> <sha-6> G (feat): add the list",
+          "<sha-6>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["STOP: the join also holds two. Take a new join name",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 1,
+      "stdout": ["STOP: one no longer holds <sha-2:8>. Take a new join name",""],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "prove > a worktree with no list": [
+    {
+      "code": 1,
+      "stdout": ["STOP: no list of what <root>/wt/join-x/api holds. Take a new join name",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/join-x",
+          "<sha-2> commit\trefs/heads/main",
+          "<sha-3> commit\trefs/heads/one",
+          "<sha-4> commit\trefs/heads/two",
+          "<sha-2> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/join-x",
+          "<sha-2> commit\trefs/remotes/origin/main",
+          "<sha-3> commit\trefs/remotes/origin/one",
+          "<sha-4> commit\trefs/remotes/origin/two",
+          ""
+        ]
+      }
+    }
+  ],
+  "prove > an unknown branch": [
+    {
+      "code": 1,
+      "stdout": ["join-x/api at <sha-1:7> dirty=0","holds one <sha-2:8>","STOP: no branch origin/none",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    }
+  ],
+  "prove > a worktree that git cannot make": [
+    {
+      "code": 1,
+      "stdout": ["FAILED join-x/api",""],
+      "stderr": ["fatal: a branch named 'join-x' already exists",""],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/join-x/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ]
+      }
+    }
+  ],
+  "prove > a merge prefix": [
+    {
+      "code": 0,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "the text merges. This is not a proof: give the command after --",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G (chore): merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G (chore): merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    }
+  ],
+  "prove > an origin that does not answer": [
+    {
+      "code": 1,
+      "stdout": ["STOP: git fetch failed",""],
+      "stderr": [
+        "fatal: '<root>/gh/origin.git' does not appear to be a git repository",
+        "fatal: Could not read from remote repository.",
+        "",
+        "Please make sure you have the correct access rights",
+        "and the repository exists.",
+        ""
+      ],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "prove > a base branch that does not exist": [
+    {
+      "code": 1,
+      "stdout": ["FAILED join-x/api",""],
+      "stderr": [
+        "fatal: ambiguous argument 'origin/none': unknown revision or path not in the working tree.",
+        "Use '--' to separate paths from revisions, like this:",
+        "'git <command> [<revision>...] -- [<file>...]'",
+        "fatal: invalid reference: origin/none",
+        ""
+      ],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/wt/join-x/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ]
+      }
+    }
+  ],
+  "squash > joins the squash after another commit on main": [
+    {
+      "code": 0,
+      "stdout": [
+        "no agent works in five",
+        "joined at <sha-8:7> G",
+        " src/five.txt | 1 +",
+        " 1 file changed, 1 insertion(+)",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/": [],
+        "<root>/wt/five/api/src/main.txt": ["main",""],
+        "<root>/wt/five/api/src/one/late.txt": ["late",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-8> commit\trefs/heads/five",
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-3> commit\trefs/remotes/origin/five",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-4>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/five/api",
+          "HEAD <sha-8>",
+          "branch refs/heads/five",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          ""
+        ],
+        "git -C <root>/api status": ["## main...origin/main [behind 1]",""],
+        "git -C <root>/wt/five/api log": [
+          "<sha-8> <sha-9> <sha-1> G join the squash of the lower branch",
+          "<sha-9> <sha-10> <sha-4> G merge main into five",
+          "<sha-1> <sha-4> N (feat): add one (#1)",
+          "<sha-10> <sha-3> <sha-2> G merge the last head of the lower branch into five",
+          "<sha-4> <sha-5> G (feat): add a file on main",
+          "<sha-3> <sha-7> G (feat): add five",
+          "<sha-2> <sha-7> G (fix): late",
+          "<sha-5> <sha-6> G (feat): add the list",
+          "<sha-7> <sha-5> G (feat): add one",
+          "<sha-6>  G (feat): start",
+          ""
+        ]
+      }
+    },
+    {
+      "code": 0,
+      "stdout": [
+        "no agent works in five",
+        "joined at <sha-8:7> G",
+        " src/five.txt | 1 +",
+        " 1 file changed, 1 insertion(+)",
+        ""
+      ],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "squash > a commit that is not the squash, and commits that do not exist": [
+    {
+      "code": 1,
+      "stdout": ["no agent works in five","STOP: the squash is not the lower branch plus the base",""],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/five",
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-3> commit\trefs/remotes/origin/five",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api status": ["## main...origin/main [behind 1]",""]
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["no agent works in five","STOP: no commit none",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 1,
+      "stdout": ["no agent works in five","STOP: the squash is not the lower branch plus the base",""],
+      "stderr": ["merge-tree: none - not something we can merge",""],
+      "changes": {}
+    }
+  ],
+  "squash > an agent, a change and no worktree": [
+    {
+      "code": 1,
+      "stdout": ["build five in wf_one","STOP: an agent works in five, or the agents are not known",""],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 1,
+      "stdout": ["no agent works in five","STOP: files are not committed",""],
+      "stderr": [],
+      "changes": {}
+    },
+    {
+      "code": 1,
+      "stdout": ["no agent works in none",""],
+      "stderr": ["cd: <root>/wt/none/api: No such file or directory",""],
+      "changes": {}
+    }
+  ],
+  "squash > a conflict with the lower branch": [
+    {
+      "code": 1,
+      "stdout": [
+        "no agent works in five",
+        "Auto-merging src/one/late.txt",
+        "CONFLICT (add/add): Merge conflict in src/one/late.txt",
+        "Automatic merge failed; fix conflicts and then commit the result.",
+        "CONFLICT with the last head of the lower branch in: src/one/late.txt ",
+        "Resolve and commit, then run the same line again.",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/scratch/": [],
+        "<root>/wt/five/api/src/one/late.txt": ["<<<<<<< HEAD","mine","=======","late",">>>>>>> <sha-2>",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-3> commit\trefs/heads/five",
+          "<sha-4> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-5> commit\trefs/remotes/origin/five",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api status": ["## main...origin/main [behind 1]",""],
+        "git -C <root>/wt/five/api status": ["## five","AA src/one/late.txt",""]
+      }
+    }
+  ],
+  "same with more": [
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: join.ts prove <repo> join-<name> <branch> <branch> ... [-- <command>]",
+        "#        join.ts same <repo> join-<name>",
+        "#        join.ts squash <repo> <slug> <last head of the lower branch> <squash>",
+        ""
+      ],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "squash with less": [
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: join.ts prove <repo> join-<name> <branch> <branch> ... [-- <command>]",
+        "#        join.ts same <repo> join-<name>",
+        "#        join.ts squash <repo> <slug> <last head of the lower branch> <squash>",
+        ""
+      ],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "a bad slug": [
+    {
+      "code": 2,
+      "stdout": ["STOP: '../x' is not a slug",""],
+      "stderr": [],
+      "changes": {}
+    }
+  ],
+  "no name after join-": [
+    {
+      "code": 1,
+      "stdout": ["STOP: 'join-' is not a name join-<name>",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    }
+  ],
+  "no proof": [
+    {
+      "code": 1,
+      "stdout": ["STOP: no proof at <root>/scratch/api-join-x.proof",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          ""
+        ]
+      }
+    }
+  ]
+}

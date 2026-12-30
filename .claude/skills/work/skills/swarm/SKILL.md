@@ -38,7 +38,7 @@ First read, in `~/.claude/skills/work/skills/`:
 - `subsession/SKILL.md`, "Rules"
 - `operator/references/check-in.md`: its checks and inventory rule hold here,
   but a branch behind its base may merge. Merge by `phases/landing.md`, never
-  with `merge-train.sh`, which can merge a commit that you did not read
+  with `merge-train.ts`, which can merge a commit that you did not read
 
 ## Terms
 
@@ -60,40 +60,40 @@ bare word is a subcommand of the script before it. Set `SWARM_CONFIG` in each
 call:
 
 ```bash
-SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/work/skills/swarm/scripts/plan.py next
+SWARM_CONFIG=/abs/swarm.json ~/.claude/skills/work/skills/swarm/scripts/plan.ts next
 ```
 
 | Phase | Commands | Read first |
 | --- | --- | --- |
-| Set up, cut the plan | `config.py check`, `plan.py check`, `path` | `phases/setup.md` |
-| Start a run | `plan.py next`, `worktree.sh make`, `make-run.py`, `plan.py launched` | |
-| Look at slow agents | `agents.py now`, `said` | |
-| Merge | `pr.sh watch`, `ready`, `facts`, `land.sh` | `phases/landing.md` |
-| Stack or join branches | `join.sh prove`, `same`, `squash` | `phases/landing.md` |
-| Record | `plan.py answer`, `done`, `audit` | `phases/landing.md` |
-| Clean up | `worktree.sh later`, `clear`, `trash` | `phases/landing.md` |
-| Repair a stop, a full disk or a database | `pr.sh ci`, `agents.py on`, `ended` | `phases/faults.md` |
-| Continue in a new session | `agents.py ended`, `plan.py restore` | `phases/faults.md` |
-| Change a script or the template | `test.sh` (needs `node`) | |
+| Set up, cut the plan | `config.ts check`, `plan.ts check`, `path` | `phases/setup.md` |
+| Start a run | `plan.ts next`, `worktree.ts make`, `make-run.ts`, `plan.ts launched` | |
+| Look at slow agents | `agents.ts now`, `said` | |
+| Merge | `pr.ts watch`, `ready`, `facts`, `land.ts` | `phases/landing.md` |
+| Stack or join branches | `join.ts prove`, `same`, `squash` | `phases/landing.md` |
+| Record | `plan.ts answer`, `done`, `audit` | `phases/landing.md` |
+| Clean up | `worktree.ts later`, `clear`, `trash` | `phases/landing.md` |
+| Repair a stop, a full disk or a database | `pr.ts ci`, `agents.ts on`, `ended` | `phases/faults.md` |
+| Continue in a new session | `agents.ts ended`, `plan.ts restore` | `phases/faults.md` |
+| Change a script or the template | `bun run test` in `scripts/` | `scripts/README.md` |
 
-Only scripts and workflow agents call `config.py shell`, `plan.py open`, `id`,
-`waits`, `check-done` and `agents.py prompt`.
+Only scripts and workflow agents call `plan.ts open`, `id`,
+`waits`, `check-done` and `agents.ts prompt`.
 
 ## The loop
 
-Repeat until `plan.py next` prints only packages that wait for the user. Then
+Repeat until `plan.ts next` prints only packages that wait for the user. Then
 obey "The end" in `phases/landing.md`.
 
-1. **Choose** packages that `plan.py next` marks `READY`, also when the plan
+1. **Choose** packages that `plan.ts next` marks `READY`, also when the plan
    puts them in a later wave. Packages on the critical path get the first slots,
    reviews and merges. Then take packages that many others wait for. When a
    package on the critical path waits only for a merge, stack it.
-2. **Start.** Run `worktree.sh make <repo>:<slug> ...`, then
-   `make-run.py run.js <id> ...`. Read the run file and start it with the
+2. **Start.** Run `worktree.ts make <repo>:<slug> ...`, then
+   `make-run.ts run.js <id> ...`. Read the run file and start it with the
    Workflow tool and its `scriptPath`. Record the run id, not the task id:
-   `plan.py launched <wf_ id> run.js`.
+   `plan.ts launched <wf_ id> run.js`.
 3. **Wait.** Do not poll. When a workflow agent is much slower than the others,
-   use `agents.py now`. If a builder stops on purpose, its package stops.
+   use `agents.ts now`. If a builder stops on purpose, its package stops.
    Without the user's word, a closer stops before the push. A red CI job gets
    two fixes at most.
 4. **Merge** one at a time (`phases/landing.md`).
@@ -117,7 +117,7 @@ Do not run a whole suite locally: CI runs it.
 - A weaker gate: a merge with a red or missing CI check, or a local proof.
 
 Record the answer to a `USER:` wait with
-`plan.py answer "USER:<question>" "<the user's words>"`.
+`plan.ts answer "USER:<question>" "<the user's words>"`.
 
 When the user is away, continue with everything else. Decide an open design
 question on the side of the plan. Record the decision in the ledger with a

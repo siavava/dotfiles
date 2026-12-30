@@ -1,6 +1,6 @@
 # Set up a swarm and cut the plan
 
-Needs `git` 2.38 or later, `gh`, `jq`, `python3` and `timeout`.
+Needs `git` 2.38 or later, `gh` and `bun` 1.4 or later.
 
 1. Ask the user for each repo: may workflow agents push and open PRs, and may
    the operator merge each green PR? Write the answer in the ledger and in
@@ -9,7 +9,7 @@ Needs `git` 2.38 or later, `gh`, `jq`, `python3` and `timeout`.
    Keep the scopes, the ledger and `state` there too: a reboot can clear the
    scratch folder.
 3. Cut the plan into packages and write their scope files (below).
-4. Run `config.py check` and `plan.py check` until each prints `0 faults`.
+4. Run `config.ts check` and `plan.ts check` until each prints `0 faults`.
 5. Make one worktree and run `prepare` and `gates` in it.
 6. Write the ledger, with one row for each run.
 
@@ -30,9 +30,9 @@ Needs `git` 2.38 or later, `gh`, `jq`, `python3` and `timeout`.
    - make one package wait
 6. Move a pin (a new library version) one time, in one package, after the last
    package that the version must hold.
-7. Correct each fault of `plan.py check`. It compares patterns up to the first
+7. Correct each fault of `plan.ts check`. It compares patterns up to the first
    wildcard. If a pair shares no real file, make the pattern more exact.
-8. Run `plan.py path`. Shorten a long chain with an interface package.
+8. Run `plan.ts path`. Shorten a long chain with an interface package.
 
 Do these packages first, also when they are not on the critical path:
 
@@ -62,18 +62,18 @@ Set `light` only for a small change with a strong test, never for a migration, a
 permission rule or a CI change.
 
 `solo` is a measurement or a document, with no reviewer and no PR. When
-`plan.py audit` names a `solo` package, finish it by hand:
+`plan.ts audit` names a `solo` package, finish it by hand:
 
 1. Read the report, and copy the result to the notes folder.
-2. Run `plan.py done solo:<wf_ id> <id>`.
-3. Run `worktree.sh clear <repo> <slug> solo <last commit that you read>`.
+2. Run `plan.ts done solo:<wf_ id> <id>`.
+3. Run `worktree.ts clear <repo> <slug> solo <last commit that you read>`.
 
 ## The scope file
 
 `<scopes>/<id>.txt` is the workflow agents' only source of the task. State each
 fact. Never write "as before" or "like the other package". Name code by symbol
 and file, never by line. Name the merged PRs that the package builds on, but
-never the open branches: workflow agents read those with `plan.py open`.
+never the open branches: workflow agents read those with `plan.ts open`.
 
 ```text
 Package A2, branch store-postgres, repository api: (feat): add the postgresql
@@ -111,7 +111,7 @@ General fields:
 
 - `state`: the record of packages, runs, squash messages and briefs
 - `worktrees`: the parent of all package worktrees, for the swarm only
-- `transcripts`: `auto`. If `config.py check` cannot find the folder, give
+- `transcripts`: `auto`. If `config.ts check` cannot find the folder, give
   `~/.claude/projects/<folder>/<session>/subagents/workflows`
 - `disk_path`: the volume that `df` reads. On macOS: `/System/Volumes/Data`
 - `min_free_gib`: no worktree or run starts below this free space
@@ -177,7 +177,7 @@ Take the lowest of these limits. Measure one real build with its tests first
 - **CI:** `packages * pushes * billed minutes of one full run`, against the
   month's allowance and the runners. If the total does not fit, change CI first.
 
-Builders, closers and fixes take a slot. `make-run.py` gives a run the free
+Builders, closers and fixes take a slot. `make-run.ts` gives a run the free
 slots. With `--slots <n>`, the run takes fewer.
 
 Run a benchmark at the end, on an idle machine. Compare speed only on one

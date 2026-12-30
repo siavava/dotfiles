@@ -1,0 +1,69 @@
+{
+  "the other commands > watch: all reasons": [
+    {
+      "code": 0,
+      "stdout": [
+        "READY",
+        "api#5 five checks=3",
+        "NOT READY",
+        "- api#1 one: draft, conflict, 1 red, 1 checks run, checks 2 of 3, asks to wait: Hold it.",
+        "- api#2 two: mergeable not known, checks 2 of 3",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-5>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json body,headRefName,headRefOid,isDraft,mergeable,number,statusCheckRollup"
+      ],
+      "changes": {}
+    }
+  ],
+  "the other commands > watch: other reasons, and a stranger": [
+    {
+      "code": 1,
+      "stdout": [
+        "none ready at the deadline",
+        "NOT READY",
+        "- api#1 one: no squash message",
+        "- api#2 two: the closer waits for: the server",
+        "- api#5 five: a workflow run did not end: CI ",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-5>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json body,headRefName,headRefOid,isDraft,mergeable,number,statusCheckRollup"
+      ],
+      "changes": {}
+    }
+  ],
+  "the other commands > watch: nothing open": [
+    {
+      "code": 1,
+      "stdout": ["none ready at the deadline",""],
+      "stderr": [],
+      "calls": [
+        "pr list --repo example-org/api --state open --limit 100 --json body,headRefName,headRefOid,isDraft,mergeable,number,statusCheckRollup"
+      ],
+      "changes": {}
+    }
+  ],
+  "the other commands > watch: no answer": [
+    {
+      "code": 1,
+      "stdout": ["none ready at the deadline","NOT READY","- api: no answer from GitHub",""],
+      "stderr": ["HTTP 502: broken",""],
+      "calls": [
+        "pr list --repo example-org/api --state open --limit 100 --json body,headRefName,headRefOid,isDraft,mergeable,number,statusCheckRollup"
+      ],
+      "changes": {}
+    }
+  ],
+  "watch waits": [
+    {
+      "code": 0,
+      "stdout": ["READY","api#1 one checks=2","api#2 two checks=2","api#5 five checks=2",""],
+      "stderr": []
+    }
+  ]
+}

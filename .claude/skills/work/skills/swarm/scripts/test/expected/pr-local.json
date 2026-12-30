@@ -1,0 +1,267 @@
+{
+  "facts --local > good": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=1 total=2",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/20",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > none red": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "!! no comment LOCAL VERIFIED for this head with RESULT: ALL PASS",
+        "local proof: 0 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > other account": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=1 total=2",
+        "!! no comment LOCAL VERIFIED for this head with RESULT: ALL PASS",
+        "!! the comment does not name unit",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/20",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > no pass": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=1 total=2",
+        "!! no comment LOCAL VERIFIED for this head with RESULT: ALL PASS",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/20",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > ran": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=1 total=2",
+        "!! unit ran and ended with failure",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/23",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > not named, and one more is red": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=2 total=3",
+        "!! the comment does not name unit",
+        "!! 2 checks are red, and 1 of them are jobs",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/20",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > no checks": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "!! the checks are not known",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": ["HTTP 502: broken",""],
+      "calls": [
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > no account": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "!! the account is not known",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": ["HTTP 502: broken",""],
+      "calls": [
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts --local > no comments and no jobs": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=0 pending=0 red=1 total=2",
+        "!! no comment LOCAL VERIFIED for this head with RESULT: ALL PASS",
+        "!! unit ran and ended with failure",
+        "!! the comment does not name unit",
+        "local proof: 1 jobs that GitHub did not start",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": ["HTTP 502: broken","HTTP 502: broken",""],
+      "calls": [
+        "api repos/example-org/api/actions/jobs/20",
+        "api repos/example-org/api/commits/<sha-3>/check-runs?per_page=100 --paginate",
+        "api repos/example-org/api/issues/1/comments?per_page=100 --paginate",
+        "api user",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ]
+}

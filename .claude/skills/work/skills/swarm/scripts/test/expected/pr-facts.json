@@ -1,0 +1,826 @@
+{
+  "facts > too few arguments": [
+    {
+      "code": 2,
+      "stdout": [
+        "# usage: pr.ts watch [minutes]",
+        "#        pr.ts ready <output file of pr.ts watch>",
+        "#        pr.ts facts [--local] <repo> <pr> <slug>",
+        "#        pr.ts ci [repo ...]",
+        ""
+      ],
+      "stderr": [],
+      "calls": [],
+      "changes": {}
+    }
+  ],
+  "facts > good": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > agents at work": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#2 two CLEAN head=<sha-4>",
+        "title(15): (feat): add two",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add two (#2)",
+        "message(24): One paragraph about two.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/two;",
+        "agents at work here: build A2 in wf_one",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-4>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 2 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > stacked": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#5 five CLEAN head=<sha-5>",
+        "title(16): (feat): add five",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add five (#5)",
+        "message(25): One paragraph about five.",
+        "!! the package waits for: A1 ",
+        "!! the branch holds commits of the open api#1",
+        "commits:  2 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 2 files changed, 2 insertions(+)",
+        "areas:  1 src/one; 1 src/five;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-5>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 5 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > state": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "!! state MERGED",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > branch": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "!! the branch is not two",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the worktree is at <sha-4:8>: a fix can be in progress",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        "agents at work here: build A2 in wf_one",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > base": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "!! base dev",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > conflict": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "!! GitHub reports a conflict",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > pending": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=1 skipped=2 pending=3 red=1 total=7",
+        "!! 3 checks did not end",
+        "!! a check is red",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > run did not end": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "!! a workflow run did not end: CI ",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > runs not known": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "!! no answer about the workflow runs",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": ["HTTP 502: broken",""],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > body asks to wait": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "!! the body asks to wait: Don't merge this. 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "?? can be a request to wait: Hold it.",
+        "labels: none",
+        "!! the body has no section Why",
+        "!! the body has no section What",
+        "!! the body has no section Verification",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > words of the body": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "!! attribution in the body",
+        "!! the body tells who asked: A long line of text, and the owner asked for this change because of a reason tha",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > labels": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: bug do-not-merge",
+        "!! a label asks to wait",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > subject file": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "!! the subject file holds the number",
+        "subject: (feat): one (#1) (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > long subject": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(68): (feat): aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (#1)",
+        "!! the subject has 73 characters",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > characters in a UTF-8 locale": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(42): (feat): aééééééééééééééééééééééééééééééééb",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): aééééééééééééééééééééééééééééééééb (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > no message": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "!! no squash message at <root>/notes/state/msgs/api/1.body",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > message with trailers": [
+    {
+      "code": 0,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(4): Text",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > message faults": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(627):   - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "12. b",
+        "Generated with x",
+        "!! the message is not one paragraph",
+        "!! the message has 627 characters",
+        "!! the message is a list",
+        "!! attribution in the message",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > no worktree": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "!! the branch is not none",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! no worktree at <root>/wt/none/api, so the branch was not read",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > no fetch": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! git fetch failed, so the facts below can be old",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [
+        "fatal: '/no/such' does not appear to be a git repository",
+        "fatal: Could not read from remote repository.",
+        "",
+        "Please make sure you have the correct access rights",
+        "and the repository exists.",
+        ""
+      ],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > head not here": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=1111111111111111111111111111111111111111",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the head is not in the worktree",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=1111111111111111111111111111111111111111&per_page=100",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > heads not known": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the open pull requests are not known",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": ["HTTP 502: broken",""],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > waits not known": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the waits of the package are not known",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [
+        "config: <root>/notes/packages.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        ""
+      ],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > fix in progress": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-4>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the worktree is at <sha-3:8>: a fix can be in progress",
+        "!! 1 files are not committed",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-4>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > commits and changes": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the branch holds commits of the open api#5",
+        "commits:  3 G tester@example.org; 1 G tool@example.org; 1 N tester@example.org;",
+        "!! authored commits with no good signature: <sha-6:7>=N ",
+        "!! attribution in a commit",
+        "added lines over 100 columns: 2",
+        "stat: 5 files changed, 7 insertions(+)",
+        "areas:  2 docs/a; 1 top file.md; 1 src/one; 1 src;",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > behind": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-4>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "!! the branch holds commits of the open api#5",
+        "commits:  2 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 2 files changed, 2 insertions(+)",
+        "areas:  1 src/one; 1 mine.txt;",
+        "behind by 1. Folders changed on both sides: . src/one ",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-4>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > conflicts with the base": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#2 two CLEAN head=<sha-5>",
+        "title(15): (feat): add two",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add two (#2)",
+        "message(24): One paragraph about two.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/two;",
+        "behind by 1. Folders changed on both sides: src/two ",
+        "!! conflicts with origin/main",
+        "agents at work here: build A2 in wf_one",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-5>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 2 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > proofs": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        "!! api-join-x.proof proves another head of this branch",
+        "note: the base branch moved after api-join-x.proof",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > agents not known": [
+    {
+      "code": 1,
+      "stdout": [
+        "== api#1 one CLEAN head=<sha-3>",
+        "title(15): (feat): add one",
+        "checks: ok=2 skipped=0 pending=0 red=0 total=2",
+        "labels: none",
+        "subject: (feat): add one (#1)",
+        "message(24): One paragraph about one.",
+        "commits:  1 G tester@example.org;",
+        "added lines over 100 columns: 0",
+        "stat: 1 file changed, 1 insertion(+)",
+        "areas:  1 src/one;",
+        "!! the agents are not known: agents: no transcripts of wf_gone in \"<root>/session/subagents/workflows\"",
+        ""
+      ],
+      "stderr": [],
+      "calls": [
+        "api repos/example-org/api/actions/runs?head_sha=<sha-3>&per_page=100",
+        "pr list --repo example-org/api --state open --limit 100 --json headRefOid,number",
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ],
+  "facts > GitHub is broken": [
+    {
+      "code": 2,
+      "stdout": [],
+      "stderr": ["HTTP 502: broken",""],
+      "calls": [
+        "pr view 1 --repo example-org/api --json baseRefName,body,headRefName,headRefOid,labels,mergeStateStatus,mergeable,state,statusCheckRollup,title"
+      ],
+      "changes": {}
+    }
+  ]
+}
