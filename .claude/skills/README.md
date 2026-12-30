@@ -22,6 +22,21 @@ works on older versions, but each group is then an entry in `settings.json`
 and in the plugin install records. The skills would also move out of this
 directory, which the dotfiles repo tracks.
 
+## Scripts
+
+A skill's scripts are in its `scripts/` folder. A skill folder itself holds
+only text. Each `scripts/` folder is a TypeScript package on `bun` 1.4 or
+later: thin entry files, `src/<module>/` with an `index.ts` barrel and a
+README, and `tests/<module>/`. A module is imported by its barrel only
+(`#plan`).
+
+`packages/common` holds the code that the scripts of more than one skill
+use, imported as `@skills/common/<module>`. Add shared code there; do not
+copy it into a skill. A script runs with no install. `bun install` in a
+package is only necessary for `bunx tsc --noEmit -p .`.
+
+`KNOWN-BUGS.md` lists the open faults of the scripts.
+
 ## Groups
 
 | Skill | Was | Use |
