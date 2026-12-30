@@ -10,7 +10,7 @@ import {
 } from 'node:fs'
 
 import { isFolder } from '@skills/common/files'
-import { wholeNumber } from '@skills/common/numbers'
+import { minutesToSeconds } from '@skills/common/numbers'
 import { Stop, terminal } from '@skills/common/output'
 import {
   gitText,
@@ -121,7 +121,7 @@ async function takeBranches(
 
 /** Returns the limit of time for the command, in seconds. 0 means no limit. */
 export function proveSeconds(text = process.env.PROVE_MINUTES): number {
-  return wholeNumber(text || String(PROVE_MINUTES), 'PROVE_MINUTES') * 60
+  return minutesToSeconds(text || String(PROVE_MINUTES), 'PROVE_MINUTES')
 }
 
 /** Returns the line of the log for a command that did not start. */

@@ -76,6 +76,18 @@ const LOADING: Case[] = [
     packages: PACKAGES,
     ledger: `${LEDGER}- 2026-01-02 03:05 answer "USER:flip": "yes"\n`,
   }, 2],
+  ['a lost state with only starts', ['next'], {
+    packages: PACKAGES,
+    more: { 'notes/state/runs.txt': 'wf_a\n' },
+  }, 2],
+  ['a lost state with only ended starts', ['next'], {
+    packages: PACKAGES,
+    more: { 'notes/state/runs.txt': '' },
+  }, 2],
+  ['a new swarm with a worktree', ['next'], {
+    packages: PACKAGES,
+    more: { 'wt/one/api/.git': 'gitdir: x\n' },
+  }, 0],
   ['no state folder', ['next'], { packages: PACKAGES, stateFolder: false }, 0],
   [
     'a ledger that is not UTF-8',
@@ -299,7 +311,11 @@ const RESTORES: Case[] = [
   ['restore of a broken answer', ['restore'], {
     packages: PACKAGES,
     ledger: '- 2026-01-02 03:04 answer "a": "b": "c"\n',
-  }, 1, 'crash'],
+  }, 2],
+  ['restore of a state with only starts', ['restore'], {
+    packages: PACKAGES,
+    more: { 'notes/state/runs.txt': 'wf_a\n' },
+  }, 0],
 ]
 
 function pull(number: number, headRefName: string, title: string, body: unknown = ''): Entry {

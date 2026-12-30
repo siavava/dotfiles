@@ -7,7 +7,7 @@
  * prove   Merges the base branch and then the branches on origin, in the order
  *         given, in a worktree of its own, and runs the command on the combined
  *         tree. With no command it only shows the conflicts. PROVE_MINUTES
- *         limits the command (60).
+ *         limits the command: 60 by default, 35791 at most, 0 for no limit.
  * same    Tells if the base branch now has the proven tree.
  * squash  Joins a stacked branch to the base branch after the squash merge of
  *         the branch below it. The base branch can have other commits before the

@@ -8,7 +8,6 @@ export {
   NO_SESSION,
   openConfig,
   useRepo,
-  wordsOf,
 } from './load.ts'
 export type { Config, Repo, RepoInUse } from './load.ts'
 export {

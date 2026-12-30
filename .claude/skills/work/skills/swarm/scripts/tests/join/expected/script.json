@@ -793,6 +793,88 @@
       }
     }
   ],
+  "prove > a limit of time that no timer can hold proves nothing": [
+    {
+      "code": 0,
+      "stdout": [
+        "join-x/api at <sha-1:7> dirty=0",
+        "holds one <sha-2:8>",
+        "holds two <sha-3:8>",
+        "the text merges. This is not a proof: give the command after --",
+        ""
+      ],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": [],
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>",""],
+        "<root>/wt/join-x/": [],
+        "<root>/wt/join-x/api/": [],
+        "<root>/wt/join-x/api/.git": ["gitdir: <root>/api/.git/worktrees/api2",""],
+        "<root>/wt/join-x/api/.gitignore": ["target","notes.local",""],
+        "<root>/wt/join-x/api/README.md": ["start",""],
+        "<root>/wt/join-x/api/src/": [],
+        "<root>/wt/join-x/api/src/list.txt": ["one",""],
+        "<root>/wt/join-x/api/src/main.txt": ["main",""],
+        "<root>/wt/join-x/api/src/one/": [],
+        "<root>/wt/join-x/api/src/one/a.txt": ["one",""],
+        "<root>/wt/join-x/api/src/two/": [],
+        "<root>/wt/join-x/api/src/two/a.txt": ["two",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-6> commit\trefs/heads/join-x",
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/heads/one",
+          "<sha-3> commit\trefs/heads/two",
+          "<sha-1> commit\trefs/remotes/origin/HEAD",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-2> commit\trefs/remotes/origin/one",
+          "<sha-3> commit\trefs/remotes/origin/two",
+          ""
+        ],
+        "git -C <root>/api worktree": [
+          "worktree <root>/api",
+          "HEAD <sha-1>",
+          "branch refs/heads/main",
+          "",
+          "worktree <root>/wt/join-x/api",
+          "HEAD <sha-6>",
+          "branch refs/heads/join-x",
+          "",
+          "worktree <root>/wt/one/api",
+          "HEAD <sha-2>",
+          "branch refs/heads/one",
+          "",
+          "worktree <root>/wt/two/api",
+          "HEAD <sha-3>",
+          "branch refs/heads/two",
+          "",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api status": ["## join-x",""],
+        "git -C <root>/wt/join-x/api log": [
+          "<sha-6> <sha-7> <sha-3> G merge two into join-x",
+          "<sha-7> <sha-1> <sha-2> G merge one into join-x",
+          "<sha-3> <sha-4> G (feat): add two",
+          "<sha-1> <sha-4> G (feat): add a file on main",
+          "<sha-2> <sha-4> G (feat): add one",
+          "<sha-4> <sha-5> G (feat): add the list",
+          "<sha-5>  G (feat): start",
+          ""
+        ],
+        "git -C <root>/wt/join-x/api config": ["core.worktree=<root>/wt/join-x/api",""]
+      }
+    },
+    {
+      "code": 2,
+      "stdout": ["holds one <sha-2:8>","holds two <sha-3:8>",""],
+      "stderr": ["PROVE_MINUTES is over 35791 minutes: 40000",""],
+      "changes": {
+        "<root>/scratch/api-join-x.held": ["one <sha-2>","two <sha-3>","one <sha-2>","two <sha-3>",""]
+      }
+    }
+  ],
   "prove > a conflict, and the same line after its resolution": [
     {
       "code": 1,

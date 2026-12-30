@@ -84,6 +84,14 @@ describe('clear', () => {
     expect(isBuild('a', [])).toBe(false)
   })
 
+  test('isBuild takes an entry with a space as one name', () => {
+    expect(isBuild('a/My build/out', ['My build'])).toBe(true)
+    expect(isBuild('a/build', ['My build'])).toBe(false)
+    expect(isBuild('My', ['My build'])).toBe(false)
+    expect(isBuild('target', [' target ', ''])).toBe(true)
+    expect(isBuild('notes', [' '])).toBe(false)
+  })
+
   test('readStatus', () => {
     const names = ['target']
     expect(readStatus('', names)).toEqual({ build: [], fault: '' })
@@ -91,6 +99,9 @@ describe('clear', () => {
       .toEqual({ build: ['target', 'a/target'], fault: '' })
     expect(readStatus('!! target/\n!! notes/', names).fault)
       .toBe('git ignores notes/, and it is not build output')
+
+    expect(readStatus('!! "a b/My build/"\n!! "a\\"b/"', ['My build', 'a"b']))
+      .toEqual({ build: ['a b/My build', 'a"b'], fault: '' })
 
     for (const row of ['?? a', ' M a', 'A  target/a', 'R  a -> b']) {
       expect(readStatus(row, names).fault).toBe('files are not committed')

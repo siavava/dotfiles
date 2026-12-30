@@ -3,15 +3,14 @@ import { existsSync, writeFileSync } from 'node:fs'
 
 import { makeFolder, removeFolder } from '@skills/common/testing'
 
-import { loadConfig, namesOf, openConfig, useRepo, wordsOf } from '#config'
+import { loadConfig, namesOf, openConfig, useRepo } from '#config'
 
 import { makeFixture } from '../support/fixture.ts'
 
 const root = makeFolder()
 afterAll(() => removeFolder(root))
 
-test('a space divides build output, but not the name of a section', () => {
-  expect(wordsOf(['dist build', ' target '])).toEqual(['dist', 'build', 'target'])
+test('a space does not divide a name', () => {
   expect(namesOf(['Test plan', ' Why ', ''])).toEqual(['Test plan', 'Why'])
 })
 

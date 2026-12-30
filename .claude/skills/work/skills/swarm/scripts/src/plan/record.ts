@@ -9,8 +9,7 @@ import { sortedSet, strip } from '@skills/common/text'
 import { isGate, needsOf, refuseUnknown } from './packages.ts'
 import {
   addRun,
-  ledgerEntry,
-  ledgerLines,
+  ledgerEntries,
   loggedDeliveries,
   statePath,
   WF_ID,
@@ -161,12 +160,12 @@ export function restore(
     fail(`${path} exists. Nothing was changed`)
   }
 
-  for (const entry of ledgerLines(config).map(ledgerEntry)) {
-    if (entry?.kind === 'delivery') {
+  for (const entry of ledgerEntries(config)) {
+    if (entry.kind === 'delivery') {
       for (const name of entry.names.filter(item => packages.has(item))) {
         state.merged.set(name, entry.source)
       }
-    } else if (entry) {
+    } else {
       state.merged.set(entry.gate, entry.words)
     }
   }

@@ -465,6 +465,67 @@
       }
     }
   ],
+  "clear > build output with a space in its name": [
+    {
+      "code": 1,
+      "stdout": ["KEPT one: git ignores build/, and it is not build output",""],
+      "stderr": [],
+      "changes": {
+        "<root>/notes/state/": [],
+        "<root>/notes/state/msgs/": [],
+        "<root>/notes/state/msgs/api/": [],
+        "<root>/scratch/": []
+      }
+    },
+    {
+      "code": 0,
+      "stdout": ["removed the branch one",""],
+      "stderr": [],
+      "changes": {
+        "<root>/wt/one/": null,
+        "git -C <root>/wt/one/api status": null,
+        "git -C <root>/wt/one/api log": null,
+        "git -C <root>/wt/one/api config": null,
+        "<root>/wt/.trash/": [],
+        "<root>/wt/.trash/one-7-<time>/": [],
+        "<root>/wt/.trash/one-7-<time>/build/": [],
+        "<root>/wt/.trash/one-7-<time>/build/0/": [],
+        "<root>/wt/.trash/one-7-<time>/build/0/out": ["big"],
+        "<root>/wt/.trash/one-7-<time>/build/1/": [],
+        "<root>/wt/.trash/one-7-<time>/build/1/out": ["big"],
+        "<root>/wt/.trash/one-7-<time>/worktree/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/.git": ["gitdir: <root>/api/.git/worktrees/api",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/.gitignore": ["My build/","café/","build/",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/README.md": ["start",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/list.txt": ["one",""],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/one/": [],
+        "<root>/wt/.trash/one-7-<time>/worktree/api/src/one/a.txt": ["one",""],
+        "git -C <root>/api for-each-ref": [
+          "<sha-1> commit\trefs/heads/main",
+          "<sha-2> commit\trefs/keep/one",
+          "<sha-1> commit\trefs/remotes/origin/main",
+          "<sha-3> commit\trefs/remotes/origin/one",
+          ""
+        ],
+        "git -C <root>/api worktree": ["worktree <root>/api","HEAD <sha-1>","branch refs/heads/main","",""],
+        "git -C <root>/api config": [
+          "core.repositoryformatversion=0",
+          "core.filemode=true",
+          "core.bare=false",
+          "core.logallrefupdates=true",
+          "core.ignorecase=true",
+          "core.precomposeunicode=true",
+          "remote.origin.url=<root>/gh/origin.git",
+          "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+          "branch.main.remote=origin",
+          "branch.main.merge=refs/heads/main",
+          ""
+        ]
+      }
+    }
+  ],
   "clear > a head above the branch, and a short name of a commit": [
     {
       "code": 0,

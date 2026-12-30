@@ -1072,6 +1072,16 @@
       "code": 2,
       "stdout": [],
       "stderr": [
+        "config: <root>/notes/state/state.json is lost, and <root>/notes/state/runs.txt shows an earlier start. Run plan.ts restore, then plan.ts audit",
+        ""
+      ],
+      "files": {}
+    },
+    {
+      "args": ["<root>/notes/run.js","A1"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
         "config: <root>/notes/state/state.json is lost, and the ledger holds merges or answers. Run plan.ts restore, then plan.ts audit",
         ""
       ],

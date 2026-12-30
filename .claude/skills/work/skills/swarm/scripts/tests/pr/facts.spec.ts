@@ -308,7 +308,10 @@ const FACTS: Case[] = [
     args: ONE,
     code: 1,
     has: ['the agents are not known: '],
-    set: () => swarm.write('notes/state/runs.txt', 'wf_gone\n'),
+    set: () => {
+      swarm.write('notes/state/state.json', '{"launched": {}, "merged": {}}')
+      swarm.write('notes/state/runs.txt', 'wf_gone\n')
+    },
   },
   {
     name: 'GitHub is broken',

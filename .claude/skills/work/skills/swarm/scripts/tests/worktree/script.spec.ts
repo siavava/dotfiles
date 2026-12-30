@@ -87,6 +87,29 @@ describeCases('worktree', (world, check) => {
       expect(world.has('wt/one')).toBe(false)
     })
 
+    test('build output with a space in its name', () => {
+      world.configure(config => {
+        config.clean_ignored = ['My build', 'café']
+      })
+      const head = world.branch('one')
+      world.write('wt/one/api/.gitignore', 'My build/\ncafé/\nbuild/\n')
+      world.git(world.tree('one'), 'add', '.gitignore')
+      world.git(world.tree('one'), 'commit', '-qm', '(update): ignore')
+      const ignoring = world.git(world.tree('one'), 'rev-parse', 'HEAD')
+      expect(ignoring).not.toBe(head)
+      world.write('wt/one/api/My build/out', 'big')
+      world.write('wt/one/api/café/out', 'big')
+      world.write('wt/one/api/build/out', 'work')
+      expect(check(['clear', 'api', 'one', '7', ignoring]).stdout)
+        .toBe('KEPT one: git ignores build/, and it is not build output\n')
+
+      world.move('wt/one/api/build', 'away')
+      const { code, state } = check(['clear', 'api', 'one', '7', ignoring])
+      expect(code).toBe(0)
+      expect(state).toMatch(/\.trash\/one-7-\d{10}\/build\/0\/out: big/)
+      expect(state).toMatch(/\.trash\/one-7-\d{10}\/build\/1\/out: big/)
+    })
+
     test('a head above the branch, and a short name of a commit', () => {
       const head = world.branch('one')
       world.branch('two', 'src/two.txt', 'one')

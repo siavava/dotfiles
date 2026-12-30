@@ -308,6 +308,48 @@
       "files": {}
     }
   ],
+  "loading: a lost state with only starts": [
+    {
+      "args": ["next"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/state/state.json is lost, and <root>/notes/state/runs.txt shows an earlier start. Run plan.ts restore, then plan.ts audit",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "loading: a lost state with only ended starts": [
+    {
+      "args": ["next"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: <root>/notes/state/state.json is lost, and <root>/notes/state/runs.txt shows an earlier start. Run plan.ts restore, then plan.ts audit",
+        ""
+      ],
+      "files": {}
+    }
+  ],
+  "loading: a new swarm with a worktree": [
+    {
+      "args": ["next"],
+      "code": 0,
+      "stdout": [
+        "READY A1 (api, chain 8 h)",
+        "near  A2 (api, chain 6 h) waits for A1",
+        "READY A3 (api, chain 1 h)",
+        "near  A4 (api, chain 1 h) waits for A2, USER:flip",
+        "near  A5 (api, chain 1 h) waits for A1",
+        "READY P1 (api, chain 1 h)",
+        "READY A12 (api, chain 1 h)",
+        ""
+      ],
+      "stderr": [],
+      "files": {}
+    }
+  ],
   "loading: no state folder": [
     {
       "args": ["next"],
@@ -1086,10 +1128,28 @@
   "restores: restore of a broken answer": [
     {
       "args": ["restore"],
-      "code": 1,
+      "code": 2,
       "stdout": [],
-      "stderr": "<stack>",
+      "stderr": [
+        "config: line 1 of the ledger <root>/notes/OPERATOR.md is a broken answer. Correct it, then run plan.ts restore again: - 2026-01-02 03:04 answer \"a\": \"b\": \"c\"",
+        ""
+      ],
       "files": {}
+    }
+  ],
+  "restores: restore of a state with only starts": [
+    {
+      "args": ["restore"],
+      "code": 0,
+      "stdout": [
+        "0 deliveries and answers from the ledger: ",
+        "Now run plan.ts audit. The starts are lost: read the worktrees, and give each open package its stage",
+        ""
+      ],
+      "stderr": [],
+      "files": {
+        "notes/state/state.json": ["{"," \"launched\": {},"," \"merged\": {},"," \"slots\": {}","}"]
+      }
     }
   ],
   "audits: audit with no sign": [
@@ -1502,6 +1562,18 @@
           ""
         ]
       }
+    }
+  ],
+  "restore names the line of a broken answer": [
+    {
+      "args": ["restore"],
+      "code": 2,
+      "stdout": [],
+      "stderr": [
+        "config: line 4 of the ledger <root>/notes/OPERATOR.md is a broken answer. Correct it, then run plan.ts restore again: - 2026-01-02 03:04 answer \"USER:flip\": \"a\"b\"",
+        ""
+      ],
+      "files": {}
     }
   ],
   "audit with no gh": [

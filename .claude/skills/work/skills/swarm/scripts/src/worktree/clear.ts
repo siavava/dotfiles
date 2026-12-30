@@ -1,13 +1,14 @@
 /** `worktree.ts clear`: a finished package goes to the trash. */
 import { existsSync, readdirSync } from 'node:fs'
 
+import { unquoteName } from '@skills/common/diff'
 import { isFolder } from '@skills/common/files'
 import { inSubshell, Stop, terminal } from '@skills/common/output'
 import { git, gitCode, gitText, isAncestor } from '@skills/common/process'
 import { chomp, eachWith, sortUnique } from '@skills/common/text'
 
 import { noAgentWorks } from '#agents'
-import { useRepo, wordsOf, type Config, type RepoInUse } from '#config'
+import { namesOf, useRepo, type Config, type RepoInUse } from '#config'
 import { checkSlug } from '#slug'
 
 import { makeFolders, movePath } from './files.ts'
@@ -44,7 +45,7 @@ function keep(slug: string, why: string): never {
 
 /** Tells if a path that git ignores is build output, so that it can go. */
 export function isBuild(path: string, cleanIgnored: readonly string[]): boolean {
-  return wordsOf(cleanIgnored).some(name => `/${path}/`.includes(`/${name}/`))
+  return namesOf(cleanIgnored).some(name => `/${path}/`.includes(`/${name}/`))
 }
 
 /** What the rows of `git status --porcelain --ignored` permit. */
@@ -68,7 +69,7 @@ export function readStatus(
     }
 
     const shown = row.slice(3)
-    const path = shown.replace(/\/$/, '')
+    const path = unquoteName(shown).replace(/\/$/, '')
 
     if (!isBuild(path, cleanIgnored)) {
       return { build, fault: `git ignores ${shown}, and it is not build output` }
@@ -96,7 +97,15 @@ async function checkTree({ config, repo, slug, folder, tree }: Place): Promise<s
     keep(slug, 'the worktree is not on the branch')
   }
 
-  const status = await git(['-C', tree, 'status', '--porcelain', '--ignored'])
+  const status = await git([
+    '-C',
+    tree,
+    '-c',
+    'core.quotePath=false',
+    'status',
+    '--porcelain',
+    '--ignored',
+  ])
 
   if (status.code !== 0) {
     keep(slug, 'git status failed')

@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { holds, homeFolder } from '@skills/common/files'
 import { JsonError, readJson } from '@skills/common/json'
 import { fail } from '@skills/common/output'
-import { shellWords, strip } from '@skills/common/text'
+import { strip } from '@skills/common/text'
 
 import { safePath } from './safe-path.ts'
 
@@ -400,15 +400,10 @@ export function useRepo(config: Config, name: string): RepoInUse {
   return { ...repo, name, messages }
 }
 
-/** Returns the names of `sections`. A name can hold a space. */
+/**
+ * Returns the names of a list, such as `sections` or `clean_ignored`. Each item
+ * is one name, which can hold a space.
+ */
 export function namesOf(list: readonly string[]): string[] {
   return [...list].map(name => strip(String(name))).filter(Boolean)
-}
-
-/**
- * Returns the words of `clean_ignored`. A space divides an item, so
- * "dist build" is two words.
- */
-export function wordsOf(list: readonly string[]): string[] {
-  return shellWords([...list].join(' '))
 }

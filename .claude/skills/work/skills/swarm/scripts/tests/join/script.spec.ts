@@ -92,6 +92,15 @@ describeCases('join', (world, check) => {
       expect(world.has('scratch/api-join-x.proof')).toBe(false)
     })
 
+    test('a limit of time that no timer can hold proves nothing', () => {
+      prove(['one', 'two'])
+      const env = { PROVE_MINUTES: '40000' }
+      const { code, stdout, stderr } = prove(['one', 'two', '--', 'true'], { env })
+      expect(code).toBe(2)
+      expect(stdout).not.toContain('PROVEN')
+      expect(stderr).toBe('PROVE_MINUTES is over 35791 minutes: 40000\n')
+    })
+
     test('a conflict, and the same line after its resolution', () => {
       world.branch('three', 'src/one/a.txt')
       const { code, stdout } = prove(['one', 'three'])

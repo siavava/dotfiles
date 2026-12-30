@@ -127,8 +127,10 @@ General fields:
 - `sections`: the headings that each body must have. A heading can hold a space
 - `merge_prefix`: the first words of a merge commit that a script makes
 - `generated_commit`: the command that commits files a tool wrote, unsigned
-- `clean_ignored`: git-ignored build output. The cleanup keeps a worktree that
-  holds any other ignored file
+- `clean_ignored`: the names of git-ignored build files and folders, as a list.
+  Each entry is one full name, such as `"dist"` or `"My build"`. A space does
+  not divide an entry. Your list replaces the default list. The cleanup keeps a
+  worktree that holds any other ignored file
 - `hold_re`, `narration_re`, `attribution_re`: patterns of the merge check.
   Change one when it matches a normal word of the project. `config.ts check`
   reports a pattern that is not valid

@@ -78,6 +78,19 @@ describe('plan.ts', () => {
     )
   })
 
+  test('restore names the line of a broken answer', () => {
+    const name = 'restore names the line of a broken answer'
+    const line = '- 2026-01-02 03:04 answer "USER:flip": "a"b"'
+    const files = { packages: PACKAGES, ledger: `${LEDGER}text\u2028text\n${line}\r\n` }
+    const { code, stderr } = check(name, ['restore'], files)
+
+    expect(code).toBe(2)
+    expect(stderr).toBe(
+      `config: line 4 of the ledger ${root}/notes/OPERATOR.md is a broken answer. `
+        + `Correct it, then run plan.ts restore again: ${line}\n`,
+    )
+  })
+
   test('audit with no gh', () => {
     const bun = `${folder}/only`
     mkdirSync(bun)

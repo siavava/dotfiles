@@ -148,10 +148,10 @@ export function addRun(config: Pick<Config, 'state'>, run: string): void {
   appendFileSync(runsPath(config), `${run}\n`)
 }
 
-/** Returns the lines of the ledger. Stops when there is no ledger. */
-export function ledgerLines(config: Pick<Config, 'ledger'>): string[] {
+/** Returns the text of the ledger. Stops when there is no ledger. */
+function ledgerText(config: Pick<Config, 'ledger'>): string {
   try {
-    return splitLines(readText(config.ledger))
+    return readText(config.ledger)
   } catch (error) {
     if (error instanceof TypeError) {
       throw error
@@ -166,6 +166,11 @@ export function ledgerLines(config: Pick<Config, 'ledger'>): string[] {
   }
 }
 
+/** Returns the lines of the ledger. Stops when there is no ledger. */
+export function ledgerLines(config: Pick<Config, 'ledger'>): string[] {
+  return splitLines(ledgerText(config))
+}
+
 /** Adds a line to the ledger with the UTC time, or stops. */
 export function writeLedger(config: Pick<Config, 'ledger'>, text: string): void {
   if (!logLine(config, text)) {
@@ -173,8 +178,11 @@ export function writeLedger(config: Pick<Config, 'ledger'>, text: string): void 
   }
 }
 
-/** Returns what a ledger line tells about the state, or null. */
-export function ledgerEntry(line: string): LedgerEntry | null {
+/**
+ * Returns what a ledger line tells about the state, or null. Throws a
+ * `SyntaxError` for a broken answer.
+ */
+function ledgerEntry(line: string): LedgerEntry | null {
   const [, source, names] = DELIVERED.exec(line) ?? []
 
   if (source !== undefined && names !== undefined) {
@@ -188,6 +196,32 @@ export function ledgerEntry(line: string): LedgerEntry | null {
   }
 
   return null
+}
+
+/** Returns the entry of a ledger line, or stops with its number and its text. */
+function entryOrStop(path: string, line: string, number: number): LedgerEntry | null {
+  try {
+    return ledgerEntry(line)
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      fail(`line ${number} of the ledger ${path} is a broken answer. Correct it, `
+        + `then run plan.ts restore again: ${line}`)
+    }
+
+    throw error
+  }
+}
+
+/**
+ * Returns the deliveries and the answers of the ledger, in its order. The number
+ * of a line counts line feeds only, as an editor does.
+ */
+export function ledgerEntries({ ledger }: Pick<Config, 'ledger'>): LedgerEntry[] {
+  return ledgerText({ ledger })
+    .split('\n')
+    .flatMap((row, index) =>
+      splitLines(row).map(line => entryOrStop(ledger, line, index + 1)))
+    .filter(entry => entry !== null)
 }
 
 /**
@@ -219,13 +253,31 @@ function holdsState(line: string): boolean {
   return DELIVERED.test(line) || ANSWERED.test(line)
 }
 
-/** Stops when the state file is lost. Merged packages would look ready. */
+/**
+ * Returns what shows an earlier swarm, or an empty text for a new one. The list
+ * of runs shows a start also when it is empty, because `agents.ts ended` takes
+ * each run off it. A worktree shows nothing: the setup makes one before the
+ * first start.
+ */
+function earlierSwarm(config: Pick<Config, 'ledger' | 'state'>): string {
+  if (ledgerLines(config).some(holdsState)) {
+    return 'the ledger holds merges or answers'
+  }
+
+  const runs = runsPath(config)
+  return existsSync(runs) ? `${runs} shows an earlier start` : ''
+}
+
+/**
+ * Stops when the state file is lost. Packages that merged or started would look
+ * ready.
+ */
 export function requireState(config: Pick<Config, 'ledger' | 'state'>): void {
   const path = statePath(config)
+  const sign = existsSync(path) ? '' : earlierSwarm(config)
 
-  if (!existsSync(path) && ledgerLines(config).some(holdsState)) {
-    fail(`${path} is lost, and the ledger holds merges or answers. Run `
-      + 'plan.ts restore, then plan.ts audit')
+  if (sign !== '') {
+    fail(`${path} is lost, and ${sign}. Run plan.ts restore, then plan.ts audit`)
   }
 }
 

@@ -49,7 +49,11 @@ Do not guess when a limit ends.
 
 If `plan.ts` says that the state is lost, run `plan.ts restore`, then
 `plan.ts audit`. If it says that the state file is broken, first move that file
-to another place.
+to another place. If `restore` names a broken answer in the ledger, correct that
+line and run `restore` again.
+
+`restore` cannot give the starts back. A package that started can show as
+`READY`. Do step 4 before you start a package.
 
 ## CI does not start a job
 
